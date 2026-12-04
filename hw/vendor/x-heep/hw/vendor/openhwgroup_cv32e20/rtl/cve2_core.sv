@@ -12,7 +12,10 @@
 /**
  * Top level module of the CVE2 RISC-V core
  */
-module cve2_core import cve2_pkg::*; #(
+module cve2_core 
+  import cve2_pkg::*; 
+  import cve2_core_v_xif_pkg::*;
+#(
   parameter              COREV_X_IF        = 0,
   parameter bit          PMPEnable         = 1'b0,
   parameter int unsigned PMPGranularity    = 0,
@@ -69,13 +72,26 @@ module cve2_core import cve2_pkg::*; #(
   // SEC_CM: EXCEPTION.CTRL_FLOW.LOCAL_ESC
   // SEC_CM: EXCEPTION.CTRL_FLOW.GLOBAL_ESC
   
-  // XIF CPU host ports
-  if_xif.cpu_compressed  xif_compressed_if,
-  if_xif.cpu_issue       xif_issue_if,
-  if_xif.cpu_commit      xif_commit_if,
-  if_xif.cpu_mem         xif_mem_if,
-  if_xif.cpu_mem_result  xif_mem_result_if,
-  if_xif.cpu_result      xif_result_if,
+
+  // Core-V Extension Interface (CV-X-IF)
+  // Issue Interface
+  output logic                         x_issue_valid_o,
+  input  logic                         x_issue_ready_i,
+  output x_issue_req_t                 x_issue_req_o,
+  input  x_issue_resp_t                x_issue_resp_i,
+
+  // Register Interface
+  output x_register_t                  x_register_o,
+
+  // Commit Interface
+  output logic                         x_commit_valid_o,
+  output x_commit_t                    x_commit_o,
+
+  // Result Interface
+  input  logic                         x_result_valid_i,
+  output logic                         x_result_ready_o,
+  input  x_result_t                    x_result_i, 
+
 
   // RISC-V Formal Interface
   // Does not comply with the coding standards of _i/_o suffixes, but follows
@@ -164,17 +180,12 @@ module cve2_core import cve2_pkg::*; #(
   logic [31:0] rf_rdata_a;
   logic [4:0]  rf_raddr_b;
   logic [31:0] rf_rdata_b;
-
-  // Dedicated rs for CV X IF
-  logic [4:0]  rf_raddr_c_cv_x_if;
-  logic [31:0] rf_rdata_c_cv_x_if;
-  logic        rf_ren_c_cv_x_if;
-  logic        x_mem_instr_ex_cv_x_if;
-  logic [3:0]  x_mem_id_ex_cv_x_if;
-  logic        x_result_valid_assigned_cv_x_if;
+  logic [4:0]  rf_raddr_c;
+  logic [31:0] rf_rdata_c;
 
   logic        rf_ren_a;
   logic        rf_ren_b;
+  logic        rf_ren_c;
   logic [4:0]  rf_waddr_wb;
   logic [31:0] rf_wdata_wb;
   // Writeback register write data that can be used on the forwarding path (doesn't factor in memory
@@ -482,39 +493,27 @@ module cve2_core import cve2_pkg::*; #(
     .rf_rdata_a_i      (rf_rdata_a),
     .rf_raddr_b_o      (rf_raddr_b),
     .rf_rdata_b_i      (rf_rdata_b),
-    .rf_raddr_c_o      (rf_raddr_c_cv_x_if),
-    .rf_rdata_c_i      (rf_rdata_c_cv_x_if),
+    .rf_raddr_c_o      (rf_raddr_c),
+    .rf_rdata_c_i      (rf_rdata_c),
     .rf_ren_a_o        (rf_ren_a),
     .rf_ren_b_o        (rf_ren_b),
-    .rf_ren_c_o        (rf_ren_c_cv_x_if),
+    .rf_ren_c_o        (rf_ren_c),
 
     // CORE-V XIF
-    .x_compressed_id_o         (xif_compressed_if.compressed_req.id),
+    .hart_id_i         (hart_id_i),
+    .x_issue_valid_o   (x_issue_valid_o),
+    .x_issue_ready_i   (x_issue_ready_i),
+    .x_issue_req_o     (x_issue_req_o),
+    .x_issue_resp_i    (x_issue_resp_i),
 
-    .x_issue_valid_o           (xif_issue_if.issue_valid),
-    .x_issue_ready_i           (xif_issue_if.issue_ready),
-    .x_issue_req_o             (xif_issue_if.issue_req),
-    .x_issue_resp_i            (xif_issue_if.issue_resp),
+    .x_register_o      (x_register_o),
 
-    .x_commit_valid_o          (xif_commit_if.commit_valid),
-    .x_commit_o                (xif_commit_if.commit),
+    .x_commit_valid_o  (x_commit_valid_o),
+    .x_commit_o        (x_commit_o),
 
-    .x_mem_valid_i             (xif_mem_if.mem_valid),
-    .x_mem_ready_o             (xif_mem_if.mem_ready),
-    .x_mem_req_i               (xif_mem_if.mem_req),
-    .x_mem_resp_o              (xif_mem_if.mem_resp),
-
-    .x_mem_result_valid_o      (xif_mem_result_if.mem_result_valid),
-    .x_mem_result_err_o        (xif_mem_result_if.mem_result.err),
-
-    .x_mem_instr_ex_o          (x_mem_instr_ex_cv_x_if),
-    .x_mem_id_ex_o             (x_mem_id_ex_cv_x_if),
-    .x_mem_instr_wb_i          (1'b0),
-
-    .x_result_valid_i          (xif_result_if.result_valid),
-    .x_result_ready_o          (xif_result_if.result_ready),
-    .x_result_i                (xif_result_if.result),
-    .x_result_valid_assigned_o (x_result_valid_assigned_cv_x_if),
+    .x_result_valid_i  (x_result_valid_i),
+    .x_result_ready_o  (x_result_ready_o),
+    .x_result_i        (x_result_i),
 
     .rf_waddr_id_o     (rf_waddr_id),
     .rf_wdata_id_o     (rf_wdata_id),
@@ -627,7 +626,6 @@ module cve2_core import cve2_pkg::*; #(
   );
 
   cve2_wb #(
-    .COREV_X_IF     (COREV_X_IF)
   ) wb_i (
     .clk_i   (clk_i),
     .rst_ni  (rst_ni),
@@ -651,13 +649,7 @@ module cve2_core import cve2_pkg::*; #(
     .rf_we_wb_o   (rf_we_wb),
 
     .lsu_resp_valid_i(lsu_resp_valid),
-    .lsu_resp_err_i  (lsu_resp_err),
-
-    // eXtension
-    .x_result_valid_i (xif_result_if.result_valid),
-    .x_result_we_i    (xif_result_if.result.we),
-    .x_result_rd_i    (xif_result_if.result.rd),
-    .x_result_data_i (xif_result_if.result.data)
+    .lsu_resp_err_i  (lsu_resp_err)
   );
 
   ///////////////////////
@@ -713,8 +705,8 @@ module cve2_core import cve2_pkg::*; #(
     .rdata_a_o(rf_rdata_a),
     .raddr_b_i(rf_raddr_b),
     .rdata_b_o(rf_rdata_b),
-    .raddr_c_i(rf_raddr_c_cv_x_if),
-    .rdata_c_o(rf_rdata_c_cv_x_if),
+    .raddr_c_i(rf_raddr_c),
+    .rdata_c_o(rf_rdata_c),
     .waddr_a_i(rf_waddr_wb),
     .wdata_a_i(rf_wdata_wb),
     .we_a_i   (rf_we_wb)
@@ -1319,8 +1311,8 @@ module cve2_core import cve2_pkg::*; #(
       rvfi_rs2_addr_d = rf_ren_b ? rf_raddr_b : '0;
       rvfi_rs3_data_d = '0;
       rvfi_rs3_addr_d = '0;
-      rvfi_rs3_cv_x_if_data_d = rf_ren_c_cv_x_if ? rf_rdata_c_cv_x_if : '0;
-      rvfi_rs3_cv_x_if_addr_d = rf_ren_c_cv_x_if ? rf_raddr_c_cv_x_if : '0;
+      rvfi_rs3_cv_x_if_data_d = rf_ren_c ? rf_rdata_c : '0;
+      rvfi_rs3_cv_x_if_addr_d = rf_ren_c ? rf_raddr_c : '0;
     end else begin
       rvfi_rs1_data_d = rvfi_rs1_data_q;
       rvfi_rs1_addr_d = rvfi_rs1_addr_q;

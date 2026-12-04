@@ -260,9 +260,10 @@ package cve2_pkg;
   } imm_b_sel_e;
 
   // Regfile write data selection
-  typedef enum logic {
+  typedef enum logic[1:0] {
     RF_WD_EX,
-    RF_WD_CSR
+    RF_WD_CSR,
+    RF_WD_COPROC // Only used when COREV_X_IF is 1
   } rf_wd_sel_e;
 
   //////////////

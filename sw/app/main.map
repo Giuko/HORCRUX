@@ -1,9 +1,9 @@
 Archive member included to satisfy reference by file (symbol)
 
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-atexit.o)
-                              /tmp/cc5PDT4D.o (atexit)
+                              /tmp/ccLG88AZ.o (atexit)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-exit.o)
-                              /tmp/cc5PDT4D.o (exit)
+                              /tmp/ccLG88AZ.o (exit)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
                               /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-exit.o) (__stdio_exit_handler)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fwalk.o)
@@ -21,11 +21,11 @@ Archive member included to satisfy reference by file (symbol)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-readr.o)
                               /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-stdio.o) (_read_r)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-init.o)
-                              /tmp/cc5PDT4D.o (__libc_init_array)
+                              /tmp/ccLG88AZ.o (__libc_init_array)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fini.o)
-                              /tmp/cc5PDT4D.o (__libc_fini_array)
+                              /tmp/ccLG88AZ.o (__libc_fini_array)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memset.o)
-                              /tmp/cc5PDT4D.o (memset)
+                              /tmp/ccLG88AZ.o (memset)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-__atexit.o)
                               /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-atexit.o) (__register_exitproc)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-__call_atexit.o)
@@ -41,7 +41,7 @@ Archive member included to satisfy reference by file (symbol)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-sbrkr.o)
                               /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mallocr.o) (_sbrk_r)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libm_nano.a(libm_a-w_log.o)
-                              /tmp/ccAJTnnD.o (symbol from plugin) (log)
+                              /tmp/ccD6WnC1.o (symbol from plugin) (log)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libm_nano.a(libm_a-s_nan.o)
                               /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libm_nano.a(libm_a-w_log.o) (nan)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libm_nano.a(libm_a-e_log.o)
@@ -67,25 +67,21 @@ Archive member included to satisfy reference by file (symbol)
 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_clz.o)
                               /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_clzsi2.o) (__clz_tab)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-malloc.o)
-                              /tmp/ccsKznAw.ltrans0.ltrans.o (malloc)
+                              /tmp/cc0St0Sf.ltrans0.ltrans.o (malloc)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-printf.o)
-                              CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj (printf)
-/software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putchar.o)
-                              CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj (putchar)
+                              CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj (printf)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-puts.o)
-                              CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj (puts)
+                              CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj (puts)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wbuf.o)
                               /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-puts.o) (__swbuf_r)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wsetup.o)
                               /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-puts.o) (__swsetup_r)
-/software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memcmp.o)
-                              CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj (memcmp)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-errno.o)
                               /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libm_nano.a(libm_a-w_log.o) (__errno)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memcpy-asm.o)
-                              /tmp/ccsKznAw.ltrans0.ltrans.o (memcpy)
+                              /tmp/cc0St0Sf.ltrans0.ltrans.o (memcpy)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-strlen.o)
-                              /tmp/ccsKznAw.ltrans0.ltrans.o (strlen)
+                              /tmp/cc0St0Sf.ltrans0.ltrans.o (strlen)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf.o)
                               /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-printf.o) (_vfprintf_r)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf_i.o)
@@ -94,8 +90,6 @@ Archive member included to satisfy reference by file (symbol)
                               /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf.o) (__sfvwrite_r)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-makebuf.o)
                               /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wsetup.o) (__smakebuf_r)
-/software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putc.o)
-                              /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putchar.o) (_putc_r)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memchr.o)
                               /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf.o) (memchr)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fstatr.o)
@@ -109,263 +103,258 @@ Archive member included to satisfy reference by file (symbol)
 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-msizer.o)
                               /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-reallocr.o) (_malloc_usable_size_r)
 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
-                              /tmp/ccsKznAw.ltrans0.ltrans.o (__bswapsi2)
+                              /tmp/cc0St0Sf.ltrans0.ltrans.o (__bswapsi2)
 
 Discarded input sections
 
- .text          0x00000000        0x0 /tmp/cc5PDT4D.o
- .data          0x00000000        0x0 /tmp/cc5PDT4D.o
- .bss           0x00000000        0x0 /tmp/cc5PDT4D.o
- .text          0x00000000        0x0 /tmp/ccfMD3FD.o
- .data          0x00000000        0x0 /tmp/ccfMD3FD.o
- .bss           0x00000000        0x0 /tmp/ccfMD3FD.o
- .text          0x00000000        0x0 /tmp/ccsKznAw.ltrans0.ltrans.o
- .data          0x00000000        0x0 /tmp/ccsKznAw.ltrans0.ltrans.o
- .bss           0x00000000        0x0 /tmp/ccsKznAw.ltrans0.ltrans.o
+ .text          0x00000000        0x0 /tmp/ccLG88AZ.o
+ .data          0x00000000        0x0 /tmp/ccLG88AZ.o
+ .bss           0x00000000        0x0 /tmp/ccLG88AZ.o
+ .text          0x00000000        0x0 /tmp/ccnpIpt7.o
+ .data          0x00000000        0x0 /tmp/ccnpIpt7.o
+ .bss           0x00000000        0x0 /tmp/ccnpIpt7.o
+ .text          0x00000000        0x0 /tmp/cc0St0Sf.ltrans0.ltrans.o
+ .data          0x00000000        0x0 /tmp/cc0St0Sf.ltrans0.ltrans.o
+ .bss           0x00000000        0x0 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.dma_is_ready
-                0x00000000       0x3c /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x3c /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.dma_intr_handler_window_done
-                0x00000000       0x22 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x22 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.dma_window_ratio_warning_threshold
-                0x00000000       0x14 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x14 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.fic_irq_timer_2
-                0x00000000       0x16 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x16 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.fic_irq_timer_3
-                0x00000000       0x16 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x16 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.fic_irq_ext_peripheral
-                0x00000000       0x16 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x16 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.fic_irq_gpio_0
-                0x00000000       0x16 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x16 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.fic_irq_gpio_1
-                0x00000000       0x16 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x16 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.fic_irq_gpio_2
-                0x00000000       0x16 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x16 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.fic_irq_gpio_3
-                0x00000000       0x16 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x16 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.fic_irq_gpio_4
-                0x00000000       0x16 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x16 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.fic_irq_gpio_5
-                0x00000000       0x16 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x16 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.fic_irq_gpio_6
-                0x00000000       0x16 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x16 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.fic_irq_gpio_7
-                0x00000000       0x16 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x16 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.gpio_handler_irq_dummy
-                0x00000000       0x16 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x16 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.handler_irq_i2c
-                0x00000000       0x16 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x16 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.handler_irq_i2s
-                0x00000000       0x1e /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x1e /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.handler_irq_im2col_spc
-                0x00000000       0x20 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x20 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.handler_irq_dummy
-                0x00000000       0x16 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x16 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.handler_irq_uart
-                0x00000000       0x1e /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x1e /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.fic_irq_spi
-                0x00000000       0x70 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x70 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.spi_intr_handler_error_host
-                0x00000000       0x22 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x22 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.spi_intr_handler_event_host
-                0x00000000       0x24 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x24 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.fic_irq_spi_flash
-                0x00000000       0x68 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x68 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.spi_intr_handler_error_flash
-                0x00000000       0x1e /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x1e /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.spi_intr_handler_event_flash
-                0x00000000       0x20 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x20 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.unlikely.abort
-                0x00000000        0xe /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000        0xe /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.spi_intr_handler_event_host2
-                0x00000000       0x26 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x26 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.spi_intr_handler_error_host2
-                0x00000000       0x24 /tmp/ccsKznAw.ltrans0.ltrans.o
- .text._Znwj    0x00000000        0x8 /tmp/ccsKznAw.ltrans0.ltrans.o
- .text._ZdlPv   0x00000000        0x8 /tmp/ccsKznAw.ltrans0.ltrans.o
- .text._Znaj    0x00000000        0x8 /tmp/ccsKznAw.ltrans0.ltrans.o
- .text._ZdaPv   0x00000000        0x8 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000       0x24 /tmp/cc0St0Sf.ltrans0.ltrans.o
+ .text._Znwj    0x00000000        0x8 /tmp/cc0St0Sf.ltrans0.ltrans.o
+ .text._ZdlPv   0x00000000        0x8 /tmp/cc0St0Sf.ltrans0.ltrans.o
+ .text._Znaj    0x00000000        0x8 /tmp/cc0St0Sf.ltrans0.ltrans.o
+ .text._ZdaPv   0x00000000        0x8 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .sbss.dma_sdk_intr_flag
-                0x00000000        0x1 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000        0x1 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .srodata.im2col_spc_base_addr
-                0x00000000        0x4 /tmp/ccsKznAw.ltrans0.ltrans.o
- .comment       0x00000000       0x32 /tmp/ccoYikHX.debug.temp.o
+                0x00000000        0x4 /tmp/cc0St0Sf.ltrans0.ltrans.o
+ .comment       0x00000000       0x32 /tmp/ccKEp5Ub.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccoYikHX.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccMDZEG4.debug.temp.o
- .note.GNU-stack
-                0x00000000        0x0 /tmp/ccMDZEG4.debug.temp.o
- .debug_info    0x00000000       0xf2 /tmp/ccMRmylW.debug.temp.o
- .debug_abbrev  0x00000000       0xa4 /tmp/ccMRmylW.debug.temp.o
- .debug_line    0x00000000       0x4c /tmp/ccMRmylW.debug.temp.o
- .debug_str     0x00000000      0x17b /tmp/ccMRmylW.debug.temp.o
+                0x00000000        0x0 /tmp/ccKEp5Ub.debug.temp.o
+ .debug_info    0x00000000       0xf2 /tmp/ccSuwpRS.debug.temp.o
+ .debug_abbrev  0x00000000       0xa4 /tmp/ccSuwpRS.debug.temp.o
+ .debug_line    0x00000000       0x4c /tmp/ccSuwpRS.debug.temp.o
+ .debug_str     0x00000000      0x17b /tmp/ccSuwpRS.debug.temp.o
  .debug_line_str
-                0x00000000      0x167 /tmp/ccMRmylW.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccMRmylW.debug.temp.o
+                0x00000000      0x167 /tmp/ccSuwpRS.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccSuwpRS.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccMRmylW.debug.temp.o
- .debug_info    0x00000000      0x28b /tmp/cc8f4zqK.debug.temp.o
- .debug_abbrev  0x00000000      0x115 /tmp/cc8f4zqK.debug.temp.o
- .debug_line    0x00000000       0x56 /tmp/cc8f4zqK.debug.temp.o
- .debug_str     0x00000000      0x2a9 /tmp/cc8f4zqK.debug.temp.o
+                0x00000000        0x0 /tmp/ccSuwpRS.debug.temp.o
+ .debug_info    0x00000000      0x28b /tmp/cc6Czuei.debug.temp.o
+ .debug_abbrev  0x00000000      0x115 /tmp/cc6Czuei.debug.temp.o
+ .debug_line    0x00000000       0x56 /tmp/cc6Czuei.debug.temp.o
+ .debug_str     0x00000000      0x2a9 /tmp/cc6Czuei.debug.temp.o
  .debug_line_str
-                0x00000000      0x173 /tmp/cc8f4zqK.debug.temp.o
- .comment       0x00000000       0x32 /tmp/cc8f4zqK.debug.temp.o
+                0x00000000      0x173 /tmp/cc6Czuei.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/cc6Czuei.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/cc8f4zqK.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccUn4erP.debug.temp.o
+                0x00000000        0x0 /tmp/cc6Czuei.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/cciexjhv.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccUn4erP.debug.temp.o
- .comment       0x00000000       0x32 /tmp/cc0BFoJG.debug.temp.o
+                0x00000000        0x0 /tmp/cciexjhv.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccdDkzyC.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/cc0BFoJG.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccm3V3v2.debug.temp.o
+                0x00000000        0x0 /tmp/ccdDkzyC.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/cc5Bl7G1.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccm3V3v2.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccPbiUuC.debug.temp.o
+                0x00000000        0x0 /tmp/cc5Bl7G1.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/cc0nzZyH.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccPbiUuC.debug.temp.o
- .debug_info    0x00000000      0x381 /tmp/ccfzHKQN.debug.temp.o
- .debug_abbrev  0x00000000      0x151 /tmp/ccfzHKQN.debug.temp.o
- .debug_line    0x00000000       0x56 /tmp/ccfzHKQN.debug.temp.o
- .debug_str     0x00000000      0x475 /tmp/ccfzHKQN.debug.temp.o
+                0x00000000        0x0 /tmp/cc0nzZyH.debug.temp.o
+ .debug_info    0x00000000      0x381 /tmp/ccxlkTsi.debug.temp.o
+ .debug_abbrev  0x00000000      0x151 /tmp/ccxlkTsi.debug.temp.o
+ .debug_line    0x00000000       0x56 /tmp/ccxlkTsi.debug.temp.o
+ .debug_str     0x00000000      0x475 /tmp/ccxlkTsi.debug.temp.o
  .debug_line_str
-                0x00000000      0x178 /tmp/ccfzHKQN.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccfzHKQN.debug.temp.o
+                0x00000000      0x178 /tmp/ccxlkTsi.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccxlkTsi.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccfzHKQN.debug.temp.o
- .comment       0x00000000       0x32 /tmp/cctua3SN.debug.temp.o
+                0x00000000        0x0 /tmp/ccxlkTsi.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccxLBuID.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/cctua3SN.debug.temp.o
- .debug_info    0x00000000      0x1ea /tmp/ccTvh05S.debug.temp.o
- .debug_abbrev  0x00000000       0xcd /tmp/ccTvh05S.debug.temp.o
- .debug_line    0x00000000       0x5a /tmp/ccTvh05S.debug.temp.o
- .debug_str     0x00000000      0x26d /tmp/ccTvh05S.debug.temp.o
+                0x00000000        0x0 /tmp/ccxLBuID.debug.temp.o
+ .debug_info    0x00000000      0x1ea /tmp/ccKJTlX9.debug.temp.o
+ .debug_abbrev  0x00000000       0xcd /tmp/ccKJTlX9.debug.temp.o
+ .debug_line    0x00000000       0x5a /tmp/ccKJTlX9.debug.temp.o
+ .debug_str     0x00000000      0x26d /tmp/ccKJTlX9.debug.temp.o
  .debug_line_str
-                0x00000000      0x1de /tmp/ccTvh05S.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccTvh05S.debug.temp.o
+                0x00000000      0x1de /tmp/ccKJTlX9.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccKJTlX9.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccTvh05S.debug.temp.o
- .debug_info    0x00000000      0x913 /tmp/ccmLoohr.debug.temp.o
- .debug_abbrev  0x00000000      0x1ac /tmp/ccmLoohr.debug.temp.o
- .debug_line    0x00000000       0x5f /tmp/ccmLoohr.debug.temp.o
- .debug_str     0x00000000      0x78a /tmp/ccmLoohr.debug.temp.o
+                0x00000000        0x0 /tmp/ccKJTlX9.debug.temp.o
+ .debug_info    0x00000000      0x913 /tmp/ccz7nRaA.debug.temp.o
+ .debug_abbrev  0x00000000      0x1ac /tmp/ccz7nRaA.debug.temp.o
+ .debug_line    0x00000000       0x5f /tmp/ccz7nRaA.debug.temp.o
+ .debug_str     0x00000000      0x78a /tmp/ccz7nRaA.debug.temp.o
  .debug_line_str
-                0x00000000      0x1f3 /tmp/ccmLoohr.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccmLoohr.debug.temp.o
+                0x00000000      0x1f3 /tmp/ccz7nRaA.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccz7nRaA.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccmLoohr.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccUpTkKd.debug.temp.o
+                0x00000000        0x0 /tmp/ccz7nRaA.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccabubXE.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccUpTkKd.debug.temp.o
- .debug_info    0x00000000      0x8bb /tmp/ccDhaN4X.debug.temp.o
- .debug_abbrev  0x00000000      0x19a /tmp/ccDhaN4X.debug.temp.o
- .debug_line    0x00000000       0x5f /tmp/ccDhaN4X.debug.temp.o
- .debug_str     0x00000000      0x77b /tmp/ccDhaN4X.debug.temp.o
+                0x00000000        0x0 /tmp/ccabubXE.debug.temp.o
+ .debug_info    0x00000000      0x8bb /tmp/ccXHJevw.debug.temp.o
+ .debug_abbrev  0x00000000      0x19a /tmp/ccXHJevw.debug.temp.o
+ .debug_line    0x00000000       0x5f /tmp/ccXHJevw.debug.temp.o
+ .debug_str     0x00000000      0x77b /tmp/ccXHJevw.debug.temp.o
  .debug_line_str
-                0x00000000      0x1da /tmp/ccDhaN4X.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccDhaN4X.debug.temp.o
+                0x00000000      0x1da /tmp/ccXHJevw.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccXHJevw.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccDhaN4X.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccPLvM4x.debug.temp.o
+                0x00000000        0x0 /tmp/ccXHJevw.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccspsGsa.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccPLvM4x.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccjKq3nJ.debug.temp.o
+                0x00000000        0x0 /tmp/ccspsGsa.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccVxEgre.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccjKq3nJ.debug.temp.o
- .comment       0x00000000       0x32 /tmp/cceutGuo.debug.temp.o
+                0x00000000        0x0 /tmp/ccVxEgre.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/cczujzJv.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/cceutGuo.debug.temp.o
- .debug_info    0x00000000       0xd1 /tmp/ccvZae08.debug.temp.o
- .debug_abbrev  0x00000000       0xb3 /tmp/ccvZae08.debug.temp.o
- .debug_line    0x00000000       0x43 /tmp/ccvZae08.debug.temp.o
- .debug_str     0x00000000      0x1b7 /tmp/ccvZae08.debug.temp.o
+                0x00000000        0x0 /tmp/cczujzJv.debug.temp.o
+ .debug_info    0x00000000       0xd1 /tmp/cc3GP53u.debug.temp.o
+ .debug_abbrev  0x00000000       0xb3 /tmp/cc3GP53u.debug.temp.o
+ .debug_line    0x00000000       0x43 /tmp/cc3GP53u.debug.temp.o
+ .debug_str     0x00000000      0x1b7 /tmp/cc3GP53u.debug.temp.o
  .debug_line_str
-                0x00000000      0x12f /tmp/ccvZae08.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccvZae08.debug.temp.o
+                0x00000000      0x12f /tmp/cc3GP53u.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/cc3GP53u.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccvZae08.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccjSMp6W.debug.temp.o
+                0x00000000        0x0 /tmp/cc3GP53u.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/cc09N2fP.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccjSMp6W.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccfUhNgL.debug.temp.o
+                0x00000000        0x0 /tmp/cc09N2fP.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccKFZqEG.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccfUhNgL.debug.temp.o
- .comment       0x00000000       0x32 /tmp/cc03XKaS.debug.temp.o
+                0x00000000        0x0 /tmp/ccKFZqEG.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccN4k4YR.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/cc03XKaS.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccH4oMPK.debug.temp.o
+                0x00000000        0x0 /tmp/ccN4k4YR.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccdC2j9E.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccH4oMPK.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccDY2apG.debug.temp.o
+                0x00000000        0x0 /tmp/ccdC2j9E.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccye1fEG.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccDY2apG.debug.temp.o
- .debug_info    0x00000000      0x930 /tmp/ccgLygBu.debug.temp.o
- .debug_abbrev  0x00000000      0x227 /tmp/ccgLygBu.debug.temp.o
- .debug_line    0x00000000       0x5f /tmp/ccgLygBu.debug.temp.o
- .debug_str     0x00000000      0x894 /tmp/ccgLygBu.debug.temp.o
+                0x00000000        0x0 /tmp/ccye1fEG.debug.temp.o
+ .debug_info    0x00000000      0x930 /tmp/ccwcN3en.debug.temp.o
+ .debug_abbrev  0x00000000      0x227 /tmp/ccwcN3en.debug.temp.o
+ .debug_line    0x00000000       0x5f /tmp/ccwcN3en.debug.temp.o
+ .debug_str     0x00000000      0x894 /tmp/ccwcN3en.debug.temp.o
  .debug_line_str
-                0x00000000      0x1f0 /tmp/ccgLygBu.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccgLygBu.debug.temp.o
+                0x00000000      0x1f0 /tmp/ccwcN3en.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccwcN3en.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccgLygBu.debug.temp.o
- .debug_info    0x00000000      0x4f5 /tmp/ccqCcIY6.debug.temp.o
- .debug_abbrev  0x00000000      0x1bb /tmp/ccqCcIY6.debug.temp.o
- .debug_line    0x00000000       0x63 /tmp/ccqCcIY6.debug.temp.o
- .debug_str     0x00000000      0x5fd /tmp/ccqCcIY6.debug.temp.o
+                0x00000000        0x0 /tmp/ccwcN3en.debug.temp.o
+ .debug_info    0x00000000      0x4f5 /tmp/cc0BLMVJ.debug.temp.o
+ .debug_abbrev  0x00000000      0x1bb /tmp/cc0BLMVJ.debug.temp.o
+ .debug_line    0x00000000       0x63 /tmp/cc0BLMVJ.debug.temp.o
+ .debug_str     0x00000000      0x5fd /tmp/cc0BLMVJ.debug.temp.o
  .debug_line_str
-                0x00000000      0x216 /tmp/ccqCcIY6.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccqCcIY6.debug.temp.o
+                0x00000000      0x216 /tmp/cc0BLMVJ.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/cc0BLMVJ.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccqCcIY6.debug.temp.o
- .debug_info    0x00000000      0x1e5 /tmp/ccrdgvNK.debug.temp.o
- .debug_abbrev  0x00000000       0xe0 /tmp/ccrdgvNK.debug.temp.o
- .debug_line    0x00000000       0x4c /tmp/ccrdgvNK.debug.temp.o
- .debug_str     0x00000000      0x37a /tmp/ccrdgvNK.debug.temp.o
+                0x00000000        0x0 /tmp/cc0BLMVJ.debug.temp.o
+ .debug_info    0x00000000      0x1e5 /tmp/ccMUkYWq.debug.temp.o
+ .debug_abbrev  0x00000000       0xe0 /tmp/ccMUkYWq.debug.temp.o
+ .debug_line    0x00000000       0x4c /tmp/ccMUkYWq.debug.temp.o
+ .debug_str     0x00000000      0x37a /tmp/ccMUkYWq.debug.temp.o
  .debug_line_str
-                0x00000000      0x16e /tmp/ccrdgvNK.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccrdgvNK.debug.temp.o
+                0x00000000      0x16e /tmp/ccMUkYWq.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccMUkYWq.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccrdgvNK.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccxGR43T.debug.temp.o
+                0x00000000        0x0 /tmp/ccMUkYWq.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/ccbrjimP.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccxGR43T.debug.temp.o
- .debug_info    0x00000000       0x9e /tmp/ccxHCPCx.debug.temp.o
- .debug_abbrev  0x00000000       0x9b /tmp/ccxHCPCx.debug.temp.o
- .debug_line    0x00000000       0x3a /tmp/ccxHCPCx.debug.temp.o
- .debug_str     0x00000000      0x135 /tmp/ccxHCPCx.debug.temp.o
+                0x00000000        0x0 /tmp/ccbrjimP.debug.temp.o
+ .debug_info    0x00000000       0x9e /tmp/cc6au4J1.debug.temp.o
+ .debug_abbrev  0x00000000       0x9b /tmp/cc6au4J1.debug.temp.o
+ .debug_line    0x00000000       0x3a /tmp/cc6au4J1.debug.temp.o
+ .debug_str     0x00000000      0x135 /tmp/cc6au4J1.debug.temp.o
  .debug_line_str
-                0x00000000       0xdd /tmp/ccxHCPCx.debug.temp.o
- .comment       0x00000000       0x32 /tmp/ccxHCPCx.debug.temp.o
+                0x00000000       0xdd /tmp/cc6au4J1.debug.temp.o
+ .comment       0x00000000       0x32 /tmp/cc6au4J1.debug.temp.o
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccxHCPCx.debug.temp.o
- .data          0x00000000        0x0 /tmp/ccT3ERZ5.o
- .bss           0x00000000        0x0 /tmp/ccT3ERZ5.o
- .text          0x00000000       0xe2 /tmp/cc29VI9v.o
- .data          0x00000000        0x0 /tmp/cc29VI9v.o
- .bss           0x00000000        0x0 /tmp/cc29VI9v.o
- .debug_line    0x00000000      0x194 /tmp/cc29VI9v.o
+                0x00000000        0x0 /tmp/cc6au4J1.debug.temp.o
+ .text          0x00000000       0xe2 /tmp/ccBGV5bk.o
+ .data          0x00000000        0x0 /tmp/ccBGV5bk.o
+ .bss           0x00000000        0x0 /tmp/ccBGV5bk.o
+ .debug_line    0x00000000      0x194 /tmp/ccBGV5bk.o
  .debug_line_str
-                0x00000000       0xa8 /tmp/cc29VI9v.o
- .debug_info    0x00000000       0x25 /tmp/cc29VI9v.o
- .debug_abbrev  0x00000000       0x14 /tmp/cc29VI9v.o
+                0x00000000       0xa8 /tmp/ccBGV5bk.o
+ .debug_info    0x00000000       0x25 /tmp/ccBGV5bk.o
+ .debug_abbrev  0x00000000       0x14 /tmp/ccBGV5bk.o
  .debug_aranges
-                0x00000000       0x20 /tmp/cc29VI9v.o
- .debug_str     0x00000000       0xb7 /tmp/cc29VI9v.o
+                0x00000000       0x20 /tmp/ccBGV5bk.o
+ .debug_str     0x00000000       0xb7 /tmp/ccBGV5bk.o
  .riscv.attributes
-                0x00000000       0x53 /tmp/cc29VI9v.o
- .text          0x00000000       0xf4 /tmp/ccBN2UzB.o
- .data          0x00000000        0x0 /tmp/ccBN2UzB.o
- .bss           0x00000000        0x0 /tmp/ccBN2UzB.o
- .debug_line    0x00000000      0x1ac /tmp/ccBN2UzB.o
+                0x00000000       0x53 /tmp/ccBGV5bk.o
+ .text          0x00000000       0xf4 /tmp/ccGFBKmw.o
+ .data          0x00000000        0x0 /tmp/ccGFBKmw.o
+ .bss           0x00000000        0x0 /tmp/ccGFBKmw.o
+ .debug_line    0x00000000      0x1ac /tmp/ccGFBKmw.o
  .debug_line_str
-                0x00000000       0xa6 /tmp/ccBN2UzB.o
- .debug_info    0x00000000       0x25 /tmp/ccBN2UzB.o
- .debug_abbrev  0x00000000       0x14 /tmp/ccBN2UzB.o
+                0x00000000       0xa6 /tmp/ccGFBKmw.o
+ .debug_info    0x00000000       0x25 /tmp/ccGFBKmw.o
+ .debug_abbrev  0x00000000       0x14 /tmp/ccGFBKmw.o
  .debug_aranges
-                0x00000000       0x20 /tmp/ccBN2UzB.o
- .debug_str     0x00000000       0xb5 /tmp/ccBN2UzB.o
+                0x00000000       0x20 /tmp/ccGFBKmw.o
+ .debug_str     0x00000000       0xb5 /tmp/ccGFBKmw.o
  .riscv.attributes
-                0x00000000       0x53 /tmp/ccBN2UzB.o
+                0x00000000       0x53 /tmp/ccGFBKmw.o
  .text          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-atexit.o)
  .data          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-atexit.o)
  .bss           0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-atexit.o)
@@ -460,11 +449,6 @@ Discarded input sections
  .bss           0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-printf.o)
  .text._printf_r
                 0x00000000       0x26 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-printf.o)
- .text          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putchar.o)
- .data          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putchar.o)
- .bss           0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putchar.o)
- .text._putchar_r
-                0x00000000        0xa /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putchar.o)
  .text          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-puts.o)
  .data          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-puts.o)
  .bss           0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-puts.o)
@@ -475,9 +459,6 @@ Discarded input sections
  .text          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wsetup.o)
  .data          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wsetup.o)
  .bss           0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wsetup.o)
- .text          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memcmp.o)
- .data          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memcmp.o)
- .bss           0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memcmp.o)
  .text          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-errno.o)
  .data          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-errno.o)
  .bss           0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-errno.o)
@@ -515,10 +496,6 @@ Discarded input sections
  .text          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-makebuf.o)
  .data          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-makebuf.o)
  .bss           0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-makebuf.o)
- .text          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putc.o)
- .data          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putc.o)
- .bss           0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putc.o)
- .text.putc     0x00000000       0x14 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putc.o)
  .text          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memchr.o)
  .data          0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memchr.o)
  .bss           0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memchr.o)
@@ -795,9 +772,9 @@ Discarded input sections
                 0x00000000       0x2a /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_clz.o)
  .data          0x00000000        0x0 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
  .bss           0x00000000        0x0 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
- .text          0x00000000        0x0 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
- .data          0x00000000        0x0 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
- .bss           0x00000000        0x0 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
+ .text          0x00000000        0x0 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
+ .data          0x00000000        0x0 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
+ .bss           0x00000000        0x0 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
 
 Memory Configuration
 
@@ -811,72 +788,69 @@ FLASH_left       0x40100000         0x00f00000         xr
 
 Linker script and memory map
 
-LOAD /tmp/cc5PDT4D.o
-LOAD /tmp/ccfMD3FD.o
-LOAD /tmp/cckSjI7E.o
-LOAD /tmp/ccsKznAw.ltrans0.ltrans.o
-LOAD /tmp/ccoYikHX.debug.temp.o
-LOAD /tmp/ccMDZEG4.debug.temp.o
-LOAD /tmp/ccMRmylW.debug.temp.o
-LOAD /tmp/cc8f4zqK.debug.temp.o
-LOAD /tmp/ccUn4erP.debug.temp.o
-LOAD /tmp/cc0BFoJG.debug.temp.o
-LOAD /tmp/ccm3V3v2.debug.temp.o
-LOAD /tmp/ccPbiUuC.debug.temp.o
-LOAD /tmp/ccfzHKQN.debug.temp.o
-LOAD /tmp/cctua3SN.debug.temp.o
-LOAD /tmp/ccTvh05S.debug.temp.o
-LOAD /tmp/ccmLoohr.debug.temp.o
-LOAD /tmp/ccUpTkKd.debug.temp.o
-LOAD /tmp/ccDhaN4X.debug.temp.o
-LOAD /tmp/ccPLvM4x.debug.temp.o
-LOAD /tmp/ccjKq3nJ.debug.temp.o
-LOAD /tmp/cceutGuo.debug.temp.o
-LOAD /tmp/ccvZae08.debug.temp.o
-LOAD /tmp/ccjSMp6W.debug.temp.o
-LOAD /tmp/ccfUhNgL.debug.temp.o
-LOAD /tmp/cc03XKaS.debug.temp.o
-LOAD /tmp/ccH4oMPK.debug.temp.o
-LOAD /tmp/ccDY2apG.debug.temp.o
-LOAD /tmp/ccgLygBu.debug.temp.o
-LOAD /tmp/ccqCcIY6.debug.temp.o
-LOAD /tmp/ccrdgvNK.debug.temp.o
-LOAD /tmp/ccxGR43T.debug.temp.o
-LOAD /tmp/ccxHCPCx.debug.temp.o
-LOAD /tmp/ccYH3gvY.o
-LOAD /tmp/ccCVF7A6.o
-LOAD /tmp/cczMzRyF.o
-LOAD /tmp/ccfLdpN2.o
-LOAD /tmp/ccrODDHN.o
-LOAD /tmp/cc4KV8xM.o
-LOAD /tmp/ccqin2at.o
-LOAD /tmp/ccJ9v4ox.o
-LOAD /tmp/ccAJTnnD.o
-LOAD /tmp/ccv4U2z6.o
-LOAD /tmp/ccydNuig.o
-LOAD /tmp/ccGDzseN.o
-LOAD /tmp/ccLOq5rS.o
-LOAD /tmp/ccSJmXLo.o
-LOAD /tmp/cc8Mdg0D.o
-LOAD /tmp/ccXLgvlk.o
-LOAD /tmp/ccwR28Am.o
-LOAD /tmp/ccmfBj0o.o
-LOAD /tmp/ccHm1ptj.o
-LOAD /tmp/ccxlAcCG.o
-LOAD /tmp/ccjOcu6O.o
-LOAD /tmp/ccjvsi4P.o
-LOAD /tmp/cc0TgW96.o
-LOAD /tmp/cchzk1HZ.o
-LOAD /tmp/cc31y2D0.o
-LOAD /tmp/ccT3ERZ5.o
-LOAD /tmp/cc29VI9v.o
-LOAD /tmp/ccBN2UzB.o
-LOAD /tmp/cc4yvpFJ.o
-LOAD /tmp/cc4graum.o
+LOAD /tmp/ccLG88AZ.o
+LOAD /tmp/ccnpIpt7.o
+LOAD /tmp/ccp90g7s.o
+LOAD /tmp/cc0St0Sf.ltrans0.ltrans.o
+LOAD /tmp/ccKEp5Ub.debug.temp.o
+LOAD /tmp/ccSuwpRS.debug.temp.o
+LOAD /tmp/cc6Czuei.debug.temp.o
+LOAD /tmp/cciexjhv.debug.temp.o
+LOAD /tmp/ccdDkzyC.debug.temp.o
+LOAD /tmp/cc5Bl7G1.debug.temp.o
+LOAD /tmp/cc0nzZyH.debug.temp.o
+LOAD /tmp/ccxlkTsi.debug.temp.o
+LOAD /tmp/ccxLBuID.debug.temp.o
+LOAD /tmp/ccKJTlX9.debug.temp.o
+LOAD /tmp/ccz7nRaA.debug.temp.o
+LOAD /tmp/ccabubXE.debug.temp.o
+LOAD /tmp/ccXHJevw.debug.temp.o
+LOAD /tmp/ccspsGsa.debug.temp.o
+LOAD /tmp/ccVxEgre.debug.temp.o
+LOAD /tmp/cczujzJv.debug.temp.o
+LOAD /tmp/cc3GP53u.debug.temp.o
+LOAD /tmp/cc09N2fP.debug.temp.o
+LOAD /tmp/ccKFZqEG.debug.temp.o
+LOAD /tmp/ccN4k4YR.debug.temp.o
+LOAD /tmp/ccdC2j9E.debug.temp.o
+LOAD /tmp/ccye1fEG.debug.temp.o
+LOAD /tmp/ccwcN3en.debug.temp.o
+LOAD /tmp/cc0BLMVJ.debug.temp.o
+LOAD /tmp/ccMUkYWq.debug.temp.o
+LOAD /tmp/ccbrjimP.debug.temp.o
+LOAD /tmp/cc6au4J1.debug.temp.o
+LOAD /tmp/ccnOhNgF.o
+LOAD /tmp/cc3RIYJr.o
+LOAD /tmp/cc8WGWXK.o
+LOAD /tmp/cceNpIcR.o
+LOAD /tmp/cccavr3I.o
+LOAD /tmp/ccPsCluR.o
+LOAD /tmp/cc08fawL.o
+LOAD /tmp/ccD6WnC1.o
+LOAD /tmp/cc4se9ME.o
+LOAD /tmp/cc9hHWnQ.o
+LOAD /tmp/ccMwdZne.o
+LOAD /tmp/cc1YygeZ.o
+LOAD /tmp/ccMhZRqc.o
+LOAD /tmp/cce8VCsP.o
+LOAD /tmp/ccHbTOIS.o
+LOAD /tmp/ccSbdQGd.o
+LOAD /tmp/ccN0t9jV.o
+LOAD /tmp/ccnJihZt.o
+LOAD /tmp/cc3JxEcX.o
+LOAD /tmp/ccgsYEM9.o
+LOAD /tmp/ccekT16E.o
+LOAD /tmp/ccoTfI34.o
+LOAD /tmp/ccixvvEY.o
+LOAD /tmp/ccutqgKH.o
+LOAD /tmp/ccBGV5bk.o
+LOAD /tmp/ccGFBKmw.o
+LOAD /tmp/cciSErob.o
+LOAD /tmp/ccrlrrh4.o
 LOAD /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a
 LOAD /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libm_nano.a
 LOAD /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a
-LOAD CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
+LOAD CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
                 0x00000180                        PROVIDE (__boot_address = 0x180)
                 0x00018000                        __stack_size = DEFINED (__stack_size)?__stack_size:0x18000
                 [!provide]                        PROVIDE (__stack_size = __stack_size)
@@ -886,7 +860,7 @@ LOAD CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applicatio
                 0x00000000                        PROVIDE (__vector_start = .)
                 0x40000000                        _lma_text_start = LOADADDR (.vectors)
  *(.vectors)
- .vectors       0x00000000       0x80 /tmp/ccfMD3FD.o
+ .vectors       0x00000000       0x80 /tmp/ccnpIpt7.o
                 0x00000080                        __VECTORS_AT = .
 
 .fill           0x00000080      0x100 load address 0x40000080
@@ -898,13 +872,13 @@ LOAD CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applicatio
 .init           0x00000180      0x2a8 load address 0x40000180
  *(SORT_NONE(.init))
  *(.text.start)
- .text.start    0x00000180       0xac /tmp/cc5PDT4D.o
+ .text.start    0x00000180       0xac /tmp/ccLG88AZ.o
                 0x00000180                _start
                 0x00000226                _init
                 0x0000022a                _fini
  *(.text.w25q128jw_init_crt0)
  .text.w25q128jw_init_crt0
-                0x0000022c        0xa /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x0000022c        0xa /tmp/cc0St0Sf.ltrans0.ltrans.o
                 0x0000022c                w25q128jw_init_crt0
  *(.text.w25q128jw_sanity_checks)
  *(.text.spi_write_word*)
@@ -917,320 +891,306 @@ LOAD CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applicatio
  *(.text.memcpy)
  *(.text.w25q128jw_read_standard)
  .text.w25q128jw_read_standard
-                0x00000236      0x1b8 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000236      0x1b8 /tmp/cc0St0Sf.ltrans0.ltrans.o
                 0x00000236                w25q128jw_read_standard
  *(.text.w25q128jw_read_standard.*)
  *(.xheep_init_data_crt0)
  *fill*         0x000003ee        0x2 
  .xheep_init_data_crt0
-                0x000003f0        0x4 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x000003f0        0x4 /tmp/cc0St0Sf.ltrans0.ltrans.o
  *_bswapsi2*(.text)
  .text          0x000003f4       0x34 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
                 0x000003f4                __bswapsi2
 
-.text           0x00000430     0x3578 load address 0x40000430
-                0x00000430                        . = ALIGN (0x4)
-                0x00000430                        __text_start = .
+.text           0x00000428     0x3510 load address 0x40000428
+                0x00000428                        . = ALIGN (0x4)
+                0x00000428                        __text_start = .
  *(.text)
- .text          0x00000430      0x172 /tmp/ccT3ERZ5.o
-                0x00000430                keccak_coproc_S
-                0x0000054e                keccak_hw_init
-                0x00000554                keccak_hw_absorb_xor
-                0x0000055a                keccak_hw_permute
-                0x00000592                keccak_hw_store_word
- .text          0x000005a2       0x10 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memset.o)
-                0x000005a2                memset
- .text          0x000005b2       0x16 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memcpy-asm.o)
-                0x000005b2                memcpy
+ .text          0x00000428       0x10 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memset.o)
+                0x00000428                memset
+ .text          0x00000438       0x16 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memcpy-asm.o)
+                0x00000438                memcpy
  *(.text*)
- .text.vecs     0x000005c8        0x4 /tmp/ccfMD3FD.o
-                0x000005c8                __no_irq_handler
+ .text.vecs     0x0000044e        0x4 /tmp/ccnpIpt7.o
+                0x0000044e                __no_irq_handler
  .text.fic_irq_dma_window
-                0x000005cc       0x54 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000452       0x54 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.fic_irq_dma_done
-                0x00000620       0x6c /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x000004a6       0x6c /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.dma_intr_handler_trans_done
-                0x0000068c       0x18 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000512       0x18 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.fic_irq_timer_1
-                0x000006a4       0x12 /tmp/ccsKznAw.ltrans0.ltrans.o
- .text._write   0x000006b6       0x68 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x0000052a       0x12 /tmp/cc0St0Sf.ltrans0.ltrans.o
+ .text._write   0x0000053c       0x68 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.spi_empty_rx
-                0x0000071e       0x44 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x000005a4       0x44 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.spi_event_handler
-                0x00000762      0x164 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x000005e8      0x164 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.spi_error_handler.isra.0
-                0x000008c6       0xf6 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x0000074c       0xf6 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.spi_get_events.isra.0
-                0x000009bc       0x56 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000842       0x56 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text._writestr
-                0x00000a12       0x1c /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000898       0x1c /tmp/cc0St0Sf.ltrans0.ltrans.o
  .text.print_exc_msg
-                0x00000a2e       0x40 /tmp/ccsKznAw.ltrans0.ltrans.o
- .text.pqcrystals_kyber_fips202_ref_sha3_256
-                0x00000a6e      0x14a /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00000a6e                pqcrystals_kyber_fips202_ref_sha3_256
- *fill*         0x00000bb8        0x0 
+                0x000008b4       0x40 /tmp/cc0St0Sf.ltrans0.ltrans.o
+ *fill*         0x000008f4        0x0 
  .text.handler_irq_fast_spi
-                0x00000bb8      0x16c /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00000bb8                handler_irq_fast_spi
- *fill*         0x00000d24        0x0 
+                0x000008f4      0x16c /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x000008f4                handler_irq_fast_spi
+ *fill*         0x00000a60        0x0 
  .text.handler_irq_fast_spi_flash
-                0x00000d24      0x168 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00000d24                handler_irq_fast_spi_flash
- *fill*         0x00000e8c        0x0 
+                0x00000a60      0x168 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00000a60                handler_irq_fast_spi_flash
+ *fill*         0x00000bc8        0x0 
  .text.handler_irq_external
-                0x00000e8c      0x13a /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00000e8c                handler_irq_external
- *fill*         0x00000fc6        0x2 
+                0x00000bc8      0x13a /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00000bc8                handler_irq_external
+ *fill*         0x00000d02        0x2 
  .text.handler_irq_fast_timer_1
-                0x00000fc8      0x126 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00000fc8                handler_irq_fast_timer_1
- *fill*         0x000010ee        0x2 
+                0x00000d04      0x126 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00000d04                handler_irq_fast_timer_1
+ *fill*         0x00000e2a        0x2 
  .text.handler_irq_fast_timer_2
-                0x000010f0      0x126 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x000010f0                handler_irq_fast_timer_2
- *fill*         0x00001216        0x2 
+                0x00000e2c      0x126 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00000e2c                handler_irq_fast_timer_2
+ *fill*         0x00000f52        0x2 
  .text.handler_irq_fast_timer_3
-                0x00001218      0x126 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00001218                handler_irq_fast_timer_3
- *fill*         0x0000133e        0x2 
+                0x00000f54      0x126 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00000f54                handler_irq_fast_timer_3
+ *fill*         0x0000107a        0x2 
  .text.handler_irq_fast_external_peripheral
-                0x00001340      0x126 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00001340                handler_irq_fast_external_peripheral
- *fill*         0x00001466        0x2 
+                0x0000107c      0x126 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x0000107c                handler_irq_fast_external_peripheral
+ *fill*         0x000011a2        0x2 
  .text.handler_irq_fast_gpio_0
-                0x00001468      0x126 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00001468                handler_irq_fast_gpio_0
- *fill*         0x0000158e        0x2 
+                0x000011a4      0x126 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x000011a4                handler_irq_fast_gpio_0
+ *fill*         0x000012ca        0x2 
  .text.handler_irq_fast_gpio_1
-                0x00001590      0x126 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00001590                handler_irq_fast_gpio_1
- *fill*         0x000016b6        0x2 
+                0x000012cc      0x126 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x000012cc                handler_irq_fast_gpio_1
+ *fill*         0x000013f2        0x2 
  .text.handler_irq_fast_gpio_2
-                0x000016b8      0x126 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x000016b8                handler_irq_fast_gpio_2
- *fill*         0x000017de        0x2 
+                0x000013f4      0x126 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x000013f4                handler_irq_fast_gpio_2
+ *fill*         0x0000151a        0x2 
  .text.handler_irq_fast_gpio_3
-                0x000017e0      0x126 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x000017e0                handler_irq_fast_gpio_3
- *fill*         0x00001906        0x2 
+                0x0000151c      0x126 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x0000151c                handler_irq_fast_gpio_3
+ *fill*         0x00001642        0x2 
  .text.handler_irq_fast_gpio_4
-                0x00001908      0x126 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00001908                handler_irq_fast_gpio_4
- *fill*         0x00001a2e        0x2 
+                0x00001644      0x126 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00001644                handler_irq_fast_gpio_4
+ *fill*         0x0000176a        0x2 
  .text.handler_irq_fast_gpio_5
-                0x00001a30      0x12a /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00001a30                handler_irq_fast_gpio_5
- *fill*         0x00001b5a        0x2 
+                0x0000176c      0x12a /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x0000176c                handler_irq_fast_gpio_5
+ *fill*         0x00001896        0x2 
  .text.handler_irq_fast_gpio_6
-                0x00001b5c      0x126 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00001b5c                handler_irq_fast_gpio_6
- *fill*         0x00001c82        0x2 
+                0x00001898      0x126 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00001898                handler_irq_fast_gpio_6
+ *fill*         0x000019be        0x2 
  .text.handler_irq_fast_gpio_7
-                0x00001c84      0x126 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00001c84                handler_irq_fast_gpio_7
- *fill*         0x00001daa        0x2 
+                0x000019c0      0x126 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x000019c0                handler_irq_fast_gpio_7
+ *fill*         0x00001ae6        0x2 
  .text.handler_irq_fast_dma_done
-                0x00001dac      0x126 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00001dac                handler_irq_fast_dma_done
- *fill*         0x00001ed2        0x2 
+                0x00001ae8      0x126 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00001ae8                handler_irq_fast_dma_done
+ *fill*         0x00001c0e        0x2 
  .text.handler_irq_fast_dma_window
-                0x00001ed4      0x126 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00001ed4                handler_irq_fast_dma_window
- *fill*         0x00001ffa        0x2 
+                0x00001c10      0x126 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00001c10                handler_irq_fast_dma_window
+ *fill*         0x00001d36        0x2 
  .text.handler_exception
-                0x00001ffc       0xda /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00001ffc                handler_exception
- *fill*         0x000020d6        0x2 
+                0x00001d38       0xda /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00001d38                handler_exception
+ *fill*         0x00001e12        0x2 
  .text.handler_irq_software
-                0x000020d8       0x98 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x000020d8                handler_irq_software
- *fill*         0x00002170        0x0 
+                0x00001e14       0x98 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00001e14                handler_irq_software
+ *fill*         0x00001eac        0x0 
  .text.handler_irq_timer
-                0x00002170       0x98 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00002170                handler_irq_timer
- .text.init     0x00002208        0x4 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00002208                init
- .text._close   0x0000220c        0x4 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x0000220c                _close
- .text._exit    0x00002210       0x10 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00002210                _exit
- .text._fstat   0x00002220        0x8 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00002220                _fstat
- .text._isatty  0x00002228        0x8 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00002228                _isatty
- .text._lseek   0x00002230        0x4 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00002230                _lseek
- .text._read    0x00002234        0x4 /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00002234                _read
+                0x00001eac       0x98 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00001eac                handler_irq_timer
+ .text.init     0x00001f44        0x4 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00001f44                init
+ .text._close   0x00001f48        0x4 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00001f48                _close
+ .text._exit    0x00001f4c       0x10 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00001f4c                _exit
+ .text._fstat   0x00001f5c        0x8 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00001f5c                _fstat
+ .text._isatty  0x00001f64        0x8 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00001f64                _isatty
+ .text._lseek   0x00001f6c        0x4 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00001f6c                _lseek
+ .text._read    0x00001f70        0x4 /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00001f70                _read
  .text._write_r
-                0x00002238        0xa /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00002238                _write_r
- .text._sbrk    0x00002242       0x2e /tmp/ccsKznAw.ltrans0.ltrans.o
-                0x00002242                _sbrk
- .text.atexit   0x00002270        0xa /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-atexit.o)
-                0x00002270                atexit
- .text.exit     0x0000227a       0x22 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-exit.o)
-                0x0000227a                exit
- .text.std      0x0000229c       0x6a /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
+                0x00001f74        0xa /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00001f74                _write_r
+ .text._sbrk    0x00001f7e       0x2e /tmp/cc0St0Sf.ltrans0.ltrans.o
+                0x00001f7e                _sbrk
+ .text.atexit   0x00001fac        0xa /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-atexit.o)
+                0x00001fac                atexit
+ .text.exit     0x00001fb6       0x22 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-exit.o)
+                0x00001fb6                exit
+ .text.std      0x00001fd8       0x6a /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
  .text.stdio_exit_handler
-                0x00002306       0x1a /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
+                0x00002042       0x1a /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
  .text.cleanup_stdio
-                0x00002320       0x42 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
+                0x0000205c       0x42 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
  .text.global_stdio_init.part.0
-                0x00002362       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
- .text.__sinit  0x00002394       0x18 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
-                0x00002394                __sinit
+                0x0000209e       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
+ .text.__sinit  0x000020d0       0x18 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
+                0x000020d0                __sinit
  .text._fwalk_sglue
-                0x000023ac       0x68 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fwalk.o)
-                0x000023ac                _fwalk_sglue
- .text.__sread  0x00002414       0x30 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-stdio.o)
-                0x00002414                __sread
+                0x000020e8       0x68 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fwalk.o)
+                0x000020e8                _fwalk_sglue
+ .text.__sread  0x00002150       0x30 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-stdio.o)
+                0x00002150                __sread
  .text.__swrite
-                0x00002444       0x4e /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-stdio.o)
-                0x00002444                __swrite
- .text.__sseek  0x00002492       0x36 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-stdio.o)
-                0x00002492                __sseek
+                0x00002180       0x4e /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-stdio.o)
+                0x00002180                __swrite
+ .text.__sseek  0x000021ce       0x36 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-stdio.o)
+                0x000021ce                __sseek
  .text.__sclose
-                0x000024c8        0x6 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-stdio.o)
-                0x000024c8                __sclose
+                0x00002204        0x6 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-stdio.o)
+                0x00002204                __sclose
  .text._close_r
-                0x000024ce       0x26 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-closer.o)
-                0x000024ce                _close_r
+                0x0000220a       0x26 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-closer.o)
+                0x0000220a                _close_r
  .text._lseek_r
-                0x000024f4       0x2a /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-lseekr.o)
-                0x000024f4                _lseek_r
- .text._read_r  0x0000251e       0x2a /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-readr.o)
-                0x0000251e                _read_r
+                0x00002230       0x2a /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-lseekr.o)
+                0x00002230                _lseek_r
+ .text._read_r  0x0000225a       0x2a /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-readr.o)
+                0x0000225a                _read_r
  .text.__libc_init_array
-                0x00002548       0x4e /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-init.o)
-                0x00002548                __libc_init_array
+                0x00002284       0x4e /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-init.o)
+                0x00002284                __libc_init_array
  .text.__libc_fini_array
-                0x00002596       0x2e /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fini.o)
-                0x00002596                __libc_fini_array
+                0x000022d2       0x2e /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fini.o)
+                0x000022d2                __libc_fini_array
  .text.__register_exitproc
-                0x000025c4       0x74 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-__atexit.o)
-                0x000025c4                __register_exitproc
+                0x00002300       0x74 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-__atexit.o)
+                0x00002300                __register_exitproc
  .text.__call_exitprocs
-                0x00002638       0xc4 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-__call_atexit.o)
-                0x00002638                __call_exitprocs
- .text._free_r  0x000026fc       0x9e /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-freer.o)
-                0x000026fc                _free_r
+                0x00002374       0xc4 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-__call_atexit.o)
+                0x00002374                __call_exitprocs
+ .text._free_r  0x00002438       0x9e /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-freer.o)
+                0x00002438                _free_r
  .text.sbrk_aligned
-                0x0000279a       0x54 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mallocr.o)
+                0x000024d6       0x54 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mallocr.o)
  .text._malloc_r
-                0x000027ee      0x118 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mallocr.o)
-                0x000027ee                _malloc_r
+                0x0000252a      0x118 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mallocr.o)
+                0x0000252a                _malloc_r
  .text.__malloc_lock
-                0x00002906        0x2 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mlock.o)
-                0x00002906                __malloc_lock
+                0x00002642        0x2 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mlock.o)
+                0x00002642                __malloc_lock
  .text.__malloc_unlock
-                0x00002908        0x2 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mlock.o)
-                0x00002908                __malloc_unlock
+                0x00002644        0x2 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mlock.o)
+                0x00002644                __malloc_unlock
  .text.__sflush_r
-                0x0000290a      0x130 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fflush.o)
-                0x0000290a                __sflush_r
+                0x00002646      0x130 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fflush.o)
+                0x00002646                __sflush_r
  .text._fflush_r
-                0x00002a3a       0x38 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fflush.o)
-                0x00002a3a                _fflush_r
- .text._sbrk_r  0x00002a72       0x28 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-sbrkr.o)
-                0x00002a72                _sbrk_r
- .text.printf   0x00002a9a       0x28 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-printf.o)
-                0x00002a9a                printf
-                0x00002a9a                iprintf
- .text.putchar  0x00002ac2        0xc /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putchar.o)
-                0x00002ac2                putchar
- .text._puts_r  0x00002ace       0xa4 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-puts.o)
-                0x00002ace                _puts_r
- .text.puts     0x00002b72        0x8 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-puts.o)
-                0x00002b72                puts
+                0x00002776       0x38 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fflush.o)
+                0x00002776                _fflush_r
+ .text._sbrk_r  0x000027ae       0x28 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-sbrkr.o)
+                0x000027ae                _sbrk_r
+ .text.printf   0x000027d6       0x28 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-printf.o)
+                0x000027d6                printf
+                0x000027d6                iprintf
+ .text._puts_r  0x000027fe       0xa4 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-puts.o)
+                0x000027fe                _puts_r
+ .text.puts     0x000028a2        0x8 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-puts.o)
+                0x000028a2                puts
  .text.__swbuf_r
-                0x00002b7a       0x98 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wbuf.o)
-                0x00002b7a                __swbuf_r
+                0x000028aa       0x98 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wbuf.o)
+                0x000028aa                __swbuf_r
  .text.__swsetup_r
-                0x00002c12       0xbe /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wsetup.o)
-                0x00002c12                __swsetup_r
- .text.memcmp   0x00002cd0       0x26 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memcmp.o)
-                0x00002cd0                memcmp
- .text.strlen   0x00002cf6       0x12 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-strlen.o)
-                0x00002cf6                strlen
+                0x00002942       0xbc /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wsetup.o)
+                0x00002942                __swsetup_r
+ .text.strlen   0x000029fe       0x12 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-strlen.o)
+                0x000029fe                strlen
  .text.__sfputc_r
-                0x00002d08       0x28 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf.o)
+                0x00002a10       0x28 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf.o)
  .text.__sfputs_r
-                0x00002d30       0x42 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf.o)
-                0x00002d30                __sfputs_r
+                0x00002a38       0x42 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf.o)
+                0x00002a38                __sfputs_r
  .text._vfprintf_r
-                0x00002d72      0x262 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf.o)
-                0x00002d72                _vfiprintf_r
-                0x00002d72                _vfprintf_r
+                0x00002a7a      0x262 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf.o)
+                0x00002a7a                _vfiprintf_r
+                0x00002a7a                _vfprintf_r
  .text._printf_common
-                0x00002fd4      0x112 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf_i.o)
-                0x00002fd4                _printf_common
+                0x00002cdc      0x112 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x00002cdc                _printf_common
  .text._printf_i
-                0x000030e6      0x260 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf_i.o)
-                0x000030e6                _printf_i
+                0x00002dee      0x260 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x00002dee                _printf_i
  .text.__swhatbuf_r
-                0x00003346       0x5a /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-makebuf.o)
-                0x00003346                __swhatbuf_r
+                0x0000304e       0x5a /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-makebuf.o)
+                0x0000304e                __swhatbuf_r
  .text.__smakebuf_r
-                0x000033a0       0x84 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-makebuf.o)
-                0x000033a0                __smakebuf_r
- .text._putc_r  0x00003424       0x58 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putc.o)
-                0x00003424                _putc_r
- .text.memchr   0x0000347c       0x1a /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memchr.o)
-                0x0000347c                memchr
+                0x000030a8       0x84 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-makebuf.o)
+                0x000030a8                __smakebuf_r
+ .text.memchr   0x0000312c       0x1a /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memchr.o)
+                0x0000312c                memchr
  .text._fstat_r
-                0x00003496       0x2a /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fstatr.o)
-                0x00003496                _fstat_r
+                0x00003146       0x2a /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fstatr.o)
+                0x00003146                _fstat_r
  .text._isatty_r
-                0x000034c0       0x28 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-isattyr.o)
-                0x000034c0                _isatty_r
+                0x00003170       0x28 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-isattyr.o)
+                0x00003170                _isatty_r
  .text.startup.main
-                0x000034e8      0x164 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
-                0x000034e8                main
+                0x00003198      0x38a CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
+                0x00003198                main
  *(.rodata)
+ *fill*         0x00003522        0x2 
+ .rodata        0x00003524       0x50 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
  *(.rodata*)
  .rodata.print_exc_msg.str1.4
-                0x0000364c       0x10 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00003574       0x10 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .rodata.handler_exception.str1.4
-                0x0000364c      0x102 /tmp/ccsKznAw.ltrans0.ltrans.o
- *fill*         0x0000364c        0x0 
+                0x00003574      0x102 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .rodata.handler_exception
-                0x0000364c       0x30 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00003574       0x30 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .rodata.handler_irq_software.str1.4
-                0x0000367c       0x19 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x000035a4       0x19 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .rodata.handler_irq_timer.str1.4
-                0x0000367c       0x16 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x000035a4       0x16 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .rodata._vfprintf_r.str1.4
-                0x0000367c       0x13 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf.o)
+                0x000035a4       0x13 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf.o)
  .rodata._printf_i.str1.4
-                0x0000367c       0x25 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x000035a4       0x25 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf_i.o)
  .rodata._printf_i
-                0x0000367c       0x58 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x000035a4       0x58 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf_i.o)
  .rodata.str1.4
-                0x000036d4      0x2d1 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
-                                0x14d (size before relaxing)
+                0x000035fc      0x339 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
+                                0x1b6 (size before relaxing)
  *(.srodata)
  *(.srodata*)
-                0x000039a8                        . = ALIGN (0x4)
- *fill*         0x000039a5        0x3 
-                0x000039a8                        _etext = .
+                0x00003938                        . = ALIGN (0x4)
+ *fill*         0x00003935        0x3 
+                0x00003938                        _etext = .
 
-.rela.dyn       0x000039a8        0x0 load address 0x400039a8
+.rela.dyn       0x00003938        0x0 load address 0x40003938
  .rela.text.start
-                0x000039a8        0x0 /tmp/cc5PDT4D.o
+                0x00003938        0x0 /tmp/ccLG88AZ.o
  .rela.text.__libc_init_array
-                0x000039a8        0x0 /tmp/cc5PDT4D.o
+                0x00003938        0x0 /tmp/ccLG88AZ.o
  .rela.text.__libc_fini_array
-                0x000039a8        0x0 /tmp/cc5PDT4D.o
+                0x00003938        0x0 /tmp/ccLG88AZ.o
  .rela.text.__register_exitproc
-                0x000039a8        0x0 /tmp/cc5PDT4D.o
+                0x00003938        0x0 /tmp/ccLG88AZ.o
  .rela.text._sbrk
-                0x000039a8        0x0 /tmp/cc5PDT4D.o
+                0x00003938        0x0 /tmp/ccLG88AZ.o
  .rela.sdata.brk
-                0x000039a8        0x0 /tmp/cc5PDT4D.o
+                0x00003938        0x0 /tmp/ccLG88AZ.o
  .rela.text._vfprintf_r
-                0x000039a8        0x0 /tmp/cc5PDT4D.o
+                0x00003938        0x0 /tmp/ccLG88AZ.o
 
 .data           0x0000e800      0x138 load address 0x4000e800
                 0x0000e800                        __data_start = .
@@ -1243,7 +1203,7 @@ LOAD CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applicatio
  *(.data)
  *(.data*)
  .data.peripherals
-                0x0000e800       0xd8 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x0000e800       0xd8 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .data.__sglue  0x0000e8d8        0xc /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
                 0x0000e8d8                __sglue
  .data._impure_data
@@ -1252,7 +1212,7 @@ LOAD CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applicatio
                 0x0000e930                        __SDATA_BEGIN__ = .
  *(.sdata)
  *(.sdata*)
- .sdata.brk     0x0000e930        0x4 /tmp/ccsKznAw.ltrans0.ltrans.o
+ .sdata.brk     0x0000e930        0x4 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .sdata._impure_ptr
                 0x0000e934        0x4 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-impure.o)
                 0x0000e934                _impure_ptr
@@ -1265,56 +1225,55 @@ LOAD CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applicatio
                 0x0000ea38                        . = (. + 0x100)
  *fill*         0x0000e938      0x100 
 
-.bss            0x0000ea38      0x210 load address 0x4000ea38
+.bss            0x0000ea38      0x208 load address 0x4000ea38
                 0x0000ea38                        . = ALIGN (0x4)
                 0x0000ea38                        __bss_start = .
  *(.bss)
  *(.bss*)
  .bss.dma_subsys_per
-                0x0000ea38       0x30 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x0000ea38       0x30 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .bss.__sf      0x0000ea68      0x138 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
                 0x0000ea68                __sf
  .bss.__atexit0
                 0x0000eba0       0x8c /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-__atexit.o)
                 0x0000eba0                __atexit0
  *(.sbss)
- .sbss          0x0000ec2c        0x8 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
  *(.sbss*)
  .sbss.__stdio_exit_handler
-                0x0000ec34        0x4 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
-                0x0000ec34                __stdio_exit_handler
- .sbss.errno    0x0000ec38        0x4 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-reent.o)
-                0x0000ec38                errno
+                0x0000ec2c        0x4 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
+                0x0000ec2c                __stdio_exit_handler
+ .sbss.errno    0x0000ec30        0x4 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-reent.o)
+                0x0000ec30                errno
  .sbss.__atexit
-                0x0000ec3c        0x4 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-__call_atexit.o)
-                0x0000ec3c                __atexit
+                0x0000ec34        0x4 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-__call_atexit.o)
+                0x0000ec34                __atexit
  .sbss.__malloc_sbrk_start
-                0x0000ec40        0x4 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mallocr.o)
-                0x0000ec40                __malloc_sbrk_start
+                0x0000ec38        0x4 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mallocr.o)
+                0x0000ec38                __malloc_sbrk_start
  .sbss.__malloc_free_list
-                0x0000ec44        0x4 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mallocr.o)
-                0x0000ec44                __malloc_free_list
+                0x0000ec3c        0x4 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mallocr.o)
+                0x0000ec3c                __malloc_free_list
  *(COMMON)
-                0x0000ec48                        . = ALIGN (0x4)
-                0x0000ec48                        __bss_end = .
-                0x0000ec48                        __BSS_END__ = .
-                0x4000ec48                        _lma_data_end = (((_lma_data_start + SIZEOF (.data)) + SIZEOF (.power_manager)) + SIZEOF (.bss))
+                0x0000ec40                        . = ALIGN (0x4)
+                0x0000ec40                        __bss_end = .
+                0x0000ec40                        __BSS_END__ = .
+                0x4000ec40                        _lma_data_end = (((_lma_data_start + SIZEOF (.data)) + SIZEOF (.power_manager)) + SIZEOF (.bss))
                 0x40000000                        _lma_vma_data_offset = (_lma_data_start - __data_start)
-                0x40003ce8                        _lma_text_end = ((((((_lma_text_start + SIZEOF (.vectors)) + SIZEOF (.init)) + SIZEOF (.text)) + SIZEOF (.data)) + SIZEOF (.power_manager)) + SIZEOF (.bss))
+                0x40003c78                        _lma_text_end = ((((((_lma_text_start + SIZEOF (.vectors)) + SIZEOF (.init)) + SIZEOF (.text)) + SIZEOF (.data)) + SIZEOF (.power_manager)) + SIZEOF (.bss))
                 0x40000000                        _lma_text_vma_offset = (_lma_text_start - __vector_start)
                 0x0000f000                        __global_pointer$ = MIN ((__SDATA_BEGIN__ + 0x800), MAX ((__DATA_BEGIN__ + 0x800), (__BSS_END__ - 0x800)))
 
-.heap           0x0000ec48    0x18000 load address 0x4000ec48
-                0x0000ec48                        PROVIDE (__heap_start = .)
+.heap           0x0000ec40    0x18000 load address 0x4000ec40
+                0x0000ec40                        PROVIDE (__heap_start = .)
                 0x00018000                        . = __heap_size
- *fill*         0x0000ec48    0x18000 
-                0x00026c48                        PROVIDE (__heap_end = .)
+ *fill*         0x0000ec40    0x18000 
+                0x00026c40                        PROVIDE (__heap_end = .)
 
-.stack          0x00026c50    0x18000 load address 0x4000ec50
+.stack          0x00026c40    0x18000 load address 0x4000ec40
                 [!provide]                        PROVIDE (__stack_start = .)
                 0x00018000                        . = __stack_size
- *fill*         0x00026c50    0x18000 
-                0x0003ec50                        PROVIDE (_sp = .)
+ *fill*         0x00026c40    0x18000 
+                0x0003ec40                        PROVIDE (_sp = .)
                 [!provide]                        PROVIDE (__stack_end = .)
                 [!provide]                        PROVIDE (__freertos_irq_stack_top = .)
 
@@ -1328,90 +1287,82 @@ OUTPUT(main.elf elf32-littleriscv)
 .riscv.attributes
                 0x00000000       0x5a
  .riscv.attributes
-                0x00000000       0x53 /tmp/cc5PDT4D.o
+                0x00000000       0x53 /tmp/ccLG88AZ.o
  .riscv.attributes
-                0x00000053       0x4a /tmp/ccfMD3FD.o
+                0x00000053       0x4a /tmp/ccnpIpt7.o
  .riscv.attributes
-                0x0000009d       0x55 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x0000009d       0x55 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .riscv.attributes
-                0x000000f2       0x4f /tmp/ccT3ERZ5.o
+                0x000000f2       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-atexit.o)
  .riscv.attributes
-                0x00000141       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-atexit.o)
+                0x00000126       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-exit.o)
  .riscv.attributes
-                0x00000175       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-exit.o)
+                0x0000015a       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
  .riscv.attributes
-                0x000001a9       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-findfp.o)
+                0x0000018e       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fwalk.o)
  .riscv.attributes
-                0x000001dd       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fwalk.o)
+                0x000001c2       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-stdio.o)
  .riscv.attributes
-                0x00000211       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-stdio.o)
+                0x000001f6       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-closer.o)
  .riscv.attributes
-                0x00000245       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-closer.o)
+                0x0000022a       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-reent.o)
  .riscv.attributes
-                0x00000279       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-reent.o)
+                0x0000025e       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-impure.o)
  .riscv.attributes
-                0x000002ad       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-impure.o)
+                0x00000292       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-lseekr.o)
  .riscv.attributes
-                0x000002e1       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-lseekr.o)
+                0x000002c6       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-readr.o)
  .riscv.attributes
-                0x00000315       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-readr.o)
+                0x000002fa       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-init.o)
  .riscv.attributes
-                0x00000349       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-init.o)
+                0x0000032e       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fini.o)
  .riscv.attributes
-                0x0000037d       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fini.o)
+                0x00000362       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memset.o)
  .riscv.attributes
-                0x000003b1       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memset.o)
+                0x00000394       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-__atexit.o)
  .riscv.attributes
-                0x000003e3       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-__atexit.o)
+                0x000003c8       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-__call_atexit.o)
  .riscv.attributes
-                0x00000417       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-__call_atexit.o)
+                0x000003fc       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-freer.o)
  .riscv.attributes
-                0x0000044b       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-freer.o)
+                0x00000430       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mallocr.o)
  .riscv.attributes
-                0x0000047f       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mallocr.o)
+                0x00000464       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mlock.o)
  .riscv.attributes
-                0x000004b3       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-mlock.o)
+                0x00000498       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fflush.o)
  .riscv.attributes
-                0x000004e7       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fflush.o)
+                0x000004cc       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-sbrkr.o)
  .riscv.attributes
-                0x0000051b       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-sbrkr.o)
+                0x00000500       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-printf.o)
  .riscv.attributes
-                0x0000054f       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-printf.o)
+                0x00000534       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-puts.o)
  .riscv.attributes
-                0x00000583       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putchar.o)
+                0x00000568       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wbuf.o)
  .riscv.attributes
-                0x000005b7       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-puts.o)
+                0x0000059c       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wsetup.o)
  .riscv.attributes
-                0x000005eb       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wbuf.o)
+                0x000005d0       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memcpy-asm.o)
  .riscv.attributes
-                0x0000061f       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wsetup.o)
+                0x00000602       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-strlen.o)
  .riscv.attributes
-                0x00000653       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memcmp.o)
+                0x00000636       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf.o)
  .riscv.attributes
-                0x00000687       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memcpy-asm.o)
+                0x0000066a       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf_i.o)
  .riscv.attributes
-                0x000006b9       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-strlen.o)
+                0x0000069e       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-makebuf.o)
  .riscv.attributes
-                0x000006ed       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf.o)
+                0x000006d2       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memchr.o)
  .riscv.attributes
-                0x00000721       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x00000706       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fstatr.o)
  .riscv.attributes
-                0x00000755       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-makebuf.o)
+                0x0000073a       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-isattyr.o)
  .riscv.attributes
-                0x00000789       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putc.o)
+                0x0000076e       0x2a /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
  .riscv.attributes
-                0x000007bd       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memchr.o)
- .riscv.attributes
-                0x000007f1       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fstatr.o)
- .riscv.attributes
-                0x00000825       0x34 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-isattyr.o)
- .riscv.attributes
-                0x00000859       0x2a /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
- .riscv.attributes
-                0x00000883       0x55 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
+                0x00000798       0x55 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
 
 .comment        0x00000000       0x31
- .comment       0x00000000       0x32 /tmp/ccsKznAw.ltrans0.ltrans.o
+ .comment       0x00000000       0x32 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .comment       0x00000000       0x31 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-atexit.o)
                                  0x32 (size before relaxing)
  .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-exit.o)
@@ -1433,26 +1384,23 @@ OUTPUT(main.elf elf32-littleriscv)
  .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fflush.o)
  .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-sbrkr.o)
  .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-printf.o)
- .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putchar.o)
  .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-puts.o)
  .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wbuf.o)
  .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wsetup.o)
- .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memcmp.o)
  .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-strlen.o)
  .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf.o)
  .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-nano-vfprintf_i.o)
  .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-makebuf.o)
- .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putc.o)
  .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memchr.o)
  .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fstatr.o)
  .comment       0x00000031       0x32 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-isattyr.o)
  .comment       0x00000031       0x32 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
- .comment       0x00000031       0x32 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
+ .comment       0x00000031       0x32 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
 
 .note.GNU-stack
                 0x00000000        0x0
  .note.GNU-stack
-                0x00000000        0x0 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000        0x0 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .note.GNU-stack
                 0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-atexit.o)
  .note.GNU-stack
@@ -1494,15 +1442,11 @@ OUTPUT(main.elf elf32-littleriscv)
  .note.GNU-stack
                 0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-printf.o)
  .note.GNU-stack
-                0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putchar.o)
- .note.GNU-stack
                 0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-puts.o)
  .note.GNU-stack
                 0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wbuf.o)
  .note.GNU-stack
                 0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-wsetup.o)
- .note.GNU-stack
-                0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memcmp.o)
  .note.GNU-stack
                 0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-strlen.o)
  .note.GNU-stack
@@ -1512,8 +1456,6 @@ OUTPUT(main.elf elf32-littleriscv)
  .note.GNU-stack
                 0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-makebuf.o)
  .note.GNU-stack
-                0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-putc.o)
- .note.GNU-stack
                 0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-memchr.o)
  .note.GNU-stack
                 0x00000000        0x0 /software/riscv/riscv32-corev/riscv32-corev-elf/lib/libc_nano.a(libc_a-fstatr.o)
@@ -1522,209 +1464,194 @@ OUTPUT(main.elf elf32-littleriscv)
  .note.GNU-stack
                 0x00000000        0x0 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
  .note.GNU-stack
-                0x00000000        0x0 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
+                0x00000000        0x0 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
 
-.debug_line     0x00000000     0x3f27
- .debug_line    0x00000000      0x140 /tmp/cc5PDT4D.o
- .debug_line    0x00000140      0x115 /tmp/ccfMD3FD.o
- .debug_line    0x00000255     0x2efc /tmp/ccsKznAw.ltrans0.ltrans.o
- .debug_line    0x00003151       0x51 /tmp/ccoYikHX.debug.temp.o
- .debug_line    0x000031a2       0x89 /tmp/ccMDZEG4.debug.temp.o
- .debug_line    0x0000322b       0x56 /tmp/ccUn4erP.debug.temp.o
- .debug_line    0x00003281       0x56 /tmp/cc0BFoJG.debug.temp.o
- .debug_line    0x000032d7       0x56 /tmp/ccm3V3v2.debug.temp.o
- .debug_line    0x0000332d       0x5f /tmp/ccPbiUuC.debug.temp.o
- .debug_line    0x0000338c       0x68 /tmp/cctua3SN.debug.temp.o
- .debug_line    0x000033f4       0x9a /tmp/ccUpTkKd.debug.temp.o
- .debug_line    0x0000348e       0x5a /tmp/ccPLvM4x.debug.temp.o
- .debug_line    0x000034e8       0x56 /tmp/ccjKq3nJ.debug.temp.o
- .debug_line    0x0000353e       0x68 /tmp/cceutGuo.debug.temp.o
- .debug_line    0x000035a6       0x4d /tmp/ccjSMp6W.debug.temp.o
- .debug_line    0x000035f3       0x3a /tmp/ccfUhNgL.debug.temp.o
- .debug_line    0x0000362d       0xb0 /tmp/cc03XKaS.debug.temp.o
- .debug_line    0x000036dd       0x5f /tmp/ccH4oMPK.debug.temp.o
- .debug_line    0x0000373c       0x68 /tmp/ccDY2apG.debug.temp.o
- .debug_line    0x000037a4       0x63 /tmp/ccxGR43T.debug.temp.o
- .debug_line    0x00003807      0x368 /tmp/ccT3ERZ5.o
- .debug_line    0x00003b6f       0xa1 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
- .debug_line    0x00003c10      0x317 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
+.debug_line     0x00000000     0x3fce
+ .debug_line    0x00000000      0x140 /tmp/ccLG88AZ.o
+ .debug_line    0x00000140      0x115 /tmp/ccnpIpt7.o
+ .debug_line    0x00000255     0x2c7f /tmp/cc0St0Sf.ltrans0.ltrans.o
+ .debug_line    0x00002ed4       0x89 /tmp/ccKEp5Ub.debug.temp.o
+ .debug_line    0x00002f5d       0x56 /tmp/cciexjhv.debug.temp.o
+ .debug_line    0x00002fb3       0x56 /tmp/ccdDkzyC.debug.temp.o
+ .debug_line    0x00003009       0x56 /tmp/cc5Bl7G1.debug.temp.o
+ .debug_line    0x0000305f       0x5f /tmp/cc0nzZyH.debug.temp.o
+ .debug_line    0x000030be       0x68 /tmp/ccxLBuID.debug.temp.o
+ .debug_line    0x00003126       0x9a /tmp/ccabubXE.debug.temp.o
+ .debug_line    0x000031c0       0x5a /tmp/ccspsGsa.debug.temp.o
+ .debug_line    0x0000321a       0x56 /tmp/ccVxEgre.debug.temp.o
+ .debug_line    0x00003270       0x68 /tmp/cczujzJv.debug.temp.o
+ .debug_line    0x000032d8       0x4d /tmp/cc09N2fP.debug.temp.o
+ .debug_line    0x00003325       0x3a /tmp/ccKFZqEG.debug.temp.o
+ .debug_line    0x0000335f       0xb0 /tmp/ccN4k4YR.debug.temp.o
+ .debug_line    0x0000340f       0x5f /tmp/ccdC2j9E.debug.temp.o
+ .debug_line    0x0000346e       0x68 /tmp/ccye1fEG.debug.temp.o
+ .debug_line    0x000034d6       0x63 /tmp/ccbrjimP.debug.temp.o
+ .debug_line    0x00003539       0xa1 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
+ .debug_line    0x000035da      0x9f4 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
 
 .debug_line_str
-                0x00000000      0xe86
+                0x00000000      0xe22
  .debug_line_str
-                0x00000000      0xe86 /tmp/cc5PDT4D.o
+                0x00000000      0xe22 /tmp/ccLG88AZ.o
                                  0x92 (size before relaxing)
  .debug_line_str
-                0x00000e86       0x95 /tmp/ccfMD3FD.o
+                0x00000e22       0x95 /tmp/ccnpIpt7.o
  .debug_line_str
-                0x00000e86      0x540 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000e22      0x4ee /tmp/cc0St0Sf.ltrans0.ltrans.o
  .debug_line_str
-                0x00000e86      0x18f /tmp/ccoYikHX.debug.temp.o
+                0x00000e22      0x2c9 /tmp/ccKEp5Ub.debug.temp.o
  .debug_line_str
-                0x00000e86      0x2c9 /tmp/ccMDZEG4.debug.temp.o
+                0x00000e22      0x177 /tmp/cciexjhv.debug.temp.o
  .debug_line_str
-                0x00000e86      0x177 /tmp/ccUn4erP.debug.temp.o
+                0x00000e22      0x1ba /tmp/ccdDkzyC.debug.temp.o
  .debug_line_str
-                0x00000e86      0x1ba /tmp/cc0BFoJG.debug.temp.o
+                0x00000e22      0x17e /tmp/cc5Bl7G1.debug.temp.o
  .debug_line_str
-                0x00000e86      0x17e /tmp/ccm3V3v2.debug.temp.o
+                0x00000e22      0x1c1 /tmp/cc0nzZyH.debug.temp.o
  .debug_line_str
-                0x00000e86      0x1c1 /tmp/ccPbiUuC.debug.temp.o
+                0x00000e22      0x21f /tmp/ccxLBuID.debug.temp.o
  .debug_line_str
-                0x00000e86      0x21f /tmp/cctua3SN.debug.temp.o
+                0x00000e22      0x3a4 /tmp/ccabubXE.debug.temp.o
  .debug_line_str
-                0x00000e86      0x3a4 /tmp/ccUpTkKd.debug.temp.o
+                0x00000e22      0x1cf /tmp/ccspsGsa.debug.temp.o
  .debug_line_str
-                0x00000e86      0x1cf /tmp/ccPLvM4x.debug.temp.o
+                0x00000e22      0x196 /tmp/ccVxEgre.debug.temp.o
  .debug_line_str
-                0x00000e86      0x196 /tmp/ccjKq3nJ.debug.temp.o
+                0x00000e22      0x20b /tmp/cczujzJv.debug.temp.o
  .debug_line_str
-                0x00000e86      0x20b /tmp/cceutGuo.debug.temp.o
+                0x00000e22      0x134 /tmp/cc09N2fP.debug.temp.o
  .debug_line_str
-                0x00000e86      0x134 /tmp/ccjSMp6W.debug.temp.o
+                0x00000e22       0xc9 /tmp/ccKFZqEG.debug.temp.o
  .debug_line_str
-                0x00000e86       0xc9 /tmp/ccfUhNgL.debug.temp.o
+                0x00000e22      0x331 /tmp/ccN4k4YR.debug.temp.o
  .debug_line_str
-                0x00000e86      0x331 /tmp/cc03XKaS.debug.temp.o
+                0x00000e22      0x1c2 /tmp/ccdC2j9E.debug.temp.o
  .debug_line_str
-                0x00000e86      0x1c2 /tmp/ccH4oMPK.debug.temp.o
+                0x00000e22      0x22b /tmp/ccye1fEG.debug.temp.o
  .debug_line_str
-                0x00000e86      0x22b /tmp/ccDY2apG.debug.temp.o
+                0x00000e22      0x220 /tmp/ccbrjimP.debug.temp.o
  .debug_line_str
-                0x00000e86      0x220 /tmp/ccxGR43T.debug.temp.o
+                0x00000e22      0x106 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
  .debug_line_str
-                0x00000e86       0x99 /tmp/ccT3ERZ5.o
- .debug_line_str
-                0x00000e86      0x106 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
- .debug_line_str
-                0x00000e86      0x225 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
+                0x00000e22      0x1ca CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
 
-.debug_info     0x00000000     0xc7f1
- .debug_info    0x00000000       0x49 /tmp/cc5PDT4D.o
- .debug_info    0x00000049       0x23 /tmp/ccfMD3FD.o
- .debug_info    0x0000006c     0x289c /tmp/ccsKznAw.ltrans0.ltrans.o
- .debug_info    0x00002908      0x766 /tmp/ccoYikHX.debug.temp.o
-                0x00002908                fips202.c.c9aa224c
- .debug_info    0x0000306e     0x1bb0 /tmp/ccMDZEG4.debug.temp.o
-                0x0000306e                w25q.c.a2dff0dd
- .debug_info    0x00004c1e      0xb01 /tmp/ccUn4erP.debug.temp.o
-                0x00004c1e                dma.c.c0cca2b9
- .debug_info    0x0000571f      0x36c /tmp/cc0BFoJG.debug.temp.o
-                0x0000571f                fast_intr_ctrl.c.7d037d2d
- .debug_info    0x00005a8b      0x884 /tmp/ccm3V3v2.debug.temp.o
-                0x00005a8b                gpio.c.64ed1e87
- .debug_info    0x0000630f      0xb81 /tmp/ccPbiUuC.debug.temp.o
-                0x0000630f                i2c.c.5ad6d072
- .debug_info    0x00006e90      0x4eb /tmp/cctua3SN.debug.temp.o
-                0x00006e90                im2col.c.f2734e88
- .debug_info    0x0000737b      0x8e0 /tmp/ccUpTkKd.debug.temp.o
-                0x0000737b                rv_plic.c.ac6fce69
- .debug_info    0x00007c5b      0x238 /tmp/ccPLvM4x.debug.temp.o
-                0x00007c5b                soc_ctrl.c.90a415f0
- .debug_info    0x00007e93      0xa6a /tmp/ccjKq3nJ.debug.temp.o
-                0x00007e93                spi_host.c.5c9fd260
- .debug_info    0x000088fd      0x519 /tmp/cceutGuo.debug.temp.o
-                0x000088fd                uart.c.6fed57cf
- .debug_info    0x00008e16      0x174 /tmp/ccjSMp6W.debug.temp.o
-                0x00008e16                handler.c.1cdb0002
- .debug_info    0x00008f8a       0x32 /tmp/ccfUhNgL.debug.temp.o
-                0x00008f8a                init.c.13353d22
- .debug_info    0x00008fbc     0x123e /tmp/cc03XKaS.debug.temp.o
-                0x00008fbc                syscalls.c.b6d2745e
- .debug_info    0x0000a1fa      0x496 /tmp/ccH4oMPK.debug.temp.o
-                0x0000a1fa                dma_sdk.c.7df44329
- .debug_info    0x0000a690     0x1563 /tmp/ccDY2apG.debug.temp.o
-                0x0000a690                spi_sdk.c.e26edb40
- .debug_info    0x0000bbf3      0x68e /tmp/ccxGR43T.debug.temp.o
-                0x0000bbf3                heap.cpp.446b5e30
- .debug_info    0x0000c281       0x25 /tmp/ccT3ERZ5.o
- .debug_info    0x0000c2a6       0xe6 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
- .debug_info    0x0000c38c      0x465 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
+.debug_info     0x00000000     0xbf6c
+ .debug_info    0x00000000       0x49 /tmp/ccLG88AZ.o
+ .debug_info    0x00000049       0x23 /tmp/ccnpIpt7.o
+ .debug_info    0x0000006c     0x270e /tmp/cc0St0Sf.ltrans0.ltrans.o
+ .debug_info    0x0000277a     0x1bb0 /tmp/ccKEp5Ub.debug.temp.o
+                0x0000277a                w25q.c.a2dff0dd
+ .debug_info    0x0000432a      0xb01 /tmp/cciexjhv.debug.temp.o
+                0x0000432a                dma.c.c0cca2b9
+ .debug_info    0x00004e2b      0x36c /tmp/ccdDkzyC.debug.temp.o
+                0x00004e2b                fast_intr_ctrl.c.7d037d2d
+ .debug_info    0x00005197      0x884 /tmp/cc5Bl7G1.debug.temp.o
+                0x00005197                gpio.c.64ed1e87
+ .debug_info    0x00005a1b      0xb81 /tmp/cc0nzZyH.debug.temp.o
+                0x00005a1b                i2c.c.5ad6d072
+ .debug_info    0x0000659c      0x4eb /tmp/ccxLBuID.debug.temp.o
+                0x0000659c                im2col.c.f2734e88
+ .debug_info    0x00006a87      0x8e0 /tmp/ccabubXE.debug.temp.o
+                0x00006a87                rv_plic.c.ac6fce69
+ .debug_info    0x00007367      0x238 /tmp/ccspsGsa.debug.temp.o
+                0x00007367                soc_ctrl.c.90a415f0
+ .debug_info    0x0000759f      0xa6a /tmp/ccVxEgre.debug.temp.o
+                0x0000759f                spi_host.c.5c9fd260
+ .debug_info    0x00008009      0x519 /tmp/cczujzJv.debug.temp.o
+                0x00008009                uart.c.6fed57cf
+ .debug_info    0x00008522      0x174 /tmp/cc09N2fP.debug.temp.o
+                0x00008522                handler.c.1cdb0002
+ .debug_info    0x00008696       0x32 /tmp/ccKFZqEG.debug.temp.o
+                0x00008696                init.c.13353d22
+ .debug_info    0x000086c8     0x123e /tmp/ccN4k4YR.debug.temp.o
+                0x000086c8                syscalls.c.b6d2745e
+ .debug_info    0x00009906      0x496 /tmp/ccdC2j9E.debug.temp.o
+                0x00009906                dma_sdk.c.7df44329
+ .debug_info    0x00009d9c     0x1563 /tmp/ccye1fEG.debug.temp.o
+                0x00009d9c                spi_sdk.c.e26edb40
+ .debug_info    0x0000b2ff      0x68e /tmp/ccbrjimP.debug.temp.o
+                0x0000b2ff                heap.cpp.446b5e30
+ .debug_info    0x0000b98d       0xe6 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
+ .debug_info    0x0000ba73      0x4f9 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
 
-.debug_abbrev   0x00000000     0x2251
- .debug_abbrev  0x00000000       0x28 /tmp/cc5PDT4D.o
- .debug_abbrev  0x00000028       0x12 /tmp/ccfMD3FD.o
- .debug_abbrev  0x0000003a      0x1dc /tmp/ccsKznAw.ltrans0.ltrans.o
- .debug_abbrev  0x00000216      0x1bc /tmp/ccoYikHX.debug.temp.o
- .debug_abbrev  0x000003d2      0x352 /tmp/ccMDZEG4.debug.temp.o
- .debug_abbrev  0x00000724      0x1c0 /tmp/ccUn4erP.debug.temp.o
- .debug_abbrev  0x000008e4      0x120 /tmp/cc0BFoJG.debug.temp.o
- .debug_abbrev  0x00000a04      0x1f5 /tmp/ccm3V3v2.debug.temp.o
- .debug_abbrev  0x00000bf9      0x206 /tmp/ccPbiUuC.debug.temp.o
- .debug_abbrev  0x00000dff      0x1c5 /tmp/cctua3SN.debug.temp.o
- .debug_abbrev  0x00000fc4      0x287 /tmp/ccUpTkKd.debug.temp.o
- .debug_abbrev  0x0000124b       0xdc /tmp/ccPLvM4x.debug.temp.o
- .debug_abbrev  0x00001327      0x208 /tmp/ccjKq3nJ.debug.temp.o
- .debug_abbrev  0x0000152f      0x14c /tmp/cceutGuo.debug.temp.o
- .debug_abbrev  0x0000167b      0x115 /tmp/ccjSMp6W.debug.temp.o
- .debug_abbrev  0x00001790       0x2c /tmp/ccfUhNgL.debug.temp.o
- .debug_abbrev  0x000017bc      0x2dd /tmp/cc03XKaS.debug.temp.o
- .debug_abbrev  0x00001a99      0x150 /tmp/ccH4oMPK.debug.temp.o
- .debug_abbrev  0x00001be9      0x258 /tmp/ccDY2apG.debug.temp.o
- .debug_abbrev  0x00001e41      0x1e7 /tmp/ccxGR43T.debug.temp.o
- .debug_abbrev  0x00002028       0x14 /tmp/ccT3ERZ5.o
- .debug_abbrev  0x0000203c       0x65 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
- .debug_abbrev  0x000020a1      0x1b0 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
+.debug_abbrev   0x00000000     0x202c
+ .debug_abbrev  0x00000000       0x28 /tmp/ccLG88AZ.o
+ .debug_abbrev  0x00000028       0x12 /tmp/ccnpIpt7.o
+ .debug_abbrev  0x0000003a      0x1c4 /tmp/cc0St0Sf.ltrans0.ltrans.o
+ .debug_abbrev  0x000001fe      0x352 /tmp/ccKEp5Ub.debug.temp.o
+ .debug_abbrev  0x00000550      0x1c0 /tmp/cciexjhv.debug.temp.o
+ .debug_abbrev  0x00000710      0x120 /tmp/ccdDkzyC.debug.temp.o
+ .debug_abbrev  0x00000830      0x1f5 /tmp/cc5Bl7G1.debug.temp.o
+ .debug_abbrev  0x00000a25      0x206 /tmp/cc0nzZyH.debug.temp.o
+ .debug_abbrev  0x00000c2b      0x1c5 /tmp/ccxLBuID.debug.temp.o
+ .debug_abbrev  0x00000df0      0x287 /tmp/ccabubXE.debug.temp.o
+ .debug_abbrev  0x00001077       0xdc /tmp/ccspsGsa.debug.temp.o
+ .debug_abbrev  0x00001153      0x208 /tmp/ccVxEgre.debug.temp.o
+ .debug_abbrev  0x0000135b      0x14c /tmp/cczujzJv.debug.temp.o
+ .debug_abbrev  0x000014a7      0x115 /tmp/cc09N2fP.debug.temp.o
+ .debug_abbrev  0x000015bc       0x2c /tmp/ccKFZqEG.debug.temp.o
+ .debug_abbrev  0x000015e8      0x2dd /tmp/ccN4k4YR.debug.temp.o
+ .debug_abbrev  0x000018c5      0x150 /tmp/ccdC2j9E.debug.temp.o
+ .debug_abbrev  0x00001a15      0x258 /tmp/ccye1fEG.debug.temp.o
+ .debug_abbrev  0x00001c6d      0x1e7 /tmp/ccbrjimP.debug.temp.o
+ .debug_abbrev  0x00001e54       0x65 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
+ .debug_abbrev  0x00001eb9      0x173 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
 
-.debug_aranges  0x00000000      0x320
+.debug_aranges  0x00000000      0x2f8
  .debug_aranges
-                0x00000000       0x20 /tmp/cc5PDT4D.o
+                0x00000000       0x20 /tmp/ccLG88AZ.o
  .debug_aranges
-                0x00000020       0x28 /tmp/ccfMD3FD.o
+                0x00000020       0x28 /tmp/ccnpIpt7.o
  .debug_aranges
-                0x00000048      0x278 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000048      0x270 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .debug_aranges
-                0x000002c0       0x20 /tmp/ccT3ERZ5.o
+                0x000002b8       0x20 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
  .debug_aranges
-                0x000002e0       0x20 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
- .debug_aranges
-                0x00000300       0x20 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
+                0x000002d8       0x20 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
 
-.debug_str      0x00000000     0x4ec5
- .debug_str     0x00000000     0x4ec5 /tmp/cc5PDT4D.o
+.debug_str      0x00000000     0x4a47
+ .debug_str     0x00000000     0x4a47 /tmp/ccLG88AZ.o
                                  0xb4 (size before relaxing)
- .debug_str     0x00004ec5       0xa4 /tmp/ccfMD3FD.o
- .debug_str     0x00004ec5      0x14a /tmp/ccsKznAw.ltrans0.ltrans.o
- .debug_str     0x00004ec5      0x591 /tmp/ccoYikHX.debug.temp.o
- .debug_str     0x00004ec5     0x13b7 /tmp/ccMDZEG4.debug.temp.o
- .debug_str     0x00004ec5      0xb32 /tmp/ccUn4erP.debug.temp.o
- .debug_str     0x00004ec5      0x6bd /tmp/cc0BFoJG.debug.temp.o
- .debug_str     0x00004ec5      0x895 /tmp/ccm3V3v2.debug.temp.o
- .debug_str     0x00004ec5      0xac2 /tmp/ccPbiUuC.debug.temp.o
- .debug_str     0x00004ec5      0x511 /tmp/cctua3SN.debug.temp.o
- .debug_str     0x00004ec5      0x84d /tmp/ccUpTkKd.debug.temp.o
- .debug_str     0x00004ec5      0x2ab /tmp/ccPLvM4x.debug.temp.o
- .debug_str     0x00004ec5      0x961 /tmp/ccjKq3nJ.debug.temp.o
- .debug_str     0x00004ec5      0x41f /tmp/cceutGuo.debug.temp.o
- .debug_str     0x00004ec5      0x297 /tmp/ccjSMp6W.debug.temp.o
- .debug_str     0x00004ec5       0xc7 /tmp/ccfUhNgL.debug.temp.o
- .debug_str     0x00004ec5      0xaf7 /tmp/cc03XKaS.debug.temp.o
- .debug_str     0x00004ec5      0x465 /tmp/ccH4oMPK.debug.temp.o
- .debug_str     0x00004ec5      0xfce /tmp/ccDY2apG.debug.temp.o
- .debug_str     0x00004ec5      0x351 /tmp/ccxGR43T.debug.temp.o
- .debug_str     0x00004ec5       0xa8 /tmp/ccT3ERZ5.o
- .debug_str     0x00004ec5      0x192 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
- .debug_str     0x00004ec5      0x1f8 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
+ .debug_str     0x00004a47       0xa4 /tmp/ccnpIpt7.o
+ .debug_str     0x00004a47      0x132 /tmp/cc0St0Sf.ltrans0.ltrans.o
+ .debug_str     0x00004a47     0x13b7 /tmp/ccKEp5Ub.debug.temp.o
+ .debug_str     0x00004a47      0xb32 /tmp/cciexjhv.debug.temp.o
+ .debug_str     0x00004a47      0x6bd /tmp/ccdDkzyC.debug.temp.o
+ .debug_str     0x00004a47      0x895 /tmp/cc5Bl7G1.debug.temp.o
+ .debug_str     0x00004a47      0xac2 /tmp/cc0nzZyH.debug.temp.o
+ .debug_str     0x00004a47      0x511 /tmp/ccxLBuID.debug.temp.o
+ .debug_str     0x00004a47      0x84d /tmp/ccabubXE.debug.temp.o
+ .debug_str     0x00004a47      0x2ab /tmp/ccspsGsa.debug.temp.o
+ .debug_str     0x00004a47      0x961 /tmp/ccVxEgre.debug.temp.o
+ .debug_str     0x00004a47      0x41f /tmp/cczujzJv.debug.temp.o
+ .debug_str     0x00004a47      0x297 /tmp/cc09N2fP.debug.temp.o
+ .debug_str     0x00004a47       0xc7 /tmp/ccKFZqEG.debug.temp.o
+ .debug_str     0x00004a47      0xaf7 /tmp/ccN4k4YR.debug.temp.o
+ .debug_str     0x00004a47      0x465 /tmp/ccdC2j9E.debug.temp.o
+ .debug_str     0x00004a47      0xfce /tmp/ccye1fEG.debug.temp.o
+ .debug_str     0x00004a47      0x351 /tmp/ccbrjimP.debug.temp.o
+ .debug_str     0x00004a47      0x192 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
+ .debug_str     0x00004a47      0x1b8 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
 
 .debug_rnglists
-                0x00000000      0x705
+                0x00000000      0x776
  .debug_rnglists
-                0x00000000       0x1a /tmp/ccfMD3FD.o
+                0x00000000       0x1a /tmp/ccnpIpt7.o
  .debug_rnglists
-                0x0000001a      0x6ad /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x0000001a      0x663 /tmp/cc0St0Sf.ltrans0.ltrans.o
  .debug_rnglists
-                0x000006c7       0x3e CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
+                0x0000067d       0xf9 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
 
 .debug_loclists
-                0x00000000     0x1802
+                0x00000000     0x17d1
  .debug_loclists
-                0x00000000     0x16e7 /tmp/ccsKznAw.ltrans0.ltrans.o
+                0x00000000     0x15ae /tmp/cc0St0Sf.ltrans0.ltrans.o
  .debug_loclists
-                0x000016e7       0x20 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
+                0x000015ae       0x20 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
  .debug_loclists
-                0x00001707       0xfb CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
+                0x000015ce      0x203 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj
 
-.debug_frame    0x00000000     0x178c
- .debug_frame   0x00000000     0x1724 /tmp/ccsKznAw.ltrans0.ltrans.o
- .debug_frame   0x00001724       0x20 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
- .debug_frame   0x00001744       0x48 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/keccak-abs/main.c.obj
+.debug_frame    0x00000000     0x176c
+ .debug_frame   0x00000000     0x16e8 /tmp/cc0St0Sf.ltrans0.ltrans.o
+ .debug_frame   0x000016e8       0x20 /software/riscv/riscv32-corev/bin/../lib/gcc/riscv32-corev-elf/14.1.0/rv32im/ilp32/libgcc.a(_bswapsi2.o)
+ .debug_frame   0x00001708       0x64 CMakeFiles/main.elf.dir/home/thesis/giuseppe.maganuco/HORCRUX/sw/applications/tests/mldsa-unpack-z/main.c.obj

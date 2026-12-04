@@ -142,40 +142,25 @@ module cve2_id_stage
   output logic                      rf_ren_c_o,
 
   // CORE-V-XIF
-  // Compressed Interface
-  output logic [3:0]    x_compressed_id_o,
   
+  input logic [31:0]    hart_id_i,
   // Issue Interface
   output logic          x_issue_valid_o,
   input  logic          x_issue_ready_i,
   output x_issue_req_t  x_issue_req_o,
   input  x_issue_resp_t x_issue_resp_i,
 
-  // Commit Interface
-  output logic      x_commit_valid_o,
-  output x_commit_t x_commit_o,
-  
-  // Memory request/response Interface
-  input  logic        x_mem_valid_i,
-  output logic        x_mem_ready_o,
-  input  x_mem_req_t  x_mem_req_i,
-  output x_mem_resp_t x_mem_resp_o,
+  // Register Interface
+  output x_register_t   x_register_o,
 
-  // Memory Result Interface
-  output logic x_mem_result_valid_o,
-  output logic x_mem_result_err_o,
-  
-  // Core internal xif memory signals 
-  output logic        x_mem_instr_ex_o,
-  output logic [ 3:0] x_mem_id_ex_o,
-  input  logic        x_mem_instr_wb_i,
+  // Commit Interface
+  output logic          x_commit_valid_o,
+  output x_commit_t     x_commit_o,
 
   // Result Interface
-  input  logic      x_result_valid_i,
-  output logic      x_result_ready_o,
-  input  x_result_t x_result_i,
-  output logic      x_result_valid_assigned_o,
-
+  input  logic          x_result_valid_i,
+  output logic          x_result_ready_o,
+  input  x_result_t     x_result_i,
 
   // Register file write (via writeback)
   output logic [4:0]                rf_waddr_id_o,
@@ -239,36 +224,28 @@ module cve2_id_stage
 
   // Register file interface
 
-  rf_wd_sel_e  rf_wdata_sel;
-  logic        rf_we_dec, rf_we_raw;
-  logic        rf_ren_a, rf_ren_b;
-  logic        rf_ren_a_dec, rf_ren_b_dec;
+  logic [COREV_X_IF:0]  rf_wdata_sel;
+  logic                 rf_we_dec, rf_we_raw;
+  logic                 rf_ren_a, rf_ren_b, rf_ren_c;
+  logic                 rf_ren_a_dec, rf_ren_b_dec, rf_ren_c_dec;
+  logic [4:0]           rf_waddr_id; 
 
   // Read enables should only be asserted for valid and legal instructions
   assign rf_ren_a = instr_valid_i & ~instr_fetch_err_i & ~illegal_insn_o & rf_ren_a_dec;
   assign rf_ren_b = instr_valid_i & ~instr_fetch_err_i & ~illegal_insn_o & rf_ren_b_dec;
+  assign rf_ren_c = instr_valid_i & ~instr_fetch_err_i & ~illegal_insn_o & rf_ren_c_dec;
 
   assign rf_ren_a_o = rf_ren_a;
   assign rf_ren_b_o = rf_ren_b;
+  assign rf_ren_c_o = (COREV_X_IF) ? rf_ren_c : 1'b0;
 
   logic [31:0] rf_rdata_a_fwd;
   logic [31:0] rf_rdata_b_fwd;
+  logic [31:0] rf_rdata_c_fwd;
 
   // eXtension
-  logic [4:0] regfile_addr_ra_id;
-  logic [4:0] regfile_addr_rb_id;
-  logic [4:0] regfile_addr_rc_id;
-  logic       illegal_insn;
-  logic       x_illegal_insn;
-  logic       x_branch_or_async_taken;
-  logic       x_control_illegal_reset;
-  logic [4:0] waddr_id;
-  logic [2:0] regs_used;
-  logic       x_stall;
-  logic [2:0][4:0] x_rs_addr;
-  logic       x_mem_data_req;
-  logic       x_mem_valid;
-  logic [1:0] x_mem_data_type_id;
+  logic stall_coproc;
+  logic scoreboard_busy;
 
   // ALU Control
   alu_op_e     alu_operator;
@@ -301,6 +278,9 @@ module cve2_id_stage
 
   logic [31:0] alu_operand_a;
   logic [31:0] alu_operand_b;
+
+  typedef enum logic { FIRST_CYCLE, MULTI_CYCLE } id_fsm_e;
+  id_fsm_e id_fsm_q, id_fsm_d;
 
   /////////////
   // LSU Mux //
@@ -383,155 +363,118 @@ module cve2_id_stage
 
   // Register file write data mux
   always_comb begin : rf_wdata_id_mux
-    unique case (rf_wdata_sel)
-      RF_WD_EX:  rf_wdata_id_o = result_ex_i;
-      RF_WD_CSR: rf_wdata_id_o = csr_rdata_i;
+    unique case ($bits(rf_wd_sel_e)'({rf_wdata_sel}))
+      RF_WD_EX:     rf_wdata_id_o = result_ex_i;
+      RF_WD_CSR:    rf_wdata_id_o = csr_rdata_i;
+      RF_WD_COPROC: rf_wdata_id_o = COREV_X_IF ? x_result_i.data : result_ex_i;
       default:   rf_wdata_id_o = result_ex_i;
     endcase
   end
 
+  // Register file write address mux
+  always_comb begin : rf_waddr_sel_o
+    unique case ($bits(rf_wd_sel_e)'({rf_wdata_sel}))
+      RF_WD_COPROC: rf_waddr_id_o = COREV_X_IF ? x_result_i.rd : rf_waddr_id;
+      default:      rf_waddr_id_o = rf_waddr_id;
+    endcase
+  end
 
-
-  assign regfile_addr_ra_id = instr_rdata_i[19:15];
-  assign regfile_addr_rb_id = instr_rdata_i[24:20];
-  assign regfile_addr_rc_id = instr_rdata_i[31:27];
-
-  assign rf_raddr_c_o       = instr_rdata_i[31:27];
-  
+  logic coproc_done;
   generate
-    if (COREV_X_IF != 0) begin : gen_x_disp
-      // eXtension dispatcher
-      cve2_x_disp x_disp_i (
-        // clock and reset
-        .clk_i (clk_i),
-        .rst_ni(rst_ni),
+    if (COREV_X_IF != 0) begin : gen_xif
+      logic [X_INSTR_INFLIGHT-1:0] scoreboard_d, scoreboard_q;
+      id_t x_instr_id_d, x_instr_id_q;
 
-        // compressed interface
-        .x_compressed_id_o(x_compressed_id_o),
+      // can issu up to X_INSTR_INFLIGHT instruction
+      // using IDs to distinguish them
+      logic scoreboard_free;
 
-        // issue interface
-        .x_issue_valid_o         (x_issue_valid_o),
-        .x_issue_ready_i         (x_issue_ready_i),
-        .x_issue_resp_writeback_i(x_issue_resp_i.writeback),
-        .x_issue_resp_dualread_i (x_issue_resp_i.dualread),
-        .x_issue_resp_accept_i   (x_issue_resp_i.accept),
-        .x_issue_resp_loadstore_i(x_issue_resp_i.loadstore),
-        .x_issue_req_rs_valid_o  (x_issue_req_o.rs_valid),
-        .x_issue_req_id_o        (x_issue_req_o.id),
-        .x_issue_req_mode_o      (x_issue_req_o.mode),
-        .x_issue_req_ecs_valid   (x_issue_req_o.ecs_valid),
+      assign scoreboard_free = ~scoreboard_q[x_instr_id_q];
+      assign scoreboard_busy = (scoreboard_q != '0);
 
-        // commit interface
-        .x_commit_valid_o    (x_commit_valid_o),
-        .x_commit_id_o       (x_commit_o.id),
-        .x_commit_commit_kill(x_commit_o.commit_kill),
-
-        // memory (request/response) interface
-        .x_mem_valid_i       (x_mem_valid_i),
-        .x_mem_ready_o       (x_mem_ready_o),
-        .x_mem_req_mode_i    (x_mem_req_i.mode),
-        .x_mem_req_spec_i    (x_mem_req_i.spec),
-        .x_mem_req_last_i    (x_mem_req_i.last),
-        .x_mem_resp_exc_o    (x_mem_resp_o.exc),
-        .x_mem_resp_exccode_o(x_mem_resp_o.exccode),
-        .x_mem_resp_dbg_o    (x_mem_resp_o.dbg),
-
-        // memory result interface
-        .x_mem_result_valid_o(x_mem_result_valid_o),
-        .x_mem_result_err_o  (x_mem_result_err_o),
-
-        // result interface
-        .x_result_valid_i(x_result_valid_i),
-        .x_result_ready_o(x_result_ready_o),
-        .x_result_rd_i   (x_result_i.rd),
-        .x_result_we_i   (x_result_i.we),
-
-        // scoreboard, dependency check, stall
-        .waddr_id_i          (waddr_id),
-        .mem_instr_waddr_ex_i(rf_waddr_id_o),                   // Current destination address
-        .mem_instr_we_ex_i   (ex_valid_i && lsu_req_dec && !lsu_we),           // Only when is a load
-        .regs_used_i         (regs_used),
-        .branch_or_jump_i    (branch_in_dec | jump_in_dec),     // If there's a branch or a jump
-        .instr_valid_i       (instr_valid_i),
-        .x_rs_addr_i         (x_rs_addr),
-
-        // memory request core-internal status signals
-        .x_mem_data_req_o(x_mem_data_req),
-        .x_mem_instr_wb_i(1'b0),              //  TODO Temporarely 0
-        .wb_ready_i      (1'b0),
-
-        // additional status signals
-        .x_stall_o                (x_stall),
-        .x_illegal_insn_o         (x_illegal_insn),
-        .x_illegal_insn_dec_i     (illegal_insn_dec),
-        .x_control_illegal_reset_i(1'b0),  // TODO Temporarely, it should be managed differently, illegal instruction will break everything
-        .id_ready_i               (id_in_ready_o),
-        .ex_valid_i               (ex_valid_i),
-        .ex_ready_i               (1'b0),
-        .current_priv_lvl_i       (priv_mode_i),
-        .data_req_dec_i           (lsu_req_dec) // TODO check better
-      );
-
-      // illegal instruction signal
-      assign illegal_insn = x_illegal_insn;
-    
-      // x-dispatcher signal assignments
-      assign x_issue_req_o.instr       = instr_rdata_i;
-      assign x_issue_req_o.ecs         = '0;
-      assign x_rs_addr[0]              = regfile_addr_ra_id;
-      assign x_rs_addr[1]              = regfile_addr_rb_id;
-      assign x_rs_addr[2]              = regfile_addr_rc_id;
-
-      assign waddr_id                  = instr_rdata_i[11:7];
-      
-
-      // When instruction is illegal (offloaded to XIF coprocessor), assume all
-      // three source registers are used so the scoreboard properly detects
-      // load-use hazards and stalls the pipeline.  Without this, the decoder
-      // defaults reg{a,b,c}_used to 0 for unknown opcodes, disabling stalls.
-      
-      assign regs_used = 3'b111;
-      assign x_result_valid_assigned_o = x_result_valid_i;
-      assign x_mem_valid               = x_mem_valid_i;
-
-
-      // xif integer souce operand selection
-      assign x_issue_req_o.rs[0] = rf_rdata_a_i;
-      assign x_issue_req_o.rs[1] = rf_rdata_b_i;
-      assign x_issue_req_o.rs[2] = rf_rdata_c_i;
-
-      // LSU signal assignment/MUX
       always_comb begin
-        x_mem_data_type_id = 2'b00;
-        case (x_mem_req_i.size)
-          3'd0:    x_mem_data_type_id = 2'b10;  // SB
-          3'd1:    x_mem_data_type_id = 2'b01;  // SH
-          3'd2:    x_mem_data_type_id = 2'b00;  // SW
-          default: x_mem_data_type_id = 2'b00;  // SW
-        endcase
+        scoreboard_d = scoreboard_q;
+        x_instr_id_d = x_instr_id_q;
+        if (x_issue_valid_o && x_issue_ready_i && x_issue_resp_i.accept) begin
+          scoreboard_d[x_instr_id_q] = 1'b1;    // Now it is busy
+          x_instr_id_d = x_instr_id_q + 1'b1;
+        end
+        if (x_result_valid_i) begin
+          scoreboard_d[x_result_i.id] = 1'b0;   // Freeing it
+        end
+      end
+      
+      always_ff @(posedge clk_i or negedge rst_ni) begin
+        if(!rst_ni) begin
+          scoreboard_q <= '0;
+          x_instr_id_q <= '0;
+        end else begin
+          scoreboard_q <= scoreboard_d;
+          x_instr_id_q <= x_instr_id_d;
+        end
       end
 
-    end else begin : gen_no_x_disp
-      // default illegal instruction assignment
-      assign illegal_insn = illegal_insn_dec;
+      assign multicycle_done = lsu_req_dec ? lsu_resp_valid_i : (illegal_insn_dec ? coproc_done : ex_valid_i);
 
-      // default assignment for x-interface control signals
-      assign x_stall                    = 'b0;
-      assign x_result_valid_assigned_o  = 'b0;
-      assign x_mem_valid                = 'b0;
-      assign x_mem_data_req             = 'b0;
-      assign x_mem_data_type_id         = 'b0;
-      assign x_issue_valid_o            = 'b0;
-      assign x_compressed_id_o          = 'b0;
-      assign x_issue_req_o              = 'b0;
-      assign x_commit_valid_o           = 'b0;
-      assign x_commit_o                 = 'b0;
-      assign x_mem_ready_o              = 'b0;
-      assign x_mem_resp_o               = 'b0;
-      assign x_mem_result_valid_o       = 'b0;
-      assign x_mem_result_err_o         = 'b0;
-      assign x_result_ready_o           = 'b0;
-    end : gen_no_x_disp
+      // Issue Interface
+      assign x_issue_valid_o      = instr_executing & illegal_insn_dec & (id_fsm_q == FIRST_CYCLE) & scoreboard_free;
+      assign x_issue_req_o.instr  = instr_rdata_i;
+      assign x_issue_req_o.id     = x_instr_id_q;
+      assign x_issue_req_o.hartid = hart_id_i;
+
+      // Register Interface
+      assign x_register_o.rs[0]      = rf_rdata_a_fwd;
+      assign x_register_o.rs[1]      = rf_rdata_b_fwd;
+      assign x_register_o.rs[2]      = rf_rdata_c_fwd;
+      assign x_register_o.rs_valid   = '1;
+      assign x_register_o.id         = x_instr_id_q;
+      assign x_register_o.hartid     = hart_id_i;
+
+      assign x_commit_valid_o        = x_issue_valid_o & x_issue_ready_i;
+      assign x_commit_o.commit_kill  = 1'b0;
+      assign x_commit_o.id           = x_instr_id_q;
+      assign x_commit_o.hartid       = hart_id_i;
+
+
+      // Result Interface
+      assign x_result_ready_o        = 1'b1;
+
+      assign illegal_insn_o          = instr_valid_i & (illegal_csr_insn_i | (x_issue_valid_o & x_issue_ready_i & ~x_issue_resp_i.accept));
+    end else begin : gen_no_xif
+
+      logic          unused_x_issue_ready;
+      x_issue_resp_t unused_x_issue_resp;
+      logic          unused_x_result_valid;
+      x_result_t     unused_x_result;
+      logic          unused_coproc_done;
+      logic [31:0]   unused_rf_rdata_c_fwd;
+
+      assign unused_coproc_done = coproc_done;
+      assign unused_rf_rdata_c_fwd = rf_rdata_c_fwd;
+
+      assign multicycle_done = lsu_req_dec ? lsu_resp_valid_i : ex_valid_i;
+      assign scoreboard_busy = 1'b0;
+
+      // Issue Interface
+      assign x_issue_valid_o      = 1'b0;
+      assign unused_x_issue_ready = x_issue_ready_i;
+      assign x_issue_req_o        = '0;
+      assign unused_x_issue_resp  = x_issue_resp_i;
+
+      // Register Interface
+      assign x_register_o = '0;
+
+      // Commit Interface
+      assign x_commit_valid_o = 1'b0;
+      assign x_commit_o       = '0;
+
+      // Result Interface
+      assign x_result_ready_o      = 1'b0;
+      assign unused_x_result_valid = x_result_valid_i;
+      assign unused_x_result       = x_result_i;
+
+      assign illegal_insn_o = instr_valid_i & (illegal_csr_insn_i | illegal_insn_dec);
+    end
   endgenerate
 
   /////////////
@@ -541,7 +484,8 @@ module cve2_id_stage
   cve2_decoder #(
     .RV32E          (RV32E),
     .RV32M          (RV32M),
-    .RV32B          (RV32B)
+    .RV32B          (RV32B),
+    .COREV_X_IF     (COREV_X_IF)
   ) decoder_i (
     .clk_i (clk_i),
     .rst_ni(rst_ni),
@@ -578,9 +522,11 @@ module cve2_id_stage
 
     .rf_raddr_a_o(rf_raddr_a_o),
     .rf_raddr_b_o(rf_raddr_b_o),
-    .rf_waddr_o  (rf_waddr_id_o),
+    .rf_raddr_c_o(rf_raddr_c_o),
+    .rf_waddr_o  (rf_waddr_id),
     .rf_ren_a_o  (rf_ren_a_dec),
     .rf_ren_b_o  (rf_ren_b_dec),
+    .rf_ren_c_o  (rf_ren_c_dec),
 
     // ALU
     .alu_operator_o    (alu_operator),
@@ -605,6 +551,9 @@ module cve2_id_stage
     .data_we_o            (lsu_we),
     .data_type_o          (lsu_type),
     .data_sign_extension_o(lsu_sign_ext),
+
+    // COREV_X_IF
+    .x_issue_resp_register_read_i(x_issue_resp_i.register_read),
 
     // jump/branches
     .jump_in_dec_o  (jump_in_dec),
@@ -646,8 +595,6 @@ module cve2_id_stage
   // Controller //
   ////////////////
 
-  logic illegal_insn_composed;
-  assign illegal_insn_o = instr_valid_i & (illegal_insn | illegal_csr_insn_i);
 
   cve2_controller #(
   ) controller_i (
@@ -665,6 +612,8 @@ module cve2_id_stage
     .wfi_insn_i      (wfi_insn_dec),
     .ebrk_insn_i     (ebrk_insn),
     .csr_pipe_flush_i(csr_pipe_flush),
+
+    .xif_scoreboard_busy_i(scoreboard_busy),
 
     // from IF-ID pipeline
     .instr_valid_i          (instr_valid_i),
@@ -808,8 +757,6 @@ module cve2_id_stage
   // ID-EX FSM //
   ///////////////
 
-  typedef enum logic { FIRST_CYCLE, MULTI_CYCLE } id_fsm_e;
-  id_fsm_e id_fsm_q, id_fsm_d;
 
   always_ff @(posedge clk_i or negedge rst_ni) begin : id_pipeline_reg
     if (!rst_ni) begin
@@ -831,9 +778,11 @@ module cve2_id_stage
     stall_jump              = 1'b0;
     stall_branch            = 1'b0;
     stall_alu               = 1'b0;
+    stall_coproc            = 1'b0;
     branch_set_raw_d        = 1'b0;
     jump_set_raw            = 1'b0;
     perf_branch_o           = 1'b0;
+    coproc_done             = 1'b1;
 
     if (instr_executing_spec) begin
       unique case (id_fsm_q)
@@ -878,6 +827,29 @@ module cve2_id_stage
               id_fsm_d      = MULTI_CYCLE;
               rf_we_raw     = 1'b0;
             end
+            illegal_insn_dec: begin
+              // If illegal then could be eXtension
+              if(COREV_X_IF) begin
+                if(x_issue_valid_o && x_issue_ready_i) begin
+                  if(x_issue_resp_i.accept && x_issue_resp_i.writeback) begin
+                    id_fsm_d      = MULTI_CYCLE;
+                    stall_coproc  = 1'b1;
+                    coproc_done   = 1'b0;
+                  end
+                  else begin
+                    id_fsm_d = FIRST_CYCLE;
+                  end
+                end
+                else begin
+                  stall_coproc = 1'b1;
+                  id_fsm_d = FIRST_CYCLE;
+                end
+              end
+              else begin
+                id_fsm_d = FIRST_CYCLE;
+              end
+
+            end
             default: begin
               id_fsm_d      = FIRST_CYCLE;
             end
@@ -889,12 +861,18 @@ module cve2_id_stage
             rf_we_raw       = rf_we_dec & ex_valid_i;
           end
 
+          if(illegal_insn_dec && COREV_X_IF) begin
+            coproc_done = x_result_valid_i & x_result_i.we;
+            rf_we_raw   = x_result_valid_i & x_result_i.we;
+          end
+
           if (multicycle_done) begin
             id_fsm_d        = FIRST_CYCLE;
           end else begin
             stall_multdiv   = multdiv_en_dec;
             stall_branch    = branch_in_dec;
             stall_jump      = jump_in_dec;
+            stall_coproc    = COREV_X_IF & illegal_insn_dec;
           end
         end
 
@@ -913,7 +891,7 @@ module cve2_id_stage
   // The coprocessor still hasn't accepted nor rejected the issue
   // Stall ID/EX stage for reason that relates to instruction in ID/EX, update assertion below if
   // modifying this.
-  assign stall_id = stall_mem | stall_multdiv | stall_jump | stall_branch | stall_alu | x_stall;
+  assign stall_id = stall_mem | stall_multdiv | stall_jump | stall_branch | stall_alu | (COREV_X_IF & stall_coproc);
 
   // Generally illegal instructions have no reason to stall, however they must still stall waiting
   // for outstanding memory requests so exceptions related to them take priority over the illegal
@@ -929,8 +907,6 @@ module cve2_id_stage
   // Used by RVFI to know when to capture register read data
   // Used by ALU to access RS3 if ternary instruction.
   assign instr_first_cycle_id_o = instr_first_cycle;
-
-    assign multicycle_done = lsu_req_dec ? lsu_resp_valid_i : ex_valid_i;
 
     assign data_req_allowed = instr_first_cycle;
 
@@ -949,6 +925,7 @@ module cve2_id_stage
     // register file
     assign rf_rdata_a_fwd = rf_rdata_a_i;
     assign rf_rdata_b_fwd = rf_rdata_b_i;
+    assign rf_rdata_c_fwd = rf_rdata_c_i;
 
     // Unused Writeback stage only IO & wiring
     // Assign inputs and internal wiring to unused signals to satisfy lint checks
@@ -991,9 +968,16 @@ module cve2_id_stage
       OP_A_FWD,
       OP_A_CURRPC,
       OP_A_IMM})
-  `ASSERT(IbexRegfileWdataSelValid, instr_valid_i |-> rf_wdata_sel inside {
-      RF_WD_EX,
-      RF_WD_CSR})
+  if (COREV_X_IF) begin : gen_asserts_xif
+    `ASSERT(IbexRegfileWdataSelValid, instr_valid_i |-> rf_wdata_sel inside {
+        RF_WD_EX,
+        RF_WD_CSR,
+        RF_WD_COPROC})
+  end else begin : no_gen_asserts_xif
+    `ASSERT(IbexRegfileWdataSelValid, instr_valid_i |-> rf_wdata_sel inside {
+        RF_WD_EX,
+        RF_WD_CSR})
+  end
   `ASSERT_KNOWN(IbexWbStateKnown, id_fsm_q)
 
   // Branch decision must be valid when jumping.
@@ -1010,7 +994,7 @@ module cve2_id_stage
 
   // Multicycle enable signals must be unique.
   `ASSERT(IbexMulticycleEnableUnique,
-      $onehot0({lsu_req_dec, multdiv_en_dec, branch_in_dec, jump_in_dec}))
+      $onehot0({lsu_req_dec, multdiv_en_dec, branch_in_dec, jump_in_dec, illegal_insn_dec}))
 
   // Duplicated instruction flops must match
   // === as DV environment can produce instructions with Xs in, so must use precise match that

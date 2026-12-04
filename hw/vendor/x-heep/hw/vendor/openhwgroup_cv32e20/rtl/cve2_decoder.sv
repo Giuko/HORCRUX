@@ -13,7 +13,11 @@
 
 `include "prim_assert.sv"
 
-module cve2_decoder #(
+module cve2_decoder 
+  import cve2_pkg::*;
+  import cve2_core_v_xif_pkg::*;
+#(
+  parameter                   COREV_X_IF      = 0,
   parameter bit RV32E               = 0,
   parameter cve2_pkg::rv32m_e RV32M = cve2_pkg::RV32MFast,
   parameter cve2_pkg::rv32b_e RV32B = cve2_pkg::RV32BNone
@@ -50,13 +54,15 @@ module cve2_decoder #(
   output logic [31:0]           zimm_rs1_type_o,
 
   // register file
-  output cve2_pkg::rf_wd_sel_e rf_wdata_sel_o,   // RF write data selection
+  output logic [COREV_X_IF:0]   rf_wdata_sel_o,   // RF write data selection
   output logic                 rf_we_o,          // write enable for regfile
   output logic [4:0]           rf_raddr_a_o,
   output logic [4:0]           rf_raddr_b_o,
+  output logic [4:0]           rf_raddr_c_o,
   output logic [4:0]           rf_waddr_o,
   output logic                 rf_ren_a_o,          // Instruction reads from RF addr A
   output logic                 rf_ren_b_o,          // Instruction reads from RF addr B
+  output logic                 rf_ren_c_o,          // Instruction reads from RF addr C (only if COREV_X_IF)
 
   // ALU
   output cve2_pkg::alu_op_e    alu_operator_o,        // ALU operation selection
@@ -86,6 +92,8 @@ module cve2_decoder #(
                                                       // word or word
   output logic                 data_sign_extension_o, // sign extension for data read from
                                                       // memory
+  // Core-V eXtension interface (CV-X-IF)
+  input  readregflags_t        x_issue_resp_register_read_i,
 
   // jump/branches
   output logic                 jump_in_dec_o,         // jump is being calculated in ALU
@@ -163,6 +171,7 @@ module cve2_decoder #(
   assign instr_rs3 = instr[31:27];
   assign rf_raddr_a_o = (use_rs3_q & ~instr_first_cycle_i) ? instr_rs3 : instr_rs1; // rs3 / rs1
   assign rf_raddr_b_o = instr_rs2; // rs2
+  assign rf_raddr_c_o = COREV_X_IF ? instr_rs3 : '0; 
 
   // destination register
   assign instr_rd = instr[11:7];
@@ -205,10 +214,11 @@ module cve2_decoder #(
     multdiv_operator_o    = MD_OP_MULL;
     multdiv_signed_mode_o = 2'b00;
 
-    rf_wdata_sel_o        = RF_WD_EX;
+    rf_wdata_sel_o        = $bits(rf_wdata_sel_o)'({RF_WD_EX});
     rf_we                 = 1'b0;
     rf_ren_a_o            = 1'b0;
     rf_ren_b_o            = 1'b0;
+    rf_ren_c_o            = 1'b0;
 
     csr_access_o          = 1'b0;
     csr_illegal           = 1'b0;
@@ -612,7 +622,7 @@ module cve2_decoder #(
         end else begin
           // instruction to read/modify CSR
           csr_access_o     = 1'b1;
-          rf_wdata_sel_o   = RF_WD_CSR;
+          rf_wdata_sel_o   = $bits(rf_wdata_sel_o)'({RF_WD_CSR});
           rf_we            = 1'b1;
 
           if (~instr[14]) begin
@@ -653,6 +663,13 @@ module cve2_decoder #(
       jump_set_o      = 1'b0;
       branch_in_dec_o = 1'b0;
       csr_access_o    = 1'b0;
+
+      if (COREV_X_IF) begin
+        rf_ren_a_o        = x_issue_resp_register_read_i[0];
+        rf_ren_b_o        = x_issue_resp_register_read_i[1];
+        rf_ren_c_o        = x_issue_resp_register_read_i[2];
+        rf_wdata_sel_o    = $bits(rf_wdata_sel_o)'({RF_WD_COPROC});
+      end
     end
   end
 

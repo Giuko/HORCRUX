@@ -72,14 +72,7 @@ module cve2_register_file_ff #(
 
   assign rdata_a_o = rf_reg[raddr_a_i];
   assign rdata_b_o = rf_reg[raddr_b_i];
-  
-  generate
-    if(COREV_X_IF != 0) begin
-      assign rdata_c_o = rf_reg[raddr_c_i];
-    end else begin 
-      assign rdata_c_o = '0;
-    end
-  endgenerate
+  assign rdata_c_o = (COREV_X_IF) ? rf_reg[raddr_c_i] : '0;
 
   // Signal not used in FF register file
   logic unused_test_en;

@@ -8,7 +8,6 @@ cve2_counter.sv
 cve2_cs_registers.sv
 cve2_decoder.sv
 cve2_ex_block.sv
-cve2_x_disp.sv
 cve2_id_stage.sv
 cve2_if_stage.sv
 cve2_load_store_unit.sv
