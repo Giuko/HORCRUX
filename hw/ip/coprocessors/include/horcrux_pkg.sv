@@ -78,7 +78,12 @@ typedef enum logic [6:0] {
   OP_THASH1_256       = 7'b0111110,  // funct7=0x3E: SPHINCS+-256 thash for 1-block input
   OP_THASH2_256       = 7'b0111111,  // funct7=0x3F: SPHINCS+-256 thash for 2-block input
   OP_PRF_192          = 7'b1000000,  // funct7=0x40: SPHINCS+-192 PRF with address
-  OP_PRF_256          = 7'b1000001   // funct7=0x41: SPHINCS+-256 PRF with address
+  OP_PRF_256          = 7'b1000001,  // funct7=0x41: SPHINCS+-256 PRF with address
+  OP_VKECCAK          = 7'b1000010,  // funct7=0x42: VKECCAK instr
+  OP_VSETVLI          = 7'b1000010,  // funct7=0x43: VSETVLI instr
+  OP_VXOR_VV          = 7'b1000011,  // funct7=0x44: VXOR instr between two vectors
+  OP_VXOR_VI          = 7'b1000100,  // funct7=0x45: VXOR instr between a vector and imm
+  OP_VXOR_VX          = 7'b1000101   // funct7=0x46: VXOR instr between a vector and reg value
 } horcrux_insn;
 
   typedef enum logic [6:0] {
@@ -91,7 +96,13 @@ typedef enum logic [6:0] {
     CBD             = 7'b0000111,
     CHAIN_LENGTHS   = 7'b0001000,
     THASH           = 7'b0001001,
-    SAMPLER         = 7'b0001010 
+    SAMPLER         = 7'b0001010, 
+    VECTOR_CONFIG   = 7'b0001100,
+    VECTOR_LOAD     = 7'b0001101,
+    VECTOR_STORE    = 7'b0001110,
+    VECTOR_ALU      = 7'b0001111,
+    VKECCAK         = 7'b0001011,
+    VECTOR          = 7'b0001100
   } opcode_t;
 
 
@@ -150,7 +161,7 @@ typedef enum logic [6:0] {
               done : 1'b1
           },
         opcode : LOAD_STORE
-    },
+      },
 
       // OP_KABSORB: XOR data into register file (funct2=01, funct3=001, opcode=0x6b)
       '{
@@ -194,6 +205,90 @@ typedef enum logic [6:0] {
           opcode : KECCAK
       },
 
+      // Vector Instructions
+      '{
+        instr: 32'b1_00000000000_00000_111_00000_1010111,  // VSETVLI
+        mask:  32'b1_00000000000_00000_111_00000_1111111,
+        resp
+          : '{
+              accept : 1'b1,
+              writeback : 1'b1,
+              register_read : {1'b1, 1'b1, 1'b0},
+              insn: OP_VSETVLI,
+              done : 1'b1
+          },
+        opcode : VECTOR
+      },
+
+      '{
+        instr: 32'b001011_0_00000_00000_000_00000_1010111,  // VXOR_VV
+        mask:  32'b111111_0_00000_00000_111_00000_1111111,
+        resp
+          : '{
+              accept : 1'b1,
+              writeback : 1'b0,
+              register_read : {1'b1, 1'b1, 1'b0},
+              insn: OP_VXOR_VV,
+              done : 1'b1
+          },
+        opcode : VECTOR
+      },
+
+      '{
+        instr: 32'b001011_0_00000_00000_011_00000_1010111,  // VXOR_VI
+        mask:  32'b111111_0_00000_00000_111_00000_1111111,
+        resp
+          : '{
+              accept : 1'b1,
+              writeback : 1'b0,
+              register_read : {1'b1, 1'b1, 1'b0},
+              insn: OP_VXOR_VI,
+              done : 1'b1
+          },
+        opcode : VECTOR
+      },
+
+      '{
+        instr: 32'b001011_0_00000_00000_100_00000_1010111,  // VXOR_VX
+        mask:  32'b111111_0_00000_00000_111_00000_1111111,
+        resp
+          : '{
+              accept : 1'b1,
+              writeback : 1'b0,
+              register_read : {1'b1, 1'b1, 1'b0},
+              insn: OP_VXOR_VX,
+              done : 1'b1
+          },
+        opcode : VECTOR
+      },
+
+      '{
+        instr: 32'b101001_1_00000_10010_000_00000_0000000,  // VKECCAK.VI
+        mask:  32'b111111_1_00000_11111_000_00000_0000000,
+        resp
+          : '{
+              accept : 1'b1,
+              writeback : 1'b1,
+              register_read : {1'b1, 1'b1, 1'b0},
+              insn: OP_STORE,
+              done : 1'b1
+          },
+        opcode : VKECCAK
+      },
+
+      '{
+        instr: 32'b101001_1_00000_10010_000_00000_0000000,  // VKECCAK.VI
+        mask:  32'b111111_1_00000_11111_000_00000_0000000,
+        resp
+          : '{
+              accept : 1'b1,
+              writeback : 1'b1,
+              register_read : {1'b1, 1'b1, 1'b0},
+              insn: OP_STORE,
+              done : 1'b1
+          },
+        opcode : VKECCAK
+      },
 
     //CBD instructions
     '{ 
@@ -1039,6 +1134,7 @@ typedef enum logic [6:0] {
     WAIT_S,
     LOAD_S,
     KECCAK_S,
+    VKECCAK_S,
     PROCESS_S,
     COMPUTE_S,
     STORE_S,

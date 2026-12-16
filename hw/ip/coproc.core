@@ -27,6 +27,11 @@ filesets:
     - openhwgroup:cve2:cve2_top:0.1
     files:
     - coprocessors/include/horcrux_pkg.sv
+    - coprocessors/vector/vector_pkg.sv
+    - coprocessors/vector/vector_decoder.sv
+    - coprocessors/vector/vector_control.sv
+    - coprocessors/vector/vector_alu.sv
+    - coprocessors/vector/vector_regfile.sv
     - coprocessors/sampler.sv
     - coprocessors/keccak/pkg_keccak.sv
     - coprocessors/keccak/keccak_cu.sv
