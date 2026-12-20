@@ -1,15 +1,15 @@
-////////////////////////////////////////////////////////////////////////////////////
-// Copyright 2025 PoliTO - EDGE Group, @VLSI Lab                                  //
-// Solderpad Hardware License, Version 2.1, see LICENSE.md for details.           //
-// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1                               //
-//                                                                                //
-// Authors:      Giuseppe Maganuco - s345962@studenti.polito.it                   //
-//                                                                                //
-// Design Name:  Vector Decode Unit                                               //
-// Language:     SystemVerilog                                                    //
-//                                                                                //
-// Description:                                                                   //
-////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////
+// Copyright 2025 PoliTO - EDGE Group, @VLSI Lab                          //
+// Solderpad Hardware License, Version 2.1, see LICENSE.md for details.   //
+// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1                       //
+//                                                                        //
+// Authors:      Giuseppe Maganuco - s345962@studenti.polito.it           //
+//                                                                        //
+// Design Name:  Vector Decode Unit                                       //
+// Language:     SystemVerilog                                            //
+//                                                                        //
+// Description:                                                           //
+////////////////////////////////////////////////////////////////////////////
 
 module vector_decoder
   import vector_pkg::*;
@@ -83,20 +83,20 @@ module vector_decoder
             decode_o.op           = VECTOR_OP_VSETVLI;
             decode_o.imm_kind     = VECTOR_IMM_VTYPE;   // zimm contains vtype
             decode_o.scalar_read  = 3'b001;             // rs1 contains AVL
-            cfg_srcs.vtype_source = VTYPE_FROM_ZIMM;
-            cfg_srcs.avl_source   = AVL_FROM_RS1;
+            decode_o.cfg_srcs.vtype_source = VTYPE_FROM_ZIMM;
+            decode_o.cfg_srcs.avl_source   = AVL_FROM_RS1;
           end else if (vset_type == VSETIVLI) begin
             decode_o.op           = VECTOR_OP_VSETIVLI;
             decode_o.imm_kind     = VECTOR_IMM_AVL;     // imm contains AVL - zimm contains vtype
             decode_o.scalar_read  = 3'b000;
-            cfg_srcs.vtype_source = VTYPE_FROM_ZIMM;
-            cfg_srcs.avl_source   = AVL_FROM_IMM;
+            decode_o.cfg_srcs.vtype_source = VTYPE_FROM_ZIMM;
+            decode_o.cfg_srcs.avl_source   = AVL_FROM_IMM;
           end else if (vset_type == VSETVL) begin
             decode_o.op           = VECTOR_OP_VSETVL;
             decode_o.imm_kind     = VECTOR_IMM_NONE;
             decode_o.scalar_read  = 3'b011;             // rs1 = AVL, rs2 = vtype source
-            cfg_srcs.vtype_source = VTYPE_FROM_RS2;
-            cfg_srcs.avl_source   = AVL_FROM_RS1;
+            decode_o.cfg_srcs.vtype_source = VTYPE_FROM_RS2;
+            decode_o.cfg_srcs.avl_source   = AVL_FROM_RS1;
           end else begin
               decode_o.supported    = 1'b0;
           end

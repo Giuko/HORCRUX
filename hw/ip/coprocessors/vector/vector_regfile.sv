@@ -1,15 +1,15 @@
-////////////////////////////////////////////////////////////////////////////////////
-// Copyright 2025 PoliTO - EDGE Group, @VLSI Lab                                  //
-// Solderpad Hardware License, Version 2.1, see LICENSE.md for details.           //
-// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1                               //
-//                                                                                //
-// Authors:      Giuseppe Maganuco - s345962@studenti.polito.it                   //
-//                                                                                //
-// Design Name:  Vector Register File                                             //
-// Language:     SystemVerilog                                                    //
-//                                                                                //
-// Description:                                                                   //
-////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////
+// Copyright 2025 PoliTO - EDGE Group, @VLSI Lab                          //
+// Solderpad Hardware License, Version 2.1, see LICENSE.md for details.   //
+// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1                       //
+//                                                                        //
+// Authors:      Giuseppe Maganuco - s345962@studenti.polito.it           //
+//                                                                        //
+// Design Name:  Vector Register File                                     //
+// Language:     SystemVerilog                                            //
+//                                                                        //
+// Description:                                                           //
+////////////////////////////////////////////////////////////////////////////
 
 module vector_regfile
   import vector_pkg::*;

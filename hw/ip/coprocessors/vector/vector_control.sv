@@ -1,15 +1,15 @@
-////////////////////////////////////////////////////////////////////////////////////
-// Copyright 2025 PoliTO - EDGE Group, @VLSI Lab                                  //
-// Solderpad Hardware License, Version 2.1, see LICENSE.md for details.           //
-// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1                               //
-//                                                                                //
-// Authors:      Giuseppe Maganuco - s345962@studenti.polito.it                   //
-//                                                                                //
-// Design Name:  Vector Control Unit                                              //
-// Language:     SystemVerilog                                                    //
-//                                                                                //
-// Description:                                                                   //
-////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////
+// Copyright 2025 PoliTO - EDGE Group, @VLSI Lab                          //
+// Solderpad Hardware License, Version 2.1, see LICENSE.md for details.   //
+// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1                       //
+//                                                                        //
+// Authors:      Giuseppe Maganuco - s345962@studenti.polito.it           //
+//                                                                        //
+// Design Name:  Vector Control Unit                                      //
+// Language:     SystemVerilog                                            //
+//                                                                        //
+// Description:                                                           //
+////////////////////////////////////////////////////////////////////////////
 
 module vector_control
   import vector_pkg::*;
@@ -64,10 +64,10 @@ module vector_control
     else
       avl_value = rs1_i;
 
-    if(decode_i.cfg_srcs.vtype_source == VTYPE_FROM_RS2)
-      sew_bits = vtype_from_rs2.vsew;
+    if (decode_i.cfg_srcs.vtype_source == VTYPE_FROM_RS2)
+      sew_bits = get_sew_bits(vtype_from_rs2.vsew);
     else
-      sew_bits = decode_i.vtype.vsew;
+      sew_bits = get_sew_bits(decode_i.vtype.vsew);
 
     vlmax_int = VLEN / sew_bits;
 
@@ -79,8 +79,13 @@ module vector_control
       vl_next = vl_t'(avl_value);
   end
 
+  // If is_config then is possible VSET operation, we need to update the
+  // vector config
   assign is_config = cmd_valid_i && decode_i.supported && (decode_i.vector_class == VECTOR_CONFIG);
+  
+  // If is_alu then ALU will accept operation
   assign is_alu    = cmd_valid_i && decode_i.supported && (decode_i.vector_class == VECTOR_ALU);
+  assign alu_valid_o = is_alu;
 
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
@@ -104,7 +109,6 @@ module vector_control
 
   always_comb begin
     vpu_req_o     = '0;
-    alu_valid_o   = is_alu;
     alu_op_o      = decode_i.alu_op;
     alu_src2_o    = decode_i.alu_src2;
 

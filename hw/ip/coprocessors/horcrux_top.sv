@@ -18,7 +18,6 @@
 module horcrux_top
   import cve2_pkg::*;
   import cve2_core_v_xif_pkg::*;
-  import vector_pkg::*;
 (
   input clk_i,
   input rst_ni,
@@ -40,8 +39,6 @@ module horcrux_top
   logic [3:0] id_idex, id_excom;
   logic       save_rd;
   logic       done;
-  vector_decode_t vector_decode;
-  logic           vector_valid;
 
   logic      OP_KSTART;
   logic      keccak_done_o;
@@ -67,8 +64,6 @@ module horcrux_top
     .rd_o           (rd_idex),
     .id_o           (id_idex),
     .select_insn_o  (select_insn),
-    .vector_decode_o(vector_decode),
-    .vector_valid_o (vector_valid),
     .save_rd_o      (save_rd),
     .done_o         (done)
   );
