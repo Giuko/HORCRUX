@@ -37,8 +37,11 @@ module vector_control
   output logic [31:0]       scalar_data_o,
   output logic [4:0]        scalar_rd_o,
   output logic [3:0]        scalar_id_o,
-
-  output logic              vector_done_o
+  
+  // State output
+  output logic              ready_o,
+  output logic              busy_o,
+  output logic              done_o
 );
 
   vtype_t vtype_q;
@@ -53,6 +56,72 @@ module vector_control
 
   logic is_config;
   logic is_alu;
+
+  // FSM
+  vector_state_e curr_state;
+  vector_state_e next_state;
+
+  logic vector_ready_q;
+  logic vector_busy_q;
+  logic vector_done_q;
+
+  logic vector_ready_d;
+  logic vector_busy_d;
+  logic vector_done_d;
+
+  assign ready_o  = vector_ready_q;
+  assign busy_o   = vector_busy_q;
+  assign done_o   = vector_done_q;
+
+  always_ff @(posedge clk_i or negedge rst_ni)begin
+    if (!rst_ni) begin
+      curr_state        <= VECTOR_IDLE;
+      vector_ready_q    <= 1'b0;
+      vector_busy_q     <= 1'b0;
+      vector_done_q     <= 1'b0;
+    end else begin
+      curr_state      <= next_state;
+      vector_ready_q  <= vector_ready_d;
+      vector_busy_q   <= vector_busy_d;
+      vector_done_q   <= vector_done_d;
+    end
+  end
+
+  logic accept_condition;
+  assign accept_condition = (curr_state == VECTOR_IDLE) && 
+                            cmd_valid_i; 
+  always_comb begin
+    // Default values
+    vector_ready_d  = 1'b0;
+    vector_busy_d   = 1'b0;
+    vector_done_d   = 1'b0;
+    next_state      = curr_state;
+
+    case(curr_state)
+      VECTOR_IDLE: begin
+        vector_ready_d    = 1'b1;
+        vector_busy_d     = 1'b0;
+        vector_done_d     = 1'b0; 
+        if(accept_condition) begin
+          next_state = VECTOR_EXECUTE;
+        end
+      end
+
+      VECTOR_EXECUTE: begin
+        next_state = VECTOR_WRITEBACK;
+        vector_ready_d    = 1'b0;
+        vector_busy_d     = 1'b1;
+        vector_done_d     = 1'b0;
+      end
+
+      VECTOR_WRITEBACK: begin
+        next_state = VECTOR_IDLE;
+        vector_ready_d    = 1'b0;
+        vector_busy_d     = 1'b1;
+        vector_done_d     = 1'b1;
+      end
+    endcase
+  end
 
   always_comb begin
     vtype_from_rs2        = '0;

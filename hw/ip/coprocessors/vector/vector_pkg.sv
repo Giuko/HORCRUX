@@ -186,4 +186,13 @@ package vector_pkg;
     endcase
   endfunction
 
+  // Vector Unit FSM
+  
+  typedef enum logic [2:0] {
+    VECTOR_IDLE,
+    VECTOR_EXECUTE,
+    VECTOR_WRITEBACK
+  } vector_state_e;
+
+
 endpackage
