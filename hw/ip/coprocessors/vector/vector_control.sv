@@ -61,29 +61,15 @@ module vector_control
   vector_state_e curr_state;
   vector_state_e next_state;
 
-  logic vector_ready_q;
-  logic vector_busy_q;
-  logic vector_done_q;
-
-  logic vector_ready_d;
-  logic vector_busy_d;
-  logic vector_done_d;
-
-  assign ready_o  = vector_ready_q;
-  assign busy_o   = vector_busy_q;
-  assign done_o   = vector_done_q;
+  assign ready_o  = (curr_state == VECTOR_IDLE);
+  assign busy_o   = (curr_state != VECTOR_IDLE);
+  assign done_o   = (curr_state == VECTOR_WRITEBACK);
 
   always_ff @(posedge clk_i or negedge rst_ni)begin
     if (!rst_ni) begin
       curr_state        <= VECTOR_IDLE;
-      vector_ready_q    <= 1'b0;
-      vector_busy_q     <= 1'b0;
-      vector_done_q     <= 1'b0;
     end else begin
       curr_state      <= next_state;
-      vector_ready_q  <= vector_ready_d;
-      vector_busy_q   <= vector_busy_d;
-      vector_done_q   <= vector_done_d;
     end
   end
 
@@ -92,33 +78,34 @@ module vector_control
                             cmd_valid_i; 
   always_comb begin
     // Default values
-    vector_ready_d  = 1'b0;
-    vector_busy_d   = 1'b0;
-    vector_done_d   = 1'b0;
     next_state      = curr_state;
+    alu_valid_o     = 1'b0;
 
     case(curr_state)
       VECTOR_IDLE: begin
-        vector_ready_d    = 1'b1;
-        vector_busy_d     = 1'b0;
-        vector_done_d     = 1'b0; 
         if(accept_condition) begin
           next_state = VECTOR_EXECUTE;
         end
       end
 
       VECTOR_EXECUTE: begin
-        next_state = VECTOR_WRITEBACK;
-        vector_ready_d    = 1'b0;
-        vector_busy_d     = 1'b1;
-        vector_done_d     = 1'b0;
+        if (is_config) begin
+          // Is config is a 1 cycle operation, only set the internal
+          // signals in the CU
+          next_state = VECTOR_WRITEBACK;
+        end else begin
+          // At the moment always go to the next state
+          // should depend on the specific operation
+          if (is_alu) begin
+            alu_valid_o = is_alu;
+          end
+          next_state = VECTOR_WRITEBACK;
+
+        end
       end
 
       VECTOR_WRITEBACK: begin
         next_state = VECTOR_IDLE;
-        vector_ready_d    = 1'b0;
-        vector_busy_d     = 1'b1;
-        vector_done_d     = 1'b1;
       end
     endcase
   end
@@ -156,7 +143,6 @@ module vector_control
   
   // If is_alu then ALU will accept operation
   assign is_alu    = cmd_valid_i && decode_i.supported && (decode_i.vector_class == VECTOR_ALU);
-  assign alu_valid_o = is_alu;
 
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin

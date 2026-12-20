@@ -62,6 +62,8 @@ module vector_top
   logic [3:0]   scalar_result_id;
 
   logic         vector_cmd_valid;
+  logic         control_ready;
+  logic         control_busy;
   logic         rf_op_valid;
   vreg_data_t   rdata1;
   vreg_data_t   rdata2;
@@ -75,7 +77,7 @@ module vector_top
   assign vector_cmd_valid = issue_valid_i &&
                             decode.is_vector &&
                             decode.supported;
-  assign accept_o         = vector_cmd_valid;
+  assign accept_o         = vector_cmd_valid && control_ready;
 
   //////////////////////////////////
   // DECODER                      //
@@ -109,7 +111,9 @@ module vector_top
     .scalar_data_o      (scalar_result_data),
     .scalar_rd_o        (scalar_result_rd),
     .scalar_id_o        (scalar_result_id),
-    .vector_done_o      (vector_done_o)
+    .ready_o            (control_ready),
+    .busy_o             (control_busy),
+    .done_o             (vector_done_o)
   );
 
   // The RF is read for an ALU command.  The first operand is always vs2;
