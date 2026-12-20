@@ -21,6 +21,7 @@ module id_stage
   if_xif.coproc_issue xif_issue_if,
   input logic                        keccak_done_i,
   input logic                        sphincs_done_i,
+  input logic                        vector_done_i,
 
   output horcrux_pkg::in_t           rs_values_o,
   output logic                 [4:0] rd_o,
@@ -33,6 +34,7 @@ module id_stage
   typedef enum logic [1:0] {
     IDLE,
     WAIT_KECCAK,
+    WAIT_VECTOR,
     WAIT_SPHINCS
   } state_e;
 
@@ -82,6 +84,13 @@ module id_stage
       WAIT_SPHINCS: begin
         // Wait for sphincs done signal (thash1, thash2, or prf_addr)
         if (sphincs_done_i) begin
+          state_d   = IDLE;
+        end
+      end
+
+      WAIT_VECTOR: begin
+        // Wait for vector done signal
+        if (vector_done_i) begin
           state_d   = IDLE;
         end
       end

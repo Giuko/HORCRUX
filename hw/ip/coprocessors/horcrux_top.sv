@@ -18,6 +18,7 @@
 module horcrux_top
   import cve2_pkg::*;
   import cve2_core_v_xif_pkg::*;
+  import vector_pkg::*;
 (
   input clk_i,
   input rst_ni,
@@ -43,6 +44,17 @@ module horcrux_top
   logic      OP_KSTART;
   logic      keccak_done_o;
   logic      sphincs_done_o;
+  logic      vector_done_o;
+
+  logic           vector_accept;
+  logic           vector_scalar_valid;
+  logic [31:0]    vector_scalar_data;
+  logic [4:0]     vector_scalar_rd;
+  logic [3:0]     vector_scalar_id;
+  vector_decode_t vector_decode;
+  vtype_t         vector_vtype;
+  vl_t            vector_vl;
+  vl_t            vector_vstart;
 
   //not used
   //*****COMPRESSED INTERFACE*********************************************
@@ -59,6 +71,7 @@ module horcrux_top
     .xif_issue_if   (xif_issue_if),
     .keccak_done_i  (keccak_done_o),
     .sphincs_done_i (sphincs_done_o),
+    .vector_done_i  (vector_done_o),
 
     .rs_values_o    (rs_values),
     .rd_o           (rd_idex),
@@ -83,6 +96,27 @@ module horcrux_top
     .done_keccak_o  (keccak_done_o),
     .done_sphincs_o (sphincs_done_o),
     .rd_values_o    (rd_values)
+  );
+
+  vector_top vector_top_i (
+    .clk_i                 (clk_i),
+    .rst_ni                (rst_ni),
+    .issue_valid_i         (xif_issue_if.issue_valid),
+    .instr_i               (xif_issue_if.issue_req.instr),
+    .rs1_i                 (xif_issue_if.issue_req.rs[0]),
+    .rs2_i                 (xif_issue_if.issue_req.rs[1]),
+    .rs3_i                 (xif_issue_if.issue_req.rs[2]),
+    .id_i                  (xif_issue_if.issue_req.id),
+    .accept_o              (vector_accept),
+    .scalar_result_valid_o (vector_scalar_valid),
+    .scalar_result_data_o  (vector_scalar_data),
+    .scalar_result_rd_o    (vector_scalar_rd),
+    .scalar_result_id_o    (vector_scalar_id),
+    .decode_o              (vector_decode),
+    .vtype_o               (vector_vtype),
+    .vl_o                  (vector_vl),
+    .vstart_o              (vector_vstart),
+    .vector_done_o         (vector_done_o)
   );
 
 

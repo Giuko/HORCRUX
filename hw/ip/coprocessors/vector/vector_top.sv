@@ -14,33 +14,36 @@
 module vector_top
   import vector_pkg::*;
 (
-  input  logic           clk_i,
-  input  logic           rst_ni,
+  input  logic            clk_i,
+  input  logic            rst_ni,
 
   // Inputs
-  input  logic           issue_valid_i,
-  input  logic [31:0]    instr_i,
-  input  logic [31:0]    rs1_i,
-  input  logic [31:0]    rs2_i,
-  input  logic [31:0]    rs3_i,
-  input  logic [3:0]     id_i,
+  input  logic            issue_valid_i,
+  input  logic [31:0]     instr_i,
+  input  logic [31:0]     rs1_i,
+  input  logic [31:0]     rs2_i,
+  input  logic [31:0]     rs3_i,
+  input  logic [3:0]      id_i,
 
   // Instruction has been decoded, it is expected and supported
-  output logic           accept_o,
+  output logic            accept_o,
 
   // Information that goes trough the xif
-  output logic           scalar_result_valid_o,
-  output logic [31:0]    scalar_result_data_o,
-  output logic [4:0]     scalar_result_rd_o,
-  output logic [3:0]     scalar_result_id_o,
+  output logic            scalar_result_valid_o,
+  output logic [31:0]     scalar_result_data_o,
+  output logic [4:0]      scalar_result_rd_o,
+  output logic [3:0]      scalar_result_id_o,
 
   // Decode output
-  output vector_decode_t decode_o,
+  output vector_decode_t  decode_o,
   
   // Vector configuration output
-  output vtype_t         vtype_o,
-  output vl_t            vl_o,
-  output vl_t            vstart_o
+  output vtype_t          vtype_o,
+  output vl_t             vl_o,
+  output vl_t             vstart_o,
+  
+  
+  output logic            vector_done_o
 );
 
   vector_decode_t decode;
@@ -105,7 +108,8 @@ module vector_top
     .scalar_valid_o     (scalar_result_valid),
     .scalar_data_o      (scalar_result_data),
     .scalar_rd_o        (scalar_result_rd),
-    .scalar_id_o        (scalar_result_id)
+    .scalar_id_o        (scalar_result_id),
+    .vector_done_o      (vector_done_o)
   );
 
   // The RF is read for an ALU command.  The first operand is always vs2;
