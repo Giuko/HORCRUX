@@ -41,6 +41,7 @@ module id_stage
   state_e state_q, state_d;
   logic state_keccak;
   logic state_sphincs;
+  logic state_vector;
 
   horcrux_pkg::instruction_u       instruction;
   horcrux_pkg::in_t                rs_values;
@@ -69,6 +70,8 @@ module id_stage
           state_d    = WAIT_SPHINCS;
         end else if (state_keccak) begin
           state_d    = WAIT_KECCAK;
+        end else if (state_vector) begin
+          state_d    = WAIT_VECTOR;
         end else begin
           state_d  = IDLE;
         end
@@ -171,12 +174,13 @@ module id_stage
   //    end
   //  end
   //endgenerate
-  logic done_d, state_keccak_d, state_sphincs_d;
+  logic done_d, state_keccak_d, state_sphincs_d, state_vector_d;
 
   always_comb begin
     done_d          = 1'b0;
     state_keccak_d  = 1'b0;
     state_sphincs_d = 1'b0;
+    state_vector_d = 1'b0;
 
     if (xif_issue_if.issue_valid) begin
       for (int unsigned i = 0; i < NbInstr; i++) begin
@@ -191,12 +195,15 @@ module id_stage
               CoproInstr[i].resp.insn == OP_PRF_192 ||
               CoproInstr[i].resp.insn == OP_PRF_256) begin
             // SPHINCS+ operations: multi-cycle, uses sphincs_done_i for completion
-            done_d         = 1'b0;
+            done_d          = 1'b0;
             state_sphincs_d = 1'b1;
           end else if (CoproInstr[i].resp.insn == OP_KSTART || CoproInstr[i].resp.insn == OP_KPERM) begin
             // Keccak: multi-cycle, uses keccak_done_i for completion
             done_d         = 1'b0;
             state_keccak_d = 1'b1;
+          end else if (CoproInstr[i].opcode == VECTOR) begin
+            done_d         = 1'b0;
+            state_vector_d = 1'b1;
           end else begin
             done_d         = CoproInstr[i].resp.done;
           end
@@ -215,6 +222,7 @@ module id_stage
       done          <= '0;
       state_keccak  <= '0;
       state_sphincs <= '0;
+      state_vector  <= '0;
     end else begin
       //if (sample_in) begin
       state_q       <= state_d;
@@ -223,6 +231,7 @@ module id_stage
       done          <= done_d;
       state_keccak  <= state_keccak_d;
       state_sphincs <= state_sphincs_d;
+      state_vector  <= state_vector_d;
       //end
     end
   end
@@ -232,6 +241,7 @@ module id_stage
   // done_o: pulse when instruction completes (immediate or after multi-cycle wait)
   assign done_o      = done | 
                        (state_q == WAIT_SPHINCS && sphincs_done_i) |
-                       (state_q == WAIT_KECCAK && keccak_done_i);
+                       (state_q == WAIT_KECCAK  && keccak_done_i)  |
+                       (state_q == WAIT_VECTOR  && vector_done_i);
 
 endmodule
