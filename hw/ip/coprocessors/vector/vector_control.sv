@@ -44,11 +44,12 @@ module vector_control
   output logic              done_o
 );
 
+  vtype_t vtype_d;
   vtype_t vtype_q;
+
   vl_t    vl_q;
   vl_t    vstart_q;
 
-  vtype_t       vtype_from_rs2;
   vl_t          vl_next;
   logic [31:0]  avl_value;
   int           sew_bits;
@@ -111,27 +112,32 @@ module vector_control
   end
 
   always_comb begin
-    vtype_from_rs2        = '0;
-    vtype_from_rs2.vlmul  = vlmul_e'(rs2_i[2:0]);
-    vtype_from_rs2.vsew   = vsew_e'(rs2_i[5:3]);
-    vtype_from_rs2.vta    = rs2_i[6];
-    vtype_from_rs2.vma    = rs2_i[7];
+    avl_value = '0;
+    vtype_d   = '0;
 
-    if (decode_i.op == VECTOR_OP_VSETIVLI)
-      avl_value = {27'b0, decode_i.avl_imm};
-    else
+    if (decode_i.cfg_srcs.avl_source == AVL_FROM_RS1) begin
       avl_value = rs1_i;
+    end else if (decode_i.cfg_srcs.avl_source == AVL_FROM_IMM)begin
+      avl_value = {27'b0, decode_i.avl_imm};
+    end
+    
 
-    if (decode_i.cfg_srcs.vtype_source == VTYPE_FROM_RS2)
-      sew_bits = get_sew_bits(vtype_from_rs2.vsew);
-    else
-      sew_bits = get_sew_bits(decode_i.vtype.vsew);
+    if (decode_i.cfg_srcs.vtype_source == VTYPE_FROM_RS2) begin
+      // Vtype from rs2
+      vtype_d.vlmul = vlmul_e'(rs2_i[2:0]);
+      vtype_d.vsew  = vsew_e'(rs2_i[5:3]);
+      vtype_d.vta   = rs2_i[6];
+      vtype_d.vma   = rs2_i[7];
+    end else if (decode_i.cfg_srcs.vtype_source == VTYPE_FROM_ZIMM) begin
+      // Vtype from decode info
+      vtype_d = decode_i.vtype;
+    end
+
+    sew_bits    = get_sew_bits(vtype_d.vsew);
 
     vlmax_int = VLEN / sew_bits;
 
-    if (avl_value == 32'd0)
-      vl_next = '0;
-    else if (avl_value > vlmax_int)
+    if (avl_value > vlmax_int)
       vl_next = vl_t'(vlmax_int);
     else
       vl_next = vl_t'(avl_value);
@@ -139,10 +145,12 @@ module vector_control
 
   // If is_config then is possible VSET operation, we need to update the
   // vector config
-  assign is_config = cmd_valid_i && decode_i.supported && (decode_i.vector_class == VECTOR_CONFIG);
+  assign is_config = cmd_valid_i && decode_i.supported && 
+                    (decode_i.vector_class == VECTOR_CONFIG);
   
   // If is_alu then ALU will accept operation
-  assign is_alu    = cmd_valid_i && decode_i.supported && (decode_i.vector_class == VECTOR_ALU);
+  assign is_alu    = cmd_valid_i && decode_i.supported && 
+                     (decode_i.vector_class == VECTOR_ALU);
 
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
@@ -150,11 +158,7 @@ module vector_control
       vl_q     <= '0;
       vstart_q <= '0;
     end else if (is_config) begin
-      if (decode_i.cfg_srcs.vtype_source == VTYPE_FROM_RS2)
-        vtype_q <= vtype_from_rs2;
-      else
-        vtype_q <= decode_i.vtype;
-
+      vtype_q  <= vtype_d;
       vl_q     <= vl_next;
       vstart_q <= '0;
     end
