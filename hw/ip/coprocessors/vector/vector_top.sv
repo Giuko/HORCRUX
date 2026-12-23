@@ -125,9 +125,8 @@ module vector_top
   // Select and expand the second ALU operand.  A scalar/immediate operand is
   // sign-extended to SEW and replicated over all elements of the VLEN-wide
   // physical datapath.
-  always_comb begin
-    alu_data2    = '0;
-    alu_sew_bits = get_sew_bits(vtype.vsew);
+ always_comb begin
+    alu_data2      = '0;
     alu_scalar_ext = '0;
 
     case (alu_src2)
@@ -137,25 +136,43 @@ module vector_top
 
       VECTOR_SRC_XREG: begin
         alu_scalar_ext = $signed(rs1_i);
-        for (int elem = 0; elem < VLEN; elem += alu_sew_bits)
-          alu_data2[elem +: alu_sew_bits] =
-              alu_scalar_ext[alu_sew_bits-1:0];
       end
 
       VECTOR_SRC_IMM: begin
         alu_scalar_ext = {{59{decode.imm5[4]}}, decode.imm5};
-        for (int elem = 0; elem < VLEN; elem += alu_sew_bits)
-          alu_data2[elem +: alu_sew_bits] =
-              alu_scalar_ext[alu_sew_bits-1:0];
       end
 
       default: begin
         alu_data2 = '0;
       end
     endcase
+
+    // The part-select width must be constant for QuestaSim. Expand the
+    // scalar/immediate operand with one fixed-width branch per SEW.
+    if ((alu_src2 == VECTOR_SRC_XREG) || (alu_src2 == VECTOR_SRC_IMM)) begin
+      case (vtype.vsew)
+        SEW_8: begin
+          for (int elem = 0; elem < VLEN; elem += 8)
+            alu_data2[elem +: 8] = alu_scalar_ext[7:0];
+        end
+        SEW_16: begin
+          for (int elem = 0; elem < VLEN; elem += 16)
+            alu_data2[elem +: 16] = alu_scalar_ext[15:0];
+        end
+        SEW_32: begin
+          for (int elem = 0; elem < VLEN; elem += 32)
+            alu_data2[elem +: 32] = alu_scalar_ext[31:0];
+        end
+        SEW_64: begin
+          for (int elem = 0; elem < VLEN; elem += 64)
+            alu_data2[elem +: 64] = alu_scalar_ext[63:0];
+        end
+        default: begin
+          alu_data2 = '0;
+        end
+      endcase
+    end
   end
-
-
   //////////////////////////////////
   // ALU                          //
   //////////////////////////////////

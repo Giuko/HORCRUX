@@ -32,6 +32,7 @@ filesets:
     - coprocessors/vector/vector_control.sv
     - coprocessors/vector/vector_alu.sv
     - coprocessors/vector/vector_regfile.sv
+    - coprocessors/vector/vector_top.sv
     - coprocessors/sampler.sv
     - coprocessors/keccak/pkg_keccak.sv
     - coprocessors/keccak/keccak_cu.sv

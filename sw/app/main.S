@@ -157,7 +157,7 @@ _start:
 
     la     a1, _etext
  1ae:	00003597          	auipc	a1,0x3
- 1b2:	78a58593          	addi	a1,a1,1930 # 3938 <_etext>
+ 1b2:	2a258593          	addi	a1,a1,674 # 3450 <_etext>
     // Skip if everything has already been copied, and copy the data section
     blt    a1, s1, _load_data_section
  1b6:	0095c863          	blt	a1,s1,1c6 <_load_data_section>
@@ -1399,7 +1399,7 @@ static void print_exc_msg(const char *msg) {
      8bc:	343024f3          	csrr	s1,mtval
   _writestr("MTVAL value is ");
      8c0:	650d                	lui	a0,0x3
-     8c2:	7b450513          	addi	a0,a0,1972 # 37b4 <data_inputs.0+0x290>
+     8c2:	2cc50513          	addi	a0,a0,716 # 32cc <main+0x134>
      8c6:	3fc9                	jal	898 <_writestr>
   const char p[6] = {(mtval >> 24) & 0xFF, (mtval >> 16) & 0xFF, (mtval >> 8) & 0xFF, mtval & 0xFF, '\n', 0};
      8c8:	01049793          	slli	a5,s1,0x10
@@ -3640,7 +3640,7 @@ __attribute__((weak)) void handler_exception(void) {
     1dca:	00f76963          	bltu	a4,a5,1ddc <handler_exception+0xa4>
     1dce:	670d                	lui	a4,0x3
     1dd0:	078a                	slli	a5,a5,0x2
-    1dd2:	57470713          	addi	a4,a4,1396 # 3574 <data_inputs.0+0x50>
+    1dd2:	1dc70713          	addi	a4,a4,476 # 31dc <main+0x44>
     1dd6:	97ba                	add	a5,a5,a4
     1dd8:	439c                	lw	a5,0(a5)
     1dda:	8782                	jr	a5
@@ -3657,27 +3657,27 @@ __attribute__((weak)) void handler_bkpt(void) {
 
 __attribute__((weak)) void handler_lsu_fault(void) {
   print_exc_msg("Load/Store fault, mtval shows the fault address\n");
-    1dde:	6511                	lui	a0,0x4
-    1de0:	87450513          	addi	a0,a0,-1932 # 3874 <data_inputs.0+0x350>
+    1dde:	650d                	lui	a0,0x3
+    1de0:	38c50513          	addi	a0,a0,908 # 338c <main+0x1f4>
     1de4:	ad1fe0ef          	jal	8b4 <print_exc_msg>
   print_exc_msg("Instruction access fault, mtval shows fault address\n");
     1de8:	650d                	lui	a0,0x3
-    1dea:	7c450513          	addi	a0,a0,1988 # 37c4 <data_inputs.0+0x2a0>
+    1dea:	2dc50513          	addi	a0,a0,732 # 32dc <main+0x144>
     1dee:	ac7fe0ef          	jal	8b4 <print_exc_msg>
   print_exc_msg( "Illegal Instruction fault, mtval shows instruction content\n");
     1df2:	650d                	lui	a0,0x3
-    1df4:	7fc50513          	addi	a0,a0,2044 # 37fc <data_inputs.0+0x2d8>
+    1df4:	31450513          	addi	a0,a0,788 # 3314 <main+0x17c>
     1df8:	abdfe0ef          	jal	8b4 <print_exc_msg>
   print_exc_msg("Breakpoint triggerd, mtval shows the breakpoint address\n");
-    1dfc:	6511                	lui	a0,0x4
-    1dfe:	83850513          	addi	a0,a0,-1992 # 3838 <data_inputs.0+0x314>
+    1dfc:	650d                	lui	a0,0x3
+    1dfe:	35050513          	addi	a0,a0,848 # 3350 <main+0x1b8>
     1e02:	ab3fe0ef          	jal	8b4 <print_exc_msg>
 }
 
 __attribute__((weak)) void handler_ecall(void) {
   _writestr("Environment call encountered\n");
-    1e06:	6511                	lui	a0,0x4
-    1e08:	8a850513          	addi	a0,a0,-1880 # 38a8 <data_inputs.0+0x384>
+    1e06:	650d                	lui	a0,0x3
+    1e08:	3c050513          	addi	a0,a0,960 # 33c0 <main+0x228>
     1e0c:	a8dfe0ef          	jal	898 <_writestr>
   while (1) {
     1e10:	a001                	j	1e10 <handler_exception+0xd8>
@@ -3691,7 +3691,7 @@ __attribute__((weak)) void handler_irq_software(void) {
     1e1e:	003022f3          	frcsr	t0
     1e22:	12a12c23          	sw	a0,312(sp)
   _writestr("Software IRQ triggered!\n"); 
-    1e26:	6511                	lui	a0,0x4
+    1e26:	650d                	lui	a0,0x3
 __attribute__((weak)) void handler_irq_software(void) {
     1e28:	14512223          	sw	t0,324(sp)
     1e2c:	14612023          	sw	t1,320(sp)
@@ -3725,7 +3725,7 @@ __attribute__((weak)) void handler_irq_software(void) {
     1e7e:	a13e                	fsd	fa5,128(sp)
     1e80:	bcc2                	fsd	fa6,120(sp)
   _writestr("Software IRQ triggered!\n"); 
-    1e82:	8c850513          	addi	a0,a0,-1848 # 38c8 <data_inputs.0+0x3a4>
+    1e82:	3e050513          	addi	a0,a0,992 # 33e0 <main+0x248>
 __attribute__((weak)) void handler_irq_software(void) {
     1e86:	b8c6                	fsd	fa7,112(sp)
     1e88:	b4ca                	fsd	fs2,104(sp)
@@ -3756,7 +3756,7 @@ __attribute__((weak)) void handler_irq_timer(void) {
     1eb6:	003022f3          	frcsr	t0
     1eba:	12a12c23          	sw	a0,312(sp)
   _writestr("Timer IRQ triggered!\n"); 
-    1ebe:	6511                	lui	a0,0x4
+    1ebe:	650d                	lui	a0,0x3
 __attribute__((weak)) void handler_irq_timer(void) {
     1ec0:	14512223          	sw	t0,324(sp)
     1ec4:	14612023          	sw	t1,320(sp)
@@ -3790,7 +3790,7 @@ __attribute__((weak)) void handler_irq_timer(void) {
     1f16:	a13e                	fsd	fa5,128(sp)
     1f18:	bcc2                	fsd	fa6,120(sp)
   _writestr("Timer IRQ triggered!\n"); 
-    1f1a:	8e450513          	addi	a0,a0,-1820 # 38e4 <data_inputs.0+0x3c0>
+    1f1a:	3fc50513          	addi	a0,a0,1020 # 33fc <main+0x264>
 __attribute__((weak)) void handler_irq_timer(void) {
     1f1e:	b8c6                	fsd	fa7,112(sp)
     1f20:	b4ca                	fsd	fs2,104(sp)
@@ -5136,11 +5136,11 @@ void *_sbrk(ptrdiff_t incr)
     2b0c:	040109a3          	sb	zero,83(sp)
     2b10:	d482                	sw	zero,104(sp)
     2b12:	00001c97          	auipc	s9,0x1
-    2b16:	deac8c93          	addi	s9,s9,-534 # 38fc <data_inputs.0+0x3d8>
+    2b16:	902c8c93          	addi	s9,s9,-1790 # 3414 <main+0x27c>
     2b1a:	0004c583          	lbu	a1,0(s1)
     2b1e:	4615                	li	a2,5
     2b20:	00001517          	auipc	a0,0x1
-    2b24:	ddc50513          	addi	a0,a0,-548 # 38fc <data_inputs.0+0x3d8>
+    2b24:	8f450513          	addi	a0,a0,-1804 # 3414 <main+0x27c>
     2b28:	2511                	jal	312c <memchr>
     2b2a:	4742                	lw	a4,16(sp)
     2b2c:	87aa                	mv	a5,a0
@@ -5236,12 +5236,12 @@ void *_sbrk(ptrdiff_t incr)
     2c22:	faf9                	bnez	a3,2bf8 <_vfiprintf_r+0x17e>
     2c24:	00044583          	lbu	a1,0(s0)
     2c28:	460d                	li	a2,3
-    2c2a:	00001517          	auipc	a0,0x1
-    2c2e:	cda50513          	addi	a0,a0,-806 # 3904 <data_inputs.0+0x3e0>
+    2c2a:	00000517          	auipc	a0,0x0
+    2c2e:	7f250513          	addi	a0,a0,2034 # 341c <main+0x284>
     2c32:	29ed                	jal	312c <memchr>
     2c34:	cd11                	beqz	a0,2c50 <_vfiprintf_r+0x1d6>
-    2c36:	00001797          	auipc	a5,0x1
-    2c3a:	cce78793          	addi	a5,a5,-818 # 3904 <data_inputs.0+0x3e0>
+    2c36:	00000797          	auipc	a5,0x0
+    2c3a:	7e678793          	addi	a5,a5,2022 # 341c <main+0x284>
     2c3e:	8d1d                	sub	a0,a0,a5
     2c40:	47c2                	lw	a5,16(sp)
     2c42:	04000713          	li	a4,64
@@ -5251,8 +5251,8 @@ void *_sbrk(ptrdiff_t incr)
     2c4e:	c83e                	sw	a5,16(sp)
     2c50:	00044583          	lbu	a1,0(s0)
     2c54:	4619                	li	a2,6
-    2c56:	00001517          	auipc	a0,0x1
-    2c5a:	cb250513          	addi	a0,a0,-846 # 3908 <data_inputs.0+0x3e4>
+    2c56:	00000517          	auipc	a0,0x0
+    2c5a:	7ca50513          	addi	a0,a0,1994 # 3420 <main+0x288>
     2c5e:	00140493          	addi	s1,s0,1
     2c62:	02b10423          	sb	a1,40(sp)
     2c66:	21d9                	jal	312c <memchr>
@@ -5435,8 +5435,8 @@ void *_sbrk(ptrdiff_t incr)
     2e1c:	0307e163          	bltu	a5,a6,2e3e <_printf_i+0x50>
     2e20:	1a080e63          	beqz	a6,2fdc <_printf_i+0x1ee>
     2e24:	05800793          	li	a5,88
-    2e28:	00001617          	auipc	a2,0x1
-    2e2c:	ae860613          	addi	a2,a2,-1304 # 3910 <data_inputs.0+0x3ec>
+    2e28:	00000617          	auipc	a2,0x0
+    2e2c:	60060613          	addi	a2,a2,1536 # 3428 <main+0x290>
     2e30:	14f80163          	beq	a6,a5,2f72 <_printf_i+0x184>
     2e34:	04240a93          	addi	s5,s0,66
     2e38:	05040123          	sb	a6,66(s0)
@@ -5446,7 +5446,7 @@ void *_sbrk(ptrdiff_t incr)
     2e46:	4655                	li	a2,21
     2e48:	fef666e3          	bltu	a2,a5,2e34 <_printf_i+0x46>
     2e4c:	00000617          	auipc	a2,0x0
-    2e50:	75860613          	addi	a2,a2,1880 # 35a4 <data_inputs.0+0x80>
+    2e50:	3c060613          	addi	a2,a2,960 # 320c <main+0x74>
     2e54:	078a                	slli	a5,a5,0x2
     2e56:	97b2                	add	a5,a5,a2
     2e58:	439c                	lw	a5,0(a5)
@@ -5471,8 +5471,8 @@ void *_sbrk(ptrdiff_t incr)
     2e8a:	02d00713          	li	a4,45
     2e8e:	40f007b3          	neg	a5,a5
     2e92:	04e401a3          	sb	a4,67(s0)
-    2e96:	00001617          	auipc	a2,0x1
-    2e9a:	a7a60613          	addi	a2,a2,-1414 # 3910 <data_inputs.0+0x3ec>
+    2e96:	00000617          	auipc	a2,0x0
+    2e9a:	59260613          	addi	a2,a2,1426 # 3428 <main+0x290>
     2e9e:	4829                	li	a6,10
     2ea0:	a089                	j	2ee2 <_printf_i+0xf4>
     2ea2:	0407f613          	andi	a2,a5,64
@@ -5494,8 +5494,8 @@ void *_sbrk(ptrdiff_t incr)
     2ec8:	83c1                	srli	a5,a5,0x10
     2eca:	c310                	sw	a2,0(a4)
     2ecc:	06f00713          	li	a4,111
-    2ed0:	00001617          	auipc	a2,0x1
-    2ed4:	a4060613          	addi	a2,a2,-1472 # 3910 <data_inputs.0+0x3ec>
+    2ed0:	00000617          	auipc	a2,0x0
+    2ed4:	55860613          	addi	a2,a2,1368 # 3428 <main+0x290>
     2ed8:	0ce81c63          	bne	a6,a4,2fb0 <_printf_i+0x1c2>
     2edc:	4821                	li	a6,8
     2ede:	040401a3          	sb	zero,67(s0)
@@ -5553,8 +5553,8 @@ void *_sbrk(ptrdiff_t incr)
     2f60:	0207e793          	ori	a5,a5,32
     2f64:	c19c                	sw	a5,0(a1)
     2f66:	07800813          	li	a6,120
-    2f6a:	00001617          	auipc	a2,0x1
-    2f6e:	9ba60613          	addi	a2,a2,-1606 # 3924 <data_inputs.0+0x400>
+    2f6a:	00000617          	auipc	a2,0x0
+    2f6e:	4d260613          	addi	a2,a2,1234 # 343c <main+0x2a4>
     2f72:	050402a3          	sb	a6,69(s0)
     2f76:	400c                	lw	a1,0(s0)
     2f78:	4308                	lw	a0,0(a4)
@@ -5784,601 +5784,324 @@ void *_sbrk(ptrdiff_t incr)
     3196:	8082                	ret
 
 00003198 <main>:
-    // GAMMA1 = 131072, raw in [0, 262143]
-    // Result should be in [-(GAMMA1-1), GAMMA1] = [-131071, 131072]
-    return (int32_t)GAMMA1 - (int32_t)raw18;
-}
+#include <stdint.h>
+#include <stdio.h>
 
 int main(void) {
-    3198:	be010113          	addi	sp,sp,-1056
-        0x10000000,  // larger value testing
-        0xFFFFFFFF,  // All ones (masked appropriately)
-        0x55555555,  // Alternating pattern
-    };
+    3198:	1141                	addi	sp,sp,-16
+    319a:	c606                	sw	ra,12(sp)
+    319c:	c422                	sw	s0,8(sp)
+    register uint32_t vl asm("a0") = 0;
+    319e:	4501                	li	a0,0
+    31a0:	cd827557          	.word	0xcd827557
+        : "+r"(vl)
+        :
+        : "memory"
+    );
 
-    int32_t out_sw[NTESTS][4] = {0};
-    319c:	14000613          	li	a2,320
-    31a0:	4581                	li	a1,0
-    31a2:	1008                	addi	a0,sp,32
-int main(void) {
-    31a4:	40112e23          	sw	ra,1052(sp)
-    31a8:	40912a23          	sw	s1,1044(sp)
-    31ac:	40812c23          	sw	s0,1048(sp)
-    31b0:	41212823          	sw	s2,1040(sp)
-    31b4:	41312623          	sw	s3,1036(sp)
-    31b8:	41412423          	sw	s4,1032(sp)
-    31bc:	41512223          	sw	s5,1028(sp)
-    31c0:	41612023          	sw	s6,1024(sp)
-    31c4:	3f712e23          	sw	s7,1020(sp)
-    31c8:	3f812c23          	sw	s8,1016(sp)
-    31cc:	3f912a23          	sw	s9,1012(sp)
-    31d0:	3fa12823          	sw	s10,1008(sp)
-    31d4:	3fb12623          	sw	s11,1004(sp)
-    int32_t out_sw[NTESTS][4] = {0};
-    31d8:	a50fd0ef          	jal	428 <memset>
-    int32_t out_hw[NTESTS][4] = {0};
-    31dc:	4581                	li	a1,0
-    31de:	1288                	addi	a0,sp,352
-    31e0:	14000613          	li	a2,320
-    31e4:	a44fd0ef          	jal	428 <memset>
-    int all_pass_sw = 1;
-    int all_pass_hw = 1;
+    printf("VSETIVLI returned VL = %u\n", vl);
+    31a4:	842a                	mv	s0,a0
+    31a6:	650d                	lui	a0,0x3
+    31a8:	85a2                	mv	a1,s0
+    31aa:	26450513          	addi	a0,a0,612 # 3264 <main+0xcc>
+    31ae:	e28ff0ef          	jal	27d6 <iprintf>
 
-    // Generate golden values
-    int32_t golden[NTESTS][4];
-    for (int i = 0; i < NTESTS; i++) {
-    31e8:	151c                	addi	a5,sp,672
-    31ea:	630d                	lui	t1,0x3
-        case 2: raw18 = (data >> 4) & 0x3FFFF;  break;  // bits [21:4]
-    31ec:	00040537          	lui	a0,0x40
-    31f0:	52430493          	addi	s1,t1,1316 # 3524 <data_inputs.0>
-    31f4:	c83e                	sw	a5,16(sp)
-    int32_t out_hw[NTESTS][4] = {0};
-    31f6:	85be                	mv	a1,a5
-    31f8:	52430313          	addi	t1,t1,1316
-        case 2: raw18 = (data >> 4) & 0x3FFFF;  break;  // bits [21:4]
-    31fc:	157d                	addi	a0,a0,-1 # 3ffff <_sp+0x13bf>
-    switch (selector & 0x3) {
-    31fe:	4889                	li	a7,2
-    3200:	4e0d                	li	t3,3
-    3202:	4e85                	li	t4,1
-    return (int32_t)GAMMA1 - (int32_t)raw18;
-    3204:	00020837          	lui	a6,0x20
-        for (int sel = 0; sel < 4; sel++) {
-    3208:	4701                	li	a4,0
-            golden[i][sel] = unpack_z_sw(data_inputs[i], sel);
-    320a:	00032683          	lw	a3,0(t1)
-    320e:	862e                	mv	a2,a1
-    switch (selector & 0x3) {
-    3210:	03170163          	beq	a4,a7,3232 <main+0x9a>
-    3214:	03c70363          	beq	a4,t3,323a <main+0xa2>
-        case 1: raw18 = (data >> 2) & 0x3FFFF;  break;  // bits [19:2]
-    3218:	0026d793          	srli	a5,a3,0x2
-    switch (selector & 0x3) {
-    321c:	01d70d63          	beq	a4,t4,3236 <main+0x9e>
-        case 0: raw18 = data & 0x3FFFF;         break;  // bits [17:0]
-    3220:	00a6f7b3          	and	a5,a3,a0
-    return (int32_t)GAMMA1 - (int32_t)raw18;
-    3224:	40f807b3          	sub	a5,a6,a5
-            golden[i][sel] = unpack_z_sw(data_inputs[i], sel);
-    3228:	c21c                	sw	a5,0(a2)
-        for (int sel = 0; sel < 4; sel++) {
-    322a:	0705                	addi	a4,a4,1 # ffffe001 <_lma_data_end+0xbffef3c1>
-    322c:	0611                	addi	a2,a2,4
-    switch (selector & 0x3) {
-    322e:	ff1713e3          	bne	a4,a7,3214 <main+0x7c>
-        case 2: raw18 = (data >> 4) & 0x3FFFF;  break;  // bits [21:4]
-    3232:	0046d793          	srli	a5,a3,0x4
-    3236:	8fe9                	and	a5,a5,a0
-    3238:	b7f5                	j	3224 <main+0x8c>
-        case 3: raw18 = (data >> 6) & 0x3FFFF;  break;  // bits [23:6]
-    323a:	8299                	srli	a3,a3,0x6
-    323c:	8ee9                	and	a3,a3,a0
-    return (int32_t)GAMMA1 - (int32_t)raw18;
-    323e:	40d806b3          	sub	a3,a6,a3
-            golden[i][sel] = unpack_z_sw(data_inputs[i], sel);
-    3242:	c5d4                	sw	a3,12(a1)
-    for (int i = 0; i < NTESTS; i++) {
-    3244:	179c                	addi	a5,sp,992
-    3246:	05c1                	addi	a1,a1,16
-    3248:	0311                	addi	t1,t1,4
-    324a:	faf59fe3          	bne	a1,a5,3208 <main+0x70>
-        }
-    }
-
-    unsigned cycles_sw = 0;
-#if SW_TEST_ENABLED
-    CSR_CLEAR_BITS(CSR_REG_MCOUNTINHIBIT, 0x1);
-    324e:	4e85                	li	t4,1
-    3250:	320eb073          	csrc	mcountinhibit,t4
-    CSR_WRITE(CSR_REG_MCYCLE, 0);
-    3254:	4781                	li	a5,0
-    3256:	b0079073          	csrw	mcycle,a5
-        case 2: raw18 = (data >> 4) & 0x3FFFF;  break;  // bits [21:4]
-    325a:	00040537          	lui	a0,0x40
-    325e:	02010a13          	addi	s4,sp,32
-    CSR_WRITE(CSR_REG_MCYCLE, 0);
-    3262:	85d2                	mv	a1,s4
-    3264:	8e26                	mv	t3,s1
-        case 2: raw18 = (data >> 4) & 0x3FFFF;  break;  // bits [21:4]
-    3266:	157d                	addi	a0,a0,-1 # 3ffff <_sp+0x13bf>
-    switch (selector & 0x3) {
-    3268:	4889                	li	a7,2
-    326a:	430d                	li	t1,3
-    return (int32_t)GAMMA1 - (int32_t)raw18;
-    326c:	00020837          	lui	a6,0x20
-
-    for (int i = 0; i < NTESTS; i++) {
-        for (int sel = 0; sel < 4; sel++) {
-    3270:	4701                	li	a4,0
-            out_sw[i][sel] = unpack_z_sw(data_inputs[i], sel);
-    3272:	000e2683          	lw	a3,0(t3)
-    3276:	862e                	mv	a2,a1
-    switch (selector & 0x3) {
-    3278:	03170163          	beq	a4,a7,329a <main+0x102>
-    327c:	02670363          	beq	a4,t1,32a2 <main+0x10a>
-        case 1: raw18 = (data >> 2) & 0x3FFFF;  break;  // bits [19:2]
-    3280:	0026d793          	srli	a5,a3,0x2
-    switch (selector & 0x3) {
-    3284:	01d70d63          	beq	a4,t4,329e <main+0x106>
-        case 0: raw18 = data & 0x3FFFF;         break;  // bits [17:0]
-    3288:	00a6f7b3          	and	a5,a3,a0
-    return (int32_t)GAMMA1 - (int32_t)raw18;
-    328c:	40f807b3          	sub	a5,a6,a5
-            out_sw[i][sel] = unpack_z_sw(data_inputs[i], sel);
-    3290:	c21c                	sw	a5,0(a2)
-        for (int sel = 0; sel < 4; sel++) {
-    3292:	0705                	addi	a4,a4,1
-    3294:	0611                	addi	a2,a2,4
-    switch (selector & 0x3) {
-    3296:	ff1713e3          	bne	a4,a7,327c <main+0xe4>
-        case 2: raw18 = (data >> 4) & 0x3FFFF;  break;  // bits [21:4]
-    329a:	0046d793          	srli	a5,a3,0x4
-    329e:	8fe9                	and	a5,a5,a0
-    32a0:	b7f5                	j	328c <main+0xf4>
-        case 3: raw18 = (data >> 6) & 0x3FFFF;  break;  // bits [23:6]
-    32a2:	8299                	srli	a3,a3,0x6
-    32a4:	8ee9                	and	a3,a3,a0
-    return (int32_t)GAMMA1 - (int32_t)raw18;
-    32a6:	40d806b3          	sub	a3,a6,a3
-            out_sw[i][sel] = unpack_z_sw(data_inputs[i], sel);
-    32aa:	c5d4                	sw	a3,12(a1)
-    for (int i = 0; i < NTESTS; i++) {
-    32ac:	129c                	addi	a5,sp,352
-    32ae:	05c1                	addi	a1,a1,16
-    32b0:	0e11                	addi	t3,t3,4
-    32b2:	faf59fe3          	bne	a1,a5,3270 <main+0xd8>
-        }
-    }
-
-    CSR_READ(CSR_REG_MCYCLE, &cycles_sw);
-    32b6:	b00027f3          	csrr	a5,mcycle
-    printf("Software Cycles: %u\n", cycles_sw);
-    32ba:	650d                	lui	a0,0x3
-    32bc:	85be                	mv	a1,a5
-    32be:	5fc50513          	addi	a0,a0,1532 # 35fc <data_inputs.0+0xd8>
-    CSR_READ(CSR_REG_MCYCLE, &cycles_sw);
-    32c2:	cc3e                	sw	a5,24(sp)
-    printf("Software Cycles: %u\n", cycles_sw);
-    32c4:	d12ff0ef          	jal	27d6 <iprintf>
-    32c8:	4d42                	lw	s10,16(sp)
-    32ca:	05048c13          	addi	s8,s1,80
-    32ce:	89a6                	mv	s3,s1
-
-    for (int i = 0; i < NTESTS; i++) {
-    32d0:	4d81                	li	s11,0
-    int all_pass_sw = 1;
-    32d2:	4b85                	li	s7,1
-        for (int sel = 0; sel < 4; sel++) {
-            if (out_sw[i][sel] != golden[i][sel]) {
-                printf("  [SW][%2d][sel=%d] FAIL: data=0x%08x, exp=%d, got=%d\n",
-    32d4:	6c8d                	lui	s9,0x3
-        for (int sel = 0; sel < 4; sel++) {
-    32d6:	4911                	li	s2,4
-    CSR_WRITE(CSR_REG_MCYCLE, 0);
-    32d8:	8b6a                	mv	s6,s10
-    32da:	8ad2                	mv	s5,s4
-        for (int sel = 0; sel < 4; sel++) {
-    32dc:	4401                	li	s0,0
-            if (out_sw[i][sel] != golden[i][sel]) {
-    32de:	000aa783          	lw	a5,0(s5)
-    32e2:	000b2703          	lw	a4,0(s6)
-                printf("  [SW][%2d][sel=%d] FAIL: data=0x%08x, exp=%d, got=%d\n",
-    32e6:	8622                	mv	a2,s0
-    32e8:	85ee                	mv	a1,s11
-    32ea:	614c8513          	addi	a0,s9,1556 # 3614 <data_inputs.0+0xf0>
-            if (out_sw[i][sel] != golden[i][sel]) {
-    32ee:	00e78763          	beq	a5,a4,32fc <main+0x164>
-                printf("  [SW][%2d][sel=%d] FAIL: data=0x%08x, exp=%d, got=%d\n",
-    32f2:	0009a683          	lw	a3,0(s3)
-                       i, sel, data_inputs[i], golden[i][sel], out_sw[i][sel]);
-                all_pass_sw = 0;
-    32f6:	4b81                	li	s7,0
-                printf("  [SW][%2d][sel=%d] FAIL: data=0x%08x, exp=%d, got=%d\n",
-    32f8:	cdeff0ef          	jal	27d6 <iprintf>
-        for (int sel = 0; sel < 4; sel++) {
-    32fc:	0405                	addi	s0,s0,1
-    32fe:	0a91                	addi	s5,s5,4
-    3300:	0b11                	addi	s6,s6,4
-    3302:	fd241ee3          	bne	s0,s2,32de <main+0x146>
-    for (int i = 0; i < NTESTS; i++) {
-    3306:	0991                	addi	s3,s3,4
-    3308:	0d85                	addi	s11,s11,1
-    330a:	0a41                	addi	s4,s4,16
-    330c:	0d41                	addi	s10,s10,16
-    330e:	fd8995e3          	bne	s3,s8,32d8 <main+0x140>
-    }
-#else
-    printf("--- SOFTWARE TEST SKIPPED ---\n\n");
-#endif
-
-    CSR_CLEAR_BITS(CSR_REG_MCOUNTINHIBIT, 0x1);
-    3312:	4885                	li	a7,1
-    3314:	3208b073          	csrc	mcountinhibit,a7
-    unsigned cycles_hw;
-    CSR_WRITE(CSR_REG_MCYCLE, 0);
-    3318:	4781                	li	a5,0
-    331a:	b0079073          	csrw	mcycle,a5
-
-    // Hardware test: OP_UNPACK_Z uses funct7=0x4B (0b1000011)
-    // Instruction encoding: .insn r 0x3b, 0x7, 0x4B, rd, rs1, rs2
-    for (int i = 0; i < NTESTS; i++) {
-    331e:	4581                	li	a1,0
-    CSR_WRITE(CSR_REG_MCYCLE, 0);
-    3320:	8826                	mv	a6,s1
-            ".insn r 0x3b, 0x7, 0x4B, %[dst], a3, a4\n\t"
-            : [dst] "=r" (out_hw[i][1])
-            : [src] "r" (data_inputs[i]), [sel] "r" (1)
-            : "a3", "a4"
-        );
-        asm volatile (
-    3322:	4e89                	li	t4,2
-            ".insn r 0x3b, 0x7, 0x4B, %[dst], a3, a4\n\t"
-            : [dst] "=r" (out_hw[i][2])
-            : [src] "r" (data_inputs[i]), [sel] "r" (2)
-            : "a3", "a4"
-        );
-        asm volatile (
-    3324:	4e0d                	li	t3,3
-    for (int i = 0; i < NTESTS; i++) {
-    3326:	4351                	li	t1,20
-        asm volatile (
-    3328:	00082603          	lw	a2,0(a6) # 20000 <__heap_size+0x8000>
-    332c:	4501                	li	a0,0
-    332e:	86b2                	mv	a3,a2
-    3330:	872a                	mv	a4,a0
-    3332:	96e6f53b          	.insn	4, 0x96e6f53b
-    3336:	00459793          	slli	a5,a1,0x4
-    333a:	978a                	add	a5,a5,sp
-    333c:	16a7a023          	sw	a0,352(a5)
-        asm volatile (
-    3340:	86b2                	mv	a3,a2
-    3342:	8746                	mv	a4,a7
-    3344:	96e6f53b          	.insn	4, 0x96e6f53b
-    3348:	16a7a223          	sw	a0,356(a5)
-        asm volatile (
-    334c:	86b2                	mv	a3,a2
-    334e:	8776                	mv	a4,t4
-    3350:	96e6f53b          	.insn	4, 0x96e6f53b
-    3354:	16a7a423          	sw	a0,360(a5)
-        asm volatile (
-    3358:	86b2                	mv	a3,a2
-    335a:	8772                	mv	a4,t3
-    335c:	96e6f63b          	.insn	4, 0x96e6f63b
-    3360:	16c7a623          	sw	a2,364(a5)
-    for (int i = 0; i < NTESTS; i++) {
-    3364:	0585                	addi	a1,a1,1
-    3366:	0811                	addi	a6,a6,4
-    3368:	fc6590e3          	bne	a1,t1,3328 <main+0x190>
-            : [src] "r" (data_inputs[i]), [sel] "r" (3)
-            : "a3", "a4"
-        );
-    }
-
-    CSR_READ(CSR_REG_MCYCLE, &cycles_hw);
-    336c:	b00027f3          	csrr	a5,mcycle
-    printf("Hardware Cycles: %u\n", cycles_hw);
-    3370:	650d                	lui	a0,0x3
-    3372:	85be                	mv	a1,a5
-    3374:	64c50513          	addi	a0,a0,1612 # 364c <data_inputs.0+0x128>
-    CSR_READ(CSR_REG_MCYCLE, &cycles_hw);
-    3378:	ce3e                	sw	a5,28(sp)
-    printf("Hardware Cycles: %u\n", cycles_hw);
-    337a:	c5cff0ef          	jal	27d6 <iprintf>
-
-    for (int i = 0; i < NTESTS; i++) {
-    337e:	129c                	addi	a5,sp,352
-    printf("Hardware Cycles: %u\n", cycles_hw);
-    3380:	4ac2                	lw	s5,16(sp)
-    3382:	ca3e                	sw	a5,20(sp)
-    3384:	8b3e                	mv	s6,a5
-    int all_pass_hw = 1;
-    3386:	4785                	li	a5,1
-    printf("Hardware Cycles: %u\n", cycles_hw);
-    3388:	8926                	mv	s2,s1
-    for (int i = 0; i < NTESTS; i++) {
-    338a:	4981                	li	s3,0
-    int all_pass_hw = 1;
-    338c:	c63e                	sw	a5,12(sp)
-        for (int sel = 0; sel < 4; sel++) {
-            if (out_hw[i][sel] != golden[i][sel]) {
-                printf("  [HW][%2d][sel=%d] FAIL: data=0x%08x, exp=%d, got=%d\n",
-    338e:	6c8d                	lui	s9,0x3
-        for (int sel = 0; sel < 4; sel++) {
-    3390:	4d91                	li	s11,4
-    for (int i = 0; i < NTESTS; i++) {
-    3392:	8d56                	mv	s10,s5
-    3394:	8a5a                	mv	s4,s6
-        for (int sel = 0; sel < 4; sel++) {
-    3396:	4401                	li	s0,0
-            if (out_hw[i][sel] != golden[i][sel]) {
-    3398:	000a2783          	lw	a5,0(s4)
-    339c:	000d2703          	lw	a4,0(s10)
-                printf("  [HW][%2d][sel=%d] FAIL: data=0x%08x, exp=%d, got=%d\n",
-    33a0:	8622                	mv	a2,s0
-    33a2:	85ce                	mv	a1,s3
-    33a4:	664c8513          	addi	a0,s9,1636 # 3664 <data_inputs.0+0x140>
-            if (out_hw[i][sel] != golden[i][sel]) {
-    33a8:	00e78763          	beq	a5,a4,33b6 <main+0x21e>
-                printf("  [HW][%2d][sel=%d] FAIL: data=0x%08x, exp=%d, got=%d\n",
-    33ac:	00092683          	lw	a3,0(s2)
-    33b0:	c26ff0ef          	jal	27d6 <iprintf>
-                       i, sel, data_inputs[i], golden[i][sel], out_hw[i][sel]);
-                all_pass_hw = 0;
-    33b4:	c602                	sw	zero,12(sp)
-        for (int sel = 0; sel < 4; sel++) {
-    33b6:	0405                	addi	s0,s0,1
-    33b8:	0a11                	addi	s4,s4,4
-    33ba:	0d11                	addi	s10,s10,4
-    33bc:	fdb41ee3          	bne	s0,s11,3398 <main+0x200>
-    for (int i = 0; i < NTESTS; i++) {
-    33c0:	0911                	addi	s2,s2,4
-    33c2:	0985                	addi	s3,s3,1
-    33c4:	0b41                	addi	s6,s6,16
-    33c6:	0ac1                	addi	s5,s5,16
-    33c8:	fd8915e3          	bne	s2,s8,3392 <main+0x1fa>
-            }
-        }
-    }
-
-    if (cycles_sw > 0 && cycles_hw > 0) {
-    33cc:	47e2                	lw	a5,24(sp)
-    33ce:	c781                	beqz	a5,33d6 <main+0x23e>
-    33d0:	47f2                	lw	a5,28(sp)
-    33d2:	10079f63          	bnez	a5,34f0 <main+0x358>
-        printf("SW Cycles: %u | HW Cycles: %u\n", cycles_sw, cycles_hw);
-        printf("Speedup: %u.%02ux\n", cycles_sw / cycles_hw, ((cycles_sw * 100) / cycles_hw) % 100);
-    }
-
-    // Print sample results
-    printf("\n=== Sample Results ===\n");
-    33d6:	650d                	lui	a0,0x3
-    33d8:	6d050513          	addi	a0,a0,1744 # 36d0 <data_inputs.0+0x1ac>
-    33dc:	cc6ff0ef          	jal	28a2 <puts>
-    printf("Data       | Sel | Raw18  | Coeff (HW)  | Expected\n");
-    33e0:	650d                	lui	a0,0x3
-    33e2:	6e850513          	addi	a0,a0,1768 # 36e8 <data_inputs.0+0x1c4>
-    33e6:	cbcff0ef          	jal	28a2 <puts>
-    printf("-----------|-----|--------|-------------|----------\n");
-    33ea:	650d                	lui	a0,0x3
-    33ec:	71c50513          	addi	a0,a0,1820 # 371c <data_inputs.0+0x1f8>
-    for (int i = 0; i < 5; i++) {
-        for (int sel = 0; sel < 4; sel++) {
-            uint32_t raw18;
-            switch (sel) {
-                case 0: raw18 = data_inputs[i] & 0x3FFFF; break;
-    33f0:	00040a37          	lui	s4,0x40
-    printf("-----------|-----|--------|-------------|----------\n");
-    33f4:	caeff0ef          	jal	28a2 <puts>
-                case 0: raw18 = data_inputs[i] & 0x3FFFF; break;
-    33f8:	1a7d                	addi	s4,s4,-1 # 3ffff <_sp+0x13bf>
-    for (int i = 0; i < 5; i++) {
-    33fa:	4a81                	li	s5,0
-    33fc:	6b0d                	lui	s6,0x3
-            switch (sel) {
-    33fe:	4c09                	li	s8,2
-    3400:	4c8d                	li	s9,3
-    for (int i = 0; i < 5; i++) {
-    3402:	4d95                	li	s11,5
-                case 0: raw18 = data_inputs[i] & 0x3FFFF; break;
-    3404:	49d2                	lw	s3,20(sp)
-    3406:	4942                	lw	s2,16(sp)
-    3408:	408c                	lw	a1,0(s1)
-                case 1: raw18 = (data_inputs[i] >> 2) & 0x3FFFF; break;
-                case 2: raw18 = (data_inputs[i] >> 4) & 0x3FFFF; break;
-                case 3: raw18 = (data_inputs[i] >> 6) & 0x3FFFF; break;
-                default: raw18 = 0;
-            }
-            printf("0x%08x |  %d  | %6u | %11d | %d\n",
-    340a:	0009a703          	lw	a4,0(s3)
-    340e:	00092783          	lw	a5,0(s2)
-                case 0: raw18 = data_inputs[i] & 0x3FFFF; break;
-    3412:	4401                	li	s0,0
-            printf("0x%08x |  %d  | %6u | %11d | %d\n",
-    3414:	8622                	mv	a2,s0
-                case 0: raw18 = data_inputs[i] & 0x3FFFF; break;
-    3416:	0145f6b3          	and	a3,a1,s4
-            printf("0x%08x |  %d  | %6u | %11d | %d\n",
-    341a:	750b0513          	addi	a0,s6,1872 # 3750 <data_inputs.0+0x22c>
-        for (int sel = 0; sel < 4; sel++) {
-    341e:	0405                	addi	s0,s0,1
-            printf("0x%08x |  %d  | %6u | %11d | %d\n",
-    3420:	bb6ff0ef          	jal	27d6 <iprintf>
-            switch (sel) {
-    3424:	03840863          	beq	s0,s8,3454 <main+0x2bc>
-                case 1: raw18 = (data_inputs[i] >> 2) & 0x3FFFF; break;
-    3428:	408c                	lw	a1,0(s1)
-            switch (sel) {
-    342a:	03940b63          	beq	s0,s9,3460 <main+0x2c8>
-                case 1: raw18 = (data_inputs[i] >> 2) & 0x3FFFF; break;
-    342e:	0025d693          	srli	a3,a1,0x2
-    3432:	4405                	li	s0,1
-    3434:	0146f6b3          	and	a3,a3,s4
-            printf("0x%08x |  %d  | %6u | %11d | %d\n",
-    3438:	00492783          	lw	a5,4(s2)
-    343c:	0049a703          	lw	a4,4(s3)
-    3440:	8622                	mv	a2,s0
-    3442:	750b0513          	addi	a0,s6,1872
-        for (int sel = 0; sel < 4; sel++) {
-    3446:	0405                	addi	s0,s0,1
-    3448:	0991                	addi	s3,s3,4
-    344a:	0911                	addi	s2,s2,4
-            printf("0x%08x |  %d  | %6u | %11d | %d\n",
-    344c:	b8aff0ef          	jal	27d6 <iprintf>
-            switch (sel) {
-    3450:	fd841ce3          	bne	s0,s8,3428 <main+0x290>
-                case 2: raw18 = (data_inputs[i] >> 4) & 0x3FFFF; break;
-    3454:	408c                	lw	a1,0(s1)
-    3456:	0045d693          	srli	a3,a1,0x4
-    345a:	0146f6b3          	and	a3,a3,s4
-    345e:	bfe9                	j	3438 <main+0x2a0>
-            printf("0x%08x |  %d  | %6u | %11d | %d\n",
-    3460:	004a9713          	slli	a4,s5,0x4
-    3464:	970a                	add	a4,a4,sp
-    3466:	2ac72783          	lw	a5,684(a4)
-    346a:	16c72703          	lw	a4,364(a4)
-                case 3: raw18 = (data_inputs[i] >> 6) & 0x3FFFF; break;
-    346e:	0065d693          	srli	a3,a1,0x6
-            printf("0x%08x |  %d  | %6u | %11d | %d\n",
-    3472:	8622                	mv	a2,s0
-    3474:	0146f6b3          	and	a3,a3,s4
-    3478:	750b0513          	addi	a0,s6,1872
-    347c:	b5aff0ef          	jal	27d6 <iprintf>
-    for (int i = 0; i < 5; i++) {
-    3480:	47d2                	lw	a5,20(sp)
-    3482:	0a85                	addi	s5,s5,1
-    3484:	0491                	addi	s1,s1,4
-    3486:	07c1                	addi	a5,a5,16
-    3488:	ca3e                	sw	a5,20(sp)
-    348a:	47c2                	lw	a5,16(sp)
-    348c:	07c1                	addi	a5,a5,16
-    348e:	c83e                	sw	a5,16(sp)
-    3490:	f7ba9ae3          	bne	s5,s11,3404 <main+0x26c>
-                   data_inputs[i], sel, raw18, out_hw[i][sel], golden[i][sel]);
-        }
-    }
-
-    if (all_pass_sw && all_pass_hw) {
-    3494:	000b8463          	beqz	s7,349c <main+0x304>
-    3498:	47b2                	lw	a5,12(sp)
-    349a:	e7a1                	bnez	a5,34e2 <main+0x34a>
-        printf("\nUNPACK_Z: All tests passed.\n");
+    if (vl == 4) {
+    31b2:	4791                	li	a5,4
+    31b4:	00f40d63          	beq	s0,a5,31ce <main+0x36>
+        printf("VECTOR CONFIG TEST PASSED\n");
     } else {
-        printf("\nUNPACK_Z: Some tests FAILED.\n");
-    349c:	650d                	lui	a0,0x3
-    349e:	79450513          	addi	a0,a0,1940 # 3794 <data_inputs.0+0x270>
-    34a2:	c00ff0ef          	jal	28a2 <puts>
+        printf("VECTOR CONFIG TEST FAILED: expected 4, got %u\n", vl);
+    31b8:	650d                	lui	a0,0x3
+    31ba:	85a2                	mv	a1,s0
+    31bc:	29c50513          	addi	a0,a0,668 # 329c <main+0x104>
+    31c0:	e16ff0ef          	jal	27d6 <iprintf>
     }
 
-    return (all_pass_sw && all_pass_hw) ? 0 : 1;
-    34a6:	4505                	li	a0,1
+    return 0;
 }
-    34a8:	41c12083          	lw	ra,1052(sp)
-    34ac:	41812403          	lw	s0,1048(sp)
-    34b0:	41412483          	lw	s1,1044(sp)
-    34b4:	41012903          	lw	s2,1040(sp)
-    34b8:	40c12983          	lw	s3,1036(sp)
-    34bc:	40812a03          	lw	s4,1032(sp)
-    34c0:	40412a83          	lw	s5,1028(sp)
-    34c4:	40012b03          	lw	s6,1024(sp)
-    34c8:	3fc12b83          	lw	s7,1020(sp)
-    34cc:	3f812c03          	lw	s8,1016(sp)
-    34d0:	3f412c83          	lw	s9,1012(sp)
-    34d4:	3f012d03          	lw	s10,1008(sp)
-    34d8:	3ec12d83          	lw	s11,1004(sp)
-    34dc:	42010113          	addi	sp,sp,1056
-    34e0:	8082                	ret
-        printf("\nUNPACK_Z: All tests passed.\n");
-    34e2:	650d                	lui	a0,0x3
-    34e4:	77450513          	addi	a0,a0,1908 # 3774 <data_inputs.0+0x250>
-    34e8:	bbaff0ef          	jal	28a2 <puts>
-    return (all_pass_sw && all_pass_hw) ? 0 : 1;
-    34ec:	4501                	li	a0,0
-    34ee:	bf6d                	j	34a8 <main+0x310>
-        printf("SW Cycles: %u | HW Cycles: %u\n", cycles_sw, cycles_hw);
-    34f0:	4462                	lw	s0,24(sp)
-    34f2:	650d                	lui	a0,0x3
-    34f4:	863e                	mv	a2,a5
-    34f6:	85a2                	mv	a1,s0
-    34f8:	69c50513          	addi	a0,a0,1692 # 369c <data_inputs.0+0x178>
-    34fc:	893e                	mv	s2,a5
-    34fe:	ad8ff0ef          	jal	27d6 <iprintf>
-        printf("Speedup: %u.%02ux\n", cycles_sw / cycles_hw, ((cycles_sw * 100) / cycles_hw) % 100);
-    3502:	06400613          	li	a2,100
-    3506:	02c407b3          	mul	a5,s0,a2
-    350a:	650d                	lui	a0,0x3
-    350c:	6bc50513          	addi	a0,a0,1724 # 36bc <data_inputs.0+0x198>
-    3510:	0327d7b3          	divu	a5,a5,s2
-    3514:	032455b3          	divu	a1,s0,s2
-    3518:	02c7f633          	remu	a2,a5,a2
-    351c:	abaff0ef          	jal	27d6 <iprintf>
-    3520:	bd5d                	j	33d6 <main+0x23e>
+    31c4:	40b2                	lw	ra,12(sp)
+    31c6:	4422                	lw	s0,8(sp)
+    31c8:	4501                	li	a0,0
+    31ca:	0141                	addi	sp,sp,16
+    31cc:	8082                	ret
+        printf("VECTOR CONFIG TEST PASSED\n");
+    31ce:	650d                	lui	a0,0x3
+    31d0:	28050513          	addi	a0,a0,640 # 3280 <main+0xe8>
+    31d4:	eceff0ef          	jal	28a2 <puts>
+    31d8:	b7f5                	j	31c4 <main+0x2c>
+    31da:	0000                	unimp
+    31dc:	1de8                	addi	a0,sp,764
+    31de:	0000                	unimp
+    31e0:	1de8                	addi	a0,sp,764
+    31e2:	0000                	unimp
+    31e4:	1df2                	slli	s11,s11,0x3c
+    31e6:	0000                	unimp
+    31e8:	1dfc                	addi	a5,sp,764
+    31ea:	0000                	unimp
+    31ec:	1ddc                	addi	a5,sp,756
+    31ee:	0000                	unimp
+    31f0:	1dde                	slli	s11,s11,0x37
+    31f2:	0000                	unimp
+    31f4:	1ddc                	addi	a5,sp,756
+    31f6:	0000                	unimp
+    31f8:	1dde                	slli	s11,s11,0x37
+    31fa:	0000                	unimp
+    31fc:	1ddc                	addi	a5,sp,756
+    31fe:	0000                	unimp
+    3200:	1ddc                	addi	a5,sp,756
+    3202:	0000                	unimp
+    3204:	1ddc                	addi	a5,sp,756
+    3206:	0000                	unimp
+    3208:	1e06                	slli	t3,t3,0x21
+    320a:	0000                	unimp
+    320c:	fc52                	fsw	fs4,56(sp)
+    320e:	ffff                	.insn	2, 0xffff
+    3210:	fc68                	fsw	fa0,124(s0)
+    3212:	ffff                	.insn	2, 0xffff
+    3214:	fc28                	fsw	fa0,120(s0)
+    3216:	ffff                	.insn	2, 0xffff
+    3218:	fc28                	fsw	fa0,120(s0)
+    321a:	ffff                	.insn	2, 0xffff
+    321c:	fc28                	fsw	fa0,120(s0)
+    321e:	ffff                	.insn	2, 0xffff
+    3220:	fc28                	fsw	fa0,120(s0)
+    3222:	ffff                	.insn	2, 0xffff
+    3224:	fc68                	fsw	fa0,124(s0)
+    3226:	ffff                	.insn	2, 0xffff
+    3228:	fc28                	fsw	fa0,120(s0)
+    322a:	ffff                	.insn	2, 0xffff
+    322c:	fc28                	fsw	fa0,120(s0)
+    322e:	ffff                	.insn	2, 0xffff
+    3230:	fc28                	fsw	fa0,120(s0)
+    3232:	ffff                	.insn	2, 0xffff
+    3234:	fc28                	fsw	fa0,120(s0)
+    3236:	ffff                	.insn	2, 0xffff
+    3238:	fda8                	fsw	fa0,120(a1)
+    323a:	ffff                	.insn	2, 0xffff
+    323c:	fca6                	fsw	fs1,120(sp)
+    323e:	ffff                	.insn	2, 0xffff
+    3240:	fd52                	fsw	fs4,184(sp)
+    3242:	ffff                	.insn	2, 0xffff
+    3244:	fc28                	fsw	fa0,120(s0)
+    3246:	ffff                	.insn	2, 0xffff
+    3248:	fc28                	fsw	fa0,120(s0)
+    324a:	ffff                	.insn	2, 0xffff
+    324c:	fdd8                	fsw	fa4,60(a1)
+    324e:	ffff                	.insn	2, 0xffff
+    3250:	fc28                	fsw	fa0,120(s0)
+    3252:	ffff                	.insn	2, 0xffff
+    3254:	fca6                	fsw	fs1,120(sp)
+    3256:	ffff                	.insn	2, 0xffff
+    3258:	fc28                	fsw	fa0,120(s0)
+    325a:	ffff                	.insn	2, 0xffff
+    325c:	fc28                	fsw	fa0,120(s0)
+    325e:	ffff                	.insn	2, 0xffff
+    3260:	fd5a                	fsw	fs6,184(sp)
+    3262:	ffff                	.insn	2, 0xffff
+    3264:	5356                	lw	t1,116(sp)
+    3266:	5445                	li	s0,-15
+    3268:	5649                	li	a2,-14
+    326a:	494c                	lw	a1,20(a0)
+    326c:	7220                	flw	fs0,96(a2)
+    326e:	7465                	lui	s0,0xffff9
+    3270:	7275                	lui	tp,0xffffd
+    3272:	656e                	flw	fa0,216(sp)
+    3274:	2064                	fld	fs1,192(s0)
+    3276:	4c56                	lw	s8,84(sp)
+    3278:	3d20                	fld	fs0,120(a0)
+    327a:	2520                	fld	fs0,72(a0)
+    327c:	0a75                	addi	s4,s4,29
+    327e:	0000                	unimp
+    3280:	4556                	lw	a0,84(sp)
+    3282:	524f5443          	fmadd.d	fs0,ft10,ft4,fa0,unknown
+    3286:	4320                	lw	s0,64(a4)
+    3288:	49464e4f          	fnmadd.s	ft8,fa2,fs4,fs1,rmm
+    328c:	45542047          	.insn	4, 0x45542047
+    3290:	50205453          	.insn	4, 0x50205453
+    3294:	5341                	li	t1,-16
+    3296:	00444553          	fadd.s	fa0,fs0,ft4,rmm
+    329a:	0000                	unimp
+    329c:	4556                	lw	a0,84(sp)
+    329e:	524f5443          	fmadd.d	fs0,ft10,ft4,fa0,unknown
+    32a2:	4320                	lw	s0,64(a4)
+    32a4:	49464e4f          	fnmadd.s	ft8,fa2,fs4,fs1,rmm
+    32a8:	45542047          	.insn	4, 0x45542047
+    32ac:	46205453          	.insn	4, 0x46205453
+    32b0:	4941                	li	s2,16
+    32b2:	454c                	lw	a1,12(a0)
+    32b4:	3a44                	fld	fs1,176(a2)
+    32b6:	6520                	flw	fs0,72(a0)
+    32b8:	7078                	flw	fa4,100(s0)
+    32ba:	6365                	lui	t1,0x19
+    32bc:	6574                	flw	fa3,76(a0)
+    32be:	2064                	fld	fs1,192(s0)
+    32c0:	2c34                	fld	fa3,88(s0)
+    32c2:	6720                	flw	fs0,72(a4)
+    32c4:	2520746f          	jal	s0,a516 <spi_sdk.c.e26edb40+0x77a>
+    32c8:	0a75                	addi	s4,s4,29
+    32ca:	0000                	unimp
+    32cc:	544d                	li	s0,-13
+    32ce:	4156                	lw	sp,84(sp)
+    32d0:	204c                	fld	fa1,128(s0)
+    32d2:	6176                	flw	ft2,92(sp)
+    32d4:	756c                	flw	fa1,108(a0)
+    32d6:	2065                	jal	337e <main+0x1e6>
+    32d8:	7369                	lui	t1,0xffffa
+    32da:	0020                	addi	s0,sp,8
+    32dc:	6e49                	lui	t3,0x12
+    32de:	75727473          	csrrci	s0,0x757,4
+    32e2:	6f697463          	bgeu	s2,s6,39ca <_etext+0x57a>
+    32e6:	206e                	fld	ft0,216(sp)
+    32e8:	6361                	lui	t1,0x18
+    32ea:	73736563          	bltu	t1,s7,3a14 <_etext+0x5c4>
+    32ee:	6620                	flw	fs0,72(a2)
+    32f0:	7561                	lui	a0,0xffff8
+    32f2:	746c                	flw	fa1,108(s0)
+    32f4:	202c                	fld	fa1,64(s0)
+    32f6:	746d                	lui	s0,0xffffb
+    32f8:	6176                	flw	ft2,92(sp)
+    32fa:	206c                	fld	fa1,192(s0)
+    32fc:	776f6873          	csrrsi	a6,0x776,30
+    3300:	61662073          	csrs	0x616,a2
+    3304:	6c75                	lui	s8,0x1d
+    3306:	2074                	fld	fa3,192(s0)
+    3308:	6461                	lui	s0,0x18
+    330a:	7264                	flw	fs1,100(a2)
+    330c:	7365                	lui	t1,0xffff9
+    330e:	00000a73          	.insn	4, 0x0a73
+    3312:	0000                	unimp
+    3314:	6c49                	lui	s8,0x12
+    3316:	656c                	flw	fa1,76(a0)
+    3318:	206c6167          	.insn	4, 0x206c6167
+    331c:	6e49                	lui	t3,0x12
+    331e:	75727473          	csrrci	s0,0x757,4
+    3322:	6f697463          	bgeu	s2,s6,3a0a <_etext+0x5ba>
+    3326:	206e                	fld	ft0,216(sp)
+    3328:	6166                	flw	ft2,88(sp)
+    332a:	6c75                	lui	s8,0x1d
+    332c:	2c74                	fld	fa3,216(s0)
+    332e:	6d20                	flw	fs0,88(a0)
+    3330:	7674                	flw	fa3,108(a2)
+    3332:	6c61                	lui	s8,0x18
+    3334:	7320                	flw	fs0,96(a4)
+    3336:	6f68                	flw	fa0,92(a4)
+    3338:	69207377          	.insn	4, 0x69207377
+    333c:	736e                	flw	ft6,248(sp)
+    333e:	7274                	flw	fa3,100(a2)
+    3340:	6375                	lui	t1,0x1d
+    3342:	6974                	flw	fa3,84(a0)
+    3344:	63206e6f          	jal	t3,9976 <dma_sdk.c.7df44329+0x70>
+    3348:	65746e6f          	jal	t3,4a19e <_sp+0xb55e>
+    334c:	746e                	flw	fs0,248(sp)
+    334e:	000a                	c.slli	zero,0x2
+    3350:	7242                	flw	ft4,48(sp)
+    3352:	6165                	addi	sp,sp,112
+    3354:	696f706b          	.insn	4, 0x696f706b
+    3358:	746e                	flw	fs0,248(sp)
+    335a:	7420                	flw	fs0,104(s0)
+    335c:	6972                	flw	fs2,28(sp)
+    335e:	72656767          	.insn	4, 0x72656767
+    3362:	2c64                	fld	fs1,216(s0)
+    3364:	6d20                	flw	fs0,88(a0)
+    3366:	7674                	flw	fa3,108(a2)
+    3368:	6c61                	lui	s8,0x18
+    336a:	7320                	flw	fs0,96(a4)
+    336c:	6f68                	flw	fa0,92(a4)
+    336e:	74207377          	.insn	4, 0x74207377
+    3372:	6568                	flw	fa0,76(a0)
+    3374:	6220                	flw	fs0,64(a2)
+    3376:	6572                	flw	fa0,28(sp)
+    3378:	6b61                	lui	s6,0x18
+    337a:	6f70                	flw	fa2,92(a4)
+    337c:	6e69                	lui	t3,0x1a
+    337e:	2074                	fld	fa3,192(s0)
+    3380:	6461                	lui	s0,0x18
+    3382:	7264                	flw	fs1,100(a2)
+    3384:	7365                	lui	t1,0xffff9
+    3386:	00000a73          	.insn	4, 0x0a73
+    338a:	0000                	unimp
+    338c:	6f4c                	flw	fa1,28(a4)
+    338e:	6461                	lui	s0,0x18
+    3390:	6f74532f          	.insn	4, 0x6f74532f
+    3394:	6572                	flw	fa0,28(sp)
+    3396:	6620                	flw	fs0,72(a2)
+    3398:	7561                	lui	a0,0xffff8
+    339a:	746c                	flw	fa1,108(s0)
+    339c:	202c                	fld	fa1,64(s0)
+    339e:	746d                	lui	s0,0xffffb
+    33a0:	6176                	flw	ft2,92(sp)
+    33a2:	206c                	fld	fa1,192(s0)
+    33a4:	776f6873          	csrrsi	a6,0x776,30
+    33a8:	68742073          	csrs	0x687,s0
+    33ac:	2065                	jal	3454 <_etext+0x4>
+    33ae:	6166                	flw	ft2,88(sp)
+    33b0:	6c75                	lui	s8,0x1d
+    33b2:	2074                	fld	fa3,192(s0)
+    33b4:	6461                	lui	s0,0x18
+    33b6:	7264                	flw	fs1,100(a2)
+    33b8:	7365                	lui	t1,0xffff9
+    33ba:	00000a73          	.insn	4, 0x0a73
+    33be:	0000                	unimp
+    33c0:	6e45                	lui	t3,0x11
+    33c2:	6976                	flw	fs2,92(sp)
+    33c4:	6f72                	flw	ft10,28(sp)
+    33c6:	6d6e                	flw	fs10,216(sp)
+    33c8:	6e65                	lui	t3,0x19
+    33ca:	2074                	fld	fa3,192(s0)
+    33cc:	6c6c6163          	bltu	s8,t1,3a8e <_etext+0x63e>
+    33d0:	6520                	flw	fs0,72(a0)
+    33d2:	636e                	flw	ft6,216(sp)
+    33d4:	746e756f          	jal	a0,eab1a <_sp+0xabeda>
+    33d8:	7265                	lui	tp,0xffff9
+    33da:	6465                	lui	s0,0x19
+    33dc:	000a                	c.slli	zero,0x2
+    33de:	0000                	unimp
+    33e0:	74666f53          	.insn	4, 0x74666f53
+    33e4:	65726177          	.insn	4, 0x65726177
+    33e8:	4920                	lw	s0,80(a0)
+    33ea:	5152                	lw	sp,52(sp)
+    33ec:	7420                	flw	fs0,104(s0)
+    33ee:	6972                	flw	fs2,28(sp)
+    33f0:	72656767          	.insn	4, 0x72656767
+    33f4:	6465                	lui	s0,0x19
+    33f6:	0a21                	addi	s4,s4,8
+    33f8:	0000                	unimp
+    33fa:	0000                	unimp
+    33fc:	6954                	flw	fa3,20(a0)
+    33fe:	656d                	lui	a0,0x1b
+    3400:	2072                	fld	ft0,280(sp)
+    3402:	5249                	li	tp,-14
+    3404:	2051                	jal	3488 <_etext+0x38>
+    3406:	7274                	flw	fa3,100(a2)
+    3408:	6769                	lui	a4,0x1a
+    340a:	65726567          	.insn	4, 0x65726567
+    340e:	2164                	fld	fs1,192(a0)
+    3410:	000a                	c.slli	zero,0x2
+    3412:	0000                	unimp
+    3414:	2b302d23          	sw	s3,698(zero) # 2ba <w25q128jw_read_standard+0x84>
+    3418:	0020                	addi	s0,sp,8
+    341a:	0000                	unimp
+    341c:	6c68                	flw	fa0,92(s0)
+    341e:	004c                	addi	a1,sp,4
+    3420:	6665                	lui	a2,0x19
+    3422:	47464567          	.insn	4, 0x47464567
+    3426:	0000                	unimp
+    3428:	3130                	fld	fa2,96(a0)
+    342a:	3332                	fld	ft6,296(sp)
+    342c:	3534                	fld	fa3,104(a0)
+    342e:	3736                	fld	fa4,360(sp)
+    3430:	3938                	fld	fa4,112(a0)
+    3432:	4241                	li	tp,16
+    3434:	46454443          	.insn	4, 0x46454443
+    3438:	0000                	unimp
+    343a:	0000                	unimp
+    343c:	3130                	fld	fa2,96(a0)
+    343e:	3332                	fld	ft6,296(sp)
+    3440:	3534                	fld	fa3,104(a0)
+    3442:	3736                	fld	fa4,360(sp)
+    3444:	3938                	fld	fa4,112(a0)
+    3446:	6261                	lui	tp,0x18
+    3448:	66656463          	bltu	a0,t1,3ab0 <_etext+0x660>
+    344c:	0000                	unimp
 	...
-
-00003524 <data_inputs.0>:
-    3524:	0000 0000 0000 0002 ffff 0003 0000 0001     ................
-    3534:	8000 0000 ffff 0001 0001 0002 0001 0000     ................
-    3544:	2345 0001 aaaa 0002 0004 0000 0010 0000     E#..............
-    3554:	0100 0000 1000 0000 0000 0001 0000 0010     ................
-    3564:	0000 0100 0000 1000 ffff ffff 5555 5555     ............UUUU
-    3574:	1de8 0000 1de8 0000 1df2 0000 1dfc 0000     ................
-    3584:	1ddc 0000 1dde 0000 1ddc 0000 1dde 0000     ................
-    3594:	1ddc 0000 1ddc 0000 1ddc 0000 1e06 0000     ................
-    35a4:	f8ba ffff f8d0 ffff f890 ffff f890 ffff     ................
-    35b4:	f890 ffff f890 ffff f8d0 ffff f890 ffff     ................
-    35c4:	f890 ffff f890 ffff f890 ffff fa10 ffff     ................
-    35d4:	f90e ffff f9ba ffff f890 ffff f890 ffff     ................
-    35e4:	fa40 ffff f890 ffff f90e ffff f890 ffff     @...............
-    35f4:	f890 ffff f9c2 ffff 6f53 7466 6177 6572     ........Software
-    3604:	4320 6379 656c 3a73 2520 0a75 0000 0000      Cycles: %u.....
-    3614:	2020 535b 5d57 255b 6432 5b5d 6573 3d6c       [SW][%2d][sel=
-    3624:	6425 205d 4146 4c49 203a 6164 6174 303d     %d] FAIL: data=0
-    3634:	2578 3830 2c78 6520 7078 253d 2c64 6720     x%08x, exp=%d, g
-    3644:	746f 253d 0a64 0000 6148 6472 6177 6572     ot=%d...Hardware
-    3654:	4320 6379 656c 3a73 2520 0a75 0000 0000      Cycles: %u.....
-    3664:	2020 485b 5d57 255b 6432 5b5d 6573 3d6c       [HW][%2d][sel=
-    3674:	6425 205d 4146 4c49 203a 6164 6174 303d     %d] FAIL: data=0
-    3684:	2578 3830 2c78 6520 7078 253d 2c64 6720     x%08x, exp=%d, g
-    3694:	746f 253d 0a64 0000 5753 4320 6379 656c     ot=%d...SW Cycle
-    36a4:	3a73 2520 2075 207c 5748 4320 6379 656c     s: %u | HW Cycle
-    36b4:	3a73 2520 0a75 0000 7053 6565 7564 3a70     s: %u...Speedup:
-    36c4:	2520 2e75 3025 7532 0a78 0000 3d0a 3d3d      %u.%02ux....===
-    36d4:	5320 6d61 6c70 2065 6552 7573 746c 2073      Sample Results 
-    36e4:	3d3d 003d 6144 6174 2020 2020 2020 7c20     ===.Data       |
-    36f4:	5320 6c65 7c20 5220 7761 3831 2020 207c      Sel | Raw18  | 
-    3704:	6f43 6665 2066 4828 2957 2020 207c 7845     Coeff (HW)  | Ex
-    3714:	6570 7463 6465 0000 2d2d 2d2d 2d2d 2d2d     pected..--------
-    3724:	2d2d 7c2d 2d2d 2d2d 7c2d 2d2d 2d2d 2d2d     ---|-----|------
-    3734:	2d2d 2d7c 2d2d 2d2d 2d2d 2d2d 2d2d 2d2d     --|-------------
-    3744:	2d7c 2d2d 2d2d 2d2d 2d2d 002d 7830 3025     |----------.0x%0
-    3754:	7838 7c20 2020 6425 2020 207c 3625 2075     8x |  %d  | %6u 
-    3764:	207c 3125 6431 7c20 2520 0a64 0000 0000     | %11d | %d.....
-    3774:	550a 504e 4341 5f4b 3a5a 4120 6c6c 7420     .UNPACK_Z: All t
-    3784:	7365 7374 7020 7361 6573 2e64 0000 0000     ests passed.....
-    3794:	550a 504e 4341 5f4b 3a5a 5320 6d6f 2065     .UNPACK_Z: Some 
-    37a4:	6574 7473 2073 4146 4c49 4445 002e 0000     tests FAILED....
-    37b4:	544d 4156 204c 6176 756c 2065 7369 0020     MTVAL value is .
-    37c4:	6e49 7473 7572 7463 6f69 206e 6361 6563     Instruction acce
-    37d4:	7373 6620 7561 746c 202c 746d 6176 206c     ss fault, mtval 
-    37e4:	6873 776f 2073 6166 6c75 2074 6461 7264     shows fault addr
-    37f4:	7365 0a73 0000 0000 6c49 656c 6167 206c     ess.....Illegal 
-    3804:	6e49 7473 7572 7463 6f69 206e 6166 6c75     Instruction faul
-    3814:	2c74 6d20 7674 6c61 7320 6f68 7377 6920     t, mtval shows i
-    3824:	736e 7274 6375 6974 6e6f 6320 6e6f 6574     nstruction conte
-    3834:	746e 000a 7242 6165 706b 696f 746e 7420     nt..Breakpoint t
-    3844:	6972 6767 7265 2c64 6d20 7674 6c61 7320     riggerd, mtval s
-    3854:	6f68 7377 7420 6568 6220 6572 6b61 6f70     hows the breakpo
-    3864:	6e69 2074 6461 7264 7365 0a73 0000 0000     int address.....
-    3874:	6f4c 6461 532f 6f74 6572 6620 7561 746c     Load/Store fault
-    3884:	202c 746d 6176 206c 6873 776f 2073 6874     , mtval shows th
-    3894:	2065 6166 6c75 2074 6461 7264 7365 0a73     e fault address.
-    38a4:	0000 0000 6e45 6976 6f72 6d6e 6e65 2074     ....Environment 
-    38b4:	6163 6c6c 6520 636e 756f 746e 7265 6465     call encountered
-    38c4:	000a 0000 6f53 7466 6177 6572 4920 5152     ....Software IRQ
-    38d4:	7420 6972 6767 7265 6465 0a21 0000 0000      triggered!.....
-    38e4:	6954 656d 2072 5249 2051 7274 6769 6567     Timer IRQ trigge
-    38f4:	6572 2164 000a 0000 2d23 2b30 0020 0000     red!....#-0+ ...
-    3904:	6c68 004c 6665 4567 4746 0000 3130 3332     hlL.efgEFG..0123
-    3914:	3534 3736 3938 4241 4443 4645 0000 0000     456789ABCDEF....
-    3924:	3130 3332 3534 3736 3938 6261 6463 6665     0123456789abcdef
-    3934:	0000 0000                                   ....

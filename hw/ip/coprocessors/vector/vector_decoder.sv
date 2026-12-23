@@ -77,7 +77,7 @@ module vector_decoder
       case (instr_i[14:12])
         FUNCT3_OPCFG: begin
           decode_o.vector_class = VECTOR_CONFIG;
-          vset_type             = instr_i[31:30];
+          vset_type             = vector_vset_type_e'(instr_i[31:30]);
           decode_o.supported    = 1'b1;
           if (vset_type == VSETVLI) begin
             decode_o.op           = VECTOR_OP_VSETVLI;

@@ -16,7 +16,7 @@ package horcrux_pkg;
 
 
 
-parameter int unsigned NbInstr = 57; 
+parameter int unsigned NbInstr = 63; 
 
 
 // Opcode of the new instruction
@@ -80,10 +80,10 @@ typedef enum logic [6:0] {
   OP_PRF_192          = 7'b1000000,  // funct7=0x40: SPHINCS+-192 PRF with address
   OP_PRF_256          = 7'b1000001,  // funct7=0x41: SPHINCS+-256 PRF with address
   OP_VKECCAK          = 7'b1000010,  // funct7=0x42: VKECCAK instr
-  OP_VSETVLI          = 7'b1000010,  // funct7=0x43: VSETVLI instr
-  OP_VXOR_VV          = 7'b1000011,  // funct7=0x44: VXOR instr between two vectors
-  OP_VXOR_VI          = 7'b1000100,  // funct7=0x45: VXOR instr between a vector and imm
-  OP_VXOR_VX          = 7'b1000101   // funct7=0x46: VXOR instr between a vector and reg value
+  OP_VSETVLI          = 7'b1000011,  // funct7=0x43: VSETVLI instr
+  OP_VXOR_VV          = 7'b1000101,  // funct7=0x44: VXOR instr between two vectors
+  OP_VXOR_VI          = 7'b1000110,  // funct7=0x45: VXOR instr between a vector and imm
+  OP_VXOR_VX          = 7'b1000111   // funct7=0x46: VXOR instr between a vector and reg value
 } horcrux_insn;
 
   typedef enum logic [6:0] {
@@ -101,8 +101,8 @@ typedef enum logic [6:0] {
     VECTOR_LOAD     = 7'b0001101,
     VECTOR_STORE    = 7'b0001110,
     VECTOR_ALU      = 7'b0001111,
-    VKECCAK         = 7'b0001011,
-    VECTOR          = 7'b0001100
+    VKECCAK         = 7'b0010000,
+    VECTOR          = 7'b0010001
   } opcode_t;
 
 
@@ -1129,7 +1129,7 @@ typedef enum logic [6:0] {
   } horcrux_op;
 
   // State of the FSM of the controller
-  typedef enum logic [2:0] {
+  typedef enum logic [3:0] {
     RESET_S,
     WAIT_S,
     LOAD_S,
