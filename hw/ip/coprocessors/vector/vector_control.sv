@@ -47,6 +47,11 @@ module vector_control
   vtype_t vtype_d;
   vtype_t vtype_q;
 
+  vector_decode_t decode_q;
+  logic [31:0]    rs1_q;
+  logic [31:0]    rs2_q;
+  logic [3:0]     id_q;
+
   vl_t    vl_q;
   vl_t    vstart_q;
 
@@ -57,6 +62,8 @@ module vector_control
 
   logic is_config;
   logic is_alu;
+  logic config_cmd;
+  logic alu_cmd;
 
   // FSM
   vector_state_e curr_state;
@@ -76,7 +83,7 @@ module vector_control
 
   logic accept_condition;
   assign accept_condition = (curr_state == VECTOR_IDLE) && 
-                            cmd_valid_i; 
+                            cmd_valid_i;
   always_comb begin
     // Default values
     next_state      = curr_state;
@@ -115,22 +122,21 @@ module vector_control
     avl_value = '0;
     vtype_d   = '0;
 
-    if (decode_i.cfg_srcs.avl_source == AVL_FROM_RS1) begin
-      avl_value = rs1_i;
-    end else if (decode_i.cfg_srcs.avl_source == AVL_FROM_IMM)begin
-      avl_value = {27'b0, decode_i.avl_imm};
+    if (decode_q.cfg_srcs.avl_source == AVL_FROM_RS1) begin
+      avl_value = rs1_q;
+    end else if (decode_q.cfg_srcs.avl_source == AVL_FROM_IMM) begin
+      avl_value = {27'b0, decode_q.avl_imm};
     end
-    
 
-    if (decode_i.cfg_srcs.vtype_source == VTYPE_FROM_RS2) begin
+    if (decode_q.cfg_srcs.vtype_source == VTYPE_FROM_RS2) begin
       // Vtype from rs2
-      vtype_d.vlmul = vlmul_e'(rs2_i[2:0]);
-      vtype_d.vsew  = vsew_e'(rs2_i[5:3]);
-      vtype_d.vta   = rs2_i[6];
-      vtype_d.vma   = rs2_i[7];
-    end else if (decode_i.cfg_srcs.vtype_source == VTYPE_FROM_ZIMM) begin
+      vtype_d.vlmul = vlmul_e'(rs2_q[2:0]);
+      vtype_d.vsew  = vsew_e'(rs2_q[5:3]);
+      vtype_d.vta   = rs2_q[6];
+      vtype_d.vma   = rs2_q[7];
+    end else if (decode_q.cfg_srcs.vtype_source == VTYPE_FROM_ZIMM) begin
       // Vtype from decode info
-      vtype_d = decode_i.vtype;
+      vtype_d = decode_q.vtype;
     end
 
     sew_bits    = get_sew_bits(vtype_d.vsew);
@@ -145,22 +151,37 @@ module vector_control
 
   // If is_config then is possible VSET operation, we need to update the
   // vector config
-  assign is_config = cmd_valid_i && decode_i.supported && 
-                    (decode_i.vector_class == VECTOR_CONFIG);
-  
-  // If is_alu then ALU will accept operation
-  assign is_alu    = cmd_valid_i && decode_i.supported && 
-                     (decode_i.vector_class == VECTOR_ALU);
+  assign config_cmd = decode_q.supported &&
+                      (decode_q.vector_class == VECTOR_CONFIG);
+  assign alu_cmd    = decode_q.supported &&
+                      (decode_q.vector_class == VECTOR_ALU);
+
+  assign is_config = (curr_state == VECTOR_EXECUTE) && config_cmd;
+  assign is_alu    = (curr_state == VECTOR_EXECUTE) && alu_cmd;
 
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
+      decode_q <= '0;
+      rs1_q    <= '0;
+      rs2_q    <= '0;
+      id_q     <= '0;
       vtype_q  <= '0;
       vl_q     <= '0;
       vstart_q <= '0;
-    end else if (is_config) begin
-      vtype_q  <= vtype_d;
-      vl_q     <= vl_next;
-      vstart_q <= '0;
+    end else begin
+      if (accept_condition) begin
+        decode_q <= decode_i;
+        rs1_q    <= rs1_i;
+        rs2_q    <= rs2_i;
+        id_q     <= id_i;
+      end
+
+      // During EXE (IDLE -> EXE -> WB)
+      if (is_config) begin
+        vtype_q  <= vtype_d;
+        vl_q     <= vl_next;
+        vstart_q <= '0;
+      end
     end
   end
 
@@ -170,17 +191,17 @@ module vector_control
 
   always_comb begin
     vpu_req_o     = '0;
-    alu_op_o      = decode_i.alu_op;
-    alu_src2_o    = decode_i.alu_src2;
+    alu_op_o      = decode_q.alu_op;
+    alu_src2_o    = decode_q.alu_src2;
 
-    vpu_req_o.vm = decode_i.vm;
+    vpu_req_o.vm = decode_q.vm;
 
-    scalar_valid_o = is_config;
+    scalar_valid_o = (curr_state == VECTOR_WRITEBACK) && config_cmd;
     scalar_data_o  = '0;
-    scalar_rd_o    = decode_i.rd;
-    scalar_id_o    = id_i;
+    scalar_rd_o    = decode_q.rd;
+    scalar_id_o    = id_q;
 
-    if (is_config)
+    if (scalar_valid_o)
       scalar_data_o = {{(32-$bits(vl_t)){1'b0}}, vl_next};
   end
 
