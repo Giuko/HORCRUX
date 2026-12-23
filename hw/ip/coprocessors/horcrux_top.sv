@@ -34,10 +34,12 @@ module horcrux_top
 
   horcrux_pkg::in_t       rs_values;
   horcrux_pkg::out_t      rd_values;
-  //result_to_commit;
+  horcrux_pkg::out_t      result_to_commit;
   horcrux_pkg::horcrux_insn select_insn;
   logic [4:0] rd_idex, rd_excom;
   logic [3:0] id_idex, id_excom;
+  logic [4:0] commit_rd;
+  logic [3:0] commit_id;
   logic       save_rd;
   logic       done;
 
@@ -120,33 +122,39 @@ module horcrux_top
   );
 
 
-  generate
-    always @(posedge clk_i or negedge rst_ni) begin
-      if (~rst_ni) begin
-        rd_excom <= '0;
-        id_excom <= '0;
-      end else begin
-        if (save_rd) begin
-          rd_excom <= rd_idex;
-          id_excom <= id_idex;
-        end else begin
-          rd_excom <= rd_excom;
-          id_excom <= id_excom;
-        end
-      end
+  always_ff @(posedge clk_i or negedge rst_ni) begin
+    if (~rst_ni) begin
+      rd_excom <= '0;
+      id_excom <= '0;
+    end else if (save_rd) begin
+      rd_excom <= rd_idex;
+      id_excom <= id_idex;
+    end else begin
+      rd_excom <= rd_excom;
+      id_excom <= id_excom;
     end
-  endgenerate
+  end
 
-  //assign result_to_commit.rd1 = rd_values.rd1;
-  //assign result_to_commit.rd2 = rd_values.rd2;
+  // Mux between HORCRUX out and vector unit out
+  always_comb begin
+    result_to_commit = rd_values;
+    commit_rd        = rd_excom;
+    commit_id        = id_excom;
+
+    if (vector_scalar_valid) begin
+      result_to_commit.rd1 = vector_scalar_data;
+      commit_rd            = vector_scalar_rd;
+      commit_id            = vector_scalar_id;
+    end
+  end
 
 
   commit_stage commit_stage_i (
     .clk_i          (clk_i),
     .rst_ni         (rst_ni),
-    .rd_i           (rd_excom),
-    .id_i           (id_excom),
-    .result_i       (rd_values),
+    .rd_i           (commit_rd),
+    .id_i           (commit_id),
+    .result_i       (result_to_commit),
     .done_i         (done),
     .xif_result_if  (xif_result_if)
   );
